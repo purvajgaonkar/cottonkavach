@@ -1,0 +1,19 @@
+frontend/node_modules/
+frontend/dist/
+
+# Python
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.db
+
+# Environment / secrets
+.env
+**/.env
+
+# ML model files
+*.pth
+
+# Editors / OS
+.DS_Store
+.vscode/
