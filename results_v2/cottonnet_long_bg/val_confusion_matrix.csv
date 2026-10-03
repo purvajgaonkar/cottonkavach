@@ -1,0 +1,6 @@
+,Bacterial_Blight,Curl_Virus,Fusarium_Wilt,Healthy_Leaf,Verticillium_Wilt
+Bacterial_Blight,35,1,1,0,0
+Curl_Virus,1,57,0,2,1
+Fusarium_Wilt,0,0,45,0,1
+Healthy_Leaf,0,1,0,36,0
+Verticillium_Wilt,0,0,0,0,41

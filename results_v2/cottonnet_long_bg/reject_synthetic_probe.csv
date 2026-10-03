@@ -1,0 +1,11 @@
+input,decision,reason,would_say_without_reject
+black frame,REJECT,image too dark,Verticillium_Wilt 99%
+white frame,REJECT,image too bright / blank,Healthy_Leaf 100%
+solid green,REJECT,image has no visible structure (flat or noise),Healthy_Leaf 100%
+solid grey,REJECT,image has no visible structure (flat or noise),Healthy_Leaf 100%
+grey noise,REJECT,image has no visible structure (flat or noise),Healthy_Leaf 99%
+colour noise,REJECT,image has no visible structure (flat or noise),Bacterial_Blight 100%
+black/white blobs,REJECT,noise-like image (no structure),Healthy_Leaf 77%
+colour gradient,ACCEPT,ok,Healthy_Leaf 95%
+checkerboard,REJECT,noise-like image (no structure),Healthy_Leaf 63%
+random colour blocks,ACCEPT,ok,Healthy_Leaf 65%

@@ -1,0 +1,2 @@
+variant,arch,val_macroF1,val_F1_swap_in_family,val_F1_swap_HELDOUT,selection_score
+cottonnet_long_bg,cottonnet,0.9742278874642191,0.9094958214907642,0.8357256808143887,0.9049767841393039

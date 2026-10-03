@@ -1,0 +1,1 @@
+{"variant": "cottonnet_long_bg", "best_val_f1": 0.9742278874642191, "epochs_run": 116, "cfg": {"arch": "cottonnet", "epochs": 150, "lr": 0.002, "wd": 0.05, "patience": 40, "mix": 0.25, "bg": true}}

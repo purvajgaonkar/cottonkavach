@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-03 17:58:49.792389",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch": "2.7.1+cu118",
+  "seed": 42,
+  "CFG": {
+    "img_size": 320,
+    "batch_size": 32,
+    "ema_decay": 0.995,
+    "workers": 8,
+    "n_boot": 1000,
+    "p_bg": 0.6,
+    "p_crop": 0.5,
+    "swap_seed": 123
+  },
+  "VARIANTS": {
+    "cottonnet_long_bg": {
+      "arch": "cottonnet",
+      "epochs": 150,
+      "lr": 0.002,
+      "wd": 0.05,
+      "patience": 40,
+      "mix": 0.25,
+      "bg": true
+    }
+  },
+  "pretrained": true,
+  "final_cottonnet": "cottonnet_long_bg",
+  "pretrained_reference": null,
+  "selection": {
+    "arch": {
+      "cottonnet_long_bg": "cottonnet"
+    },
+    "val_macroF1": {
+      "cottonnet_long_bg": 0.9742278874642191
+    },
+    "val_F1_swap_in_family": {
+      "cottonnet_long_bg": 0.9094958214907642
+    },
+    "val_F1_swap_HELDOUT": {
+      "cottonnet_long_bg": 0.8357256808143887
+    },
+    "selection_score": {
+      "cottonnet_long_bg": 0.9049767841393039
+    }
+  },
+  "classes": [
+    "Bacterial_Blight",
+    "Curl_Virus",
+    "Fusarium_Wilt",
+    "Healthy_Leaf",
+    "Verticillium_Wilt"
+  ],
+  "debug": false,
+  "train_val_test": [
+    1028,
+    222,
+    220
+  ],
+  "statistics_only_baseline": {
+    "accuracy": 0.8636363636363636,
+    "macro_f1": 0.8466666666666667,
+    "balanced_acc": 0.8412149854772805
+  },
+  "mask_acceptance_pct": {
+    "train": {
+      "Bacterial_Blight": 83.0,
+      "Curl_Virus": 93.0,
+      "Fusarium_Wilt": 100.0,
+      "Healthy_Leaf": 97.6,
+      "Verticillium_Wilt": 100.0
+    },
+    "val": {
+      "Bacterial_Blight": 78.4,
+      "Curl_Virus": 95.1,
+      "Fusarium_Wilt": 100.0,
+      "Healthy_Leaf": 91.9,
+      "Verticillium_Wilt": 100.0
+    },
+    "test": {
+      "Bacterial_Blight": 83.8,
+      "Curl_Virus": 95.1,
+      "Fusarium_Wilt": 100.0,
+      "Healthy_Leaf": 97.2,
+      "Verticillium_Wilt": 100.0
+    }
+  },
+  "reject": {
+    "coverage": 0.97,
+    "target_acc": 0.95,
+    "temperature": 0.3748601973056793,
+    "thr_maha": 418.16256750608,
+    "thr_conf": 0.4343578292034699,
+    "gate": {
+      "min_mean": 25,
+      "max_mean": 242,
+      "min_std": 8,
+      "min_leaf_frac": 0.08,
+      "min_lowfreq": 0.06
+    }
+  }
+}

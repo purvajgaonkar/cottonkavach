@@ -1,0 +1,6 @@
+,cottonnet_long_bg
+parameters (M),7.918
+GMACs @ 320px,3.134
+latency ms/img (batch 1),7.298
+ms/img (batch 32),0.257
+throughput img/s (batch 32),3877.836
