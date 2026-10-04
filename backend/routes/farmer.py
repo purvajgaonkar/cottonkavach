@@ -3,7 +3,15 @@ from sqlalchemy.orm import Session
 
 from database.db import get_db
 from models.models import User, FarmerProfile, Scan
-from models.schemas import ProfileIn, ProfileSaveResponse, ProfileOut, ScanListResponse, ScanOut
+from models.schemas import (
+    CropStatusResponse,
+    ProfileIn,
+    ProfileOut,
+    ProfileSaveResponse,
+    ScanListResponse,
+    ScanOut,
+)
+from services import crop_stage, regions
 
 router = APIRouter(prefix="/api/farmer", tags=["farmer"])
 
@@ -24,7 +32,10 @@ def save_profile(user_id: str, payload: ProfileIn, db: Session = Depends(get_db)
         profile = FarmerProfile(user_id=user_id)
         db.add(profile)
 
-    for field, value in payload.model_dump().items():
+    data = payload.model_dump()
+    data["state"] = regions.normalize_state(data.get("state"))
+
+    for field, value in data.items():
         setattr(profile, field, value)
 
     db.commit()
@@ -54,6 +65,7 @@ def get_scans(user_id: str, db: Session = Depends(get_db)):
         ScanOut(
             id=s.id,
             date=s.created_at.strftime("%d %b"),
+            created_at=s.created_at.isoformat() + "Z",  # stored as UTC
             prediction=s.prediction,
             confidence=s.confidence,
             model_version=s.model_version,
@@ -62,3 +74,26 @@ def get_scans(user_id: str, db: Session = Depends(get_db)):
         for s in scans
     ]
     return ScanListResponse(scans=out)
+
+
+@router.get("/{user_id}/crop-status", response_model=CropStatusResponse)
+def get_crop_status(user_id: str, db: Session = Depends(get_db)):
+    """Growth stage of the farmer's cotton, and which features their state unlocks."""
+    _get_user_or_404(db, user_id)
+    profile = db.query(FarmerProfile).filter(FarmerProfile.user_id == user_id).first()
+
+    state = profile.state if profile else None
+    sowing = crop_stage.parse_sowing_date(profile.sowing_date if profile else None)
+
+    response = {
+        "state": state,
+        "supported_region": regions.is_supported_region(state),
+        "features": regions.features_for_state(state),
+        "stage_count": len(crop_stage.STAGES),
+    }
+
+    if sowing:
+        response.update(crop_stage.crop_stage(sowing))
+        response["sowing_date"] = sowing.isoformat()
+
+    return CropStatusResponse(**response)

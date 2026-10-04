@@ -1,19 +1,25 @@
+# Node
 frontend/node_modules/
 frontend/dist/
 
 # Python
 backend/venv/
-backend/__pycache__/
-backend/**/__pycache__/
+backend/venv*/
+__pycache__/
+*.pyc
 backend/*.db
 
-# Environment / secrets
+# Secrets — copy the .env.example files instead
 .env
 **/.env
+!**/.env.example
 
-# ML model files
+# Trained models (too large for GitHub; share separately)
 *.pth
 
 # Editors / OS
 .DS_Store
 .vscode/
+
+# Farmer-uploaded files (claim, complaint, community and expert photos)
+backend/uploads/

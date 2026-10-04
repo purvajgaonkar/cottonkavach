@@ -93,8 +93,16 @@ def _build_resnet101():
     return model
 
 
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+
+
 def _load_checkpoint(model, model_path):
     path = Path(model_path)
+
+    # Relative paths in .env are relative to backend/, wherever the server is
+    # started from — so moving the project folder doesn't break them.
+    if not path.is_absolute():
+        path = BACKEND_DIR / path
 
     if not path.exists():
         raise FileNotFoundError(

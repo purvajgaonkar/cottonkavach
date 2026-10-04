@@ -2,7 +2,7 @@ import statistics
 from datetime import date, timedelta
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -12,11 +12,13 @@ from market.models import MandiPrice
 from market.schemas import (
     CurrentPricesResponse,
     MarketPricePoint,
+    MspResponse,
     PriceHistoryPoint,
     PriceHistoryResponse,
     PriceStats,
     SignalResponse,
 )
+from market.services import msp
 from market.services.signal import compute_signal
 
 
@@ -345,3 +347,57 @@ def get_market_signal(
     return SignalResponse(
         **result
     )
+
+@router.get(
+    "/msp",
+    response_model=MspResponse,
+)
+def get_msp(
+    state: str = Query(
+        "Maharashtra",
+        description="State name",
+    ),
+    commodity: Optional[str] = Query(
+        None,
+    ),
+):
+    try:
+        return MspResponse(**msp.get_msp(state, commodity))
+    except msp.MspUnavailable as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=str(exc),
+        ) from exc
+
+
+@router.get(
+    "/states",
+    response_model=list[str],
+)
+def get_states_with_prices(
+    commodity: Optional[str] = Query(
+        None,
+    ),
+    db: Session = Depends(get_db),
+):
+    """States that have stored prices for the commodity, for the state picker."""
+
+    settings = get_settings()
+
+    effective_commodity = (
+        commodity
+        or settings.default_commodity
+    )
+
+    rows = db.execute(
+        select(MandiPrice.state)
+        .where(
+            MandiPrice.commodity.ilike(
+                f"%{effective_commodity.strip()}%"
+            )
+        )
+        .distinct()
+        .order_by(MandiPrice.state)
+    ).scalars()
+
+    return list(rows)

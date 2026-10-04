@@ -394,6 +394,9 @@ def main():
 
     settings = get_settings()
 
+    if not settings.datagov_api_key:
+        raise SystemExit("DATAGOV_API_KEY is not configured in backend/.env")
+
     # Make sure all tables exist.
     Base.metadata.create_all(
         bind=engine

@@ -87,3 +87,12 @@ class MarketCoverageResponse(BaseModel):
     states: List[str]
     total_records: int
     last_sync: LastSyncResponse
+
+class MspResponse(BaseModel):
+    commodity: str
+    state: str
+    msp: Optional[float] = None
+    season: Optional[str] = None
+    state_avg_price: Optional[float] = None
+    reported_date: Optional[date] = None
+    source: str = "Agmarknet"

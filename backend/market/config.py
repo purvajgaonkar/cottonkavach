@@ -31,7 +31,7 @@ class MarketSettings:
 
         self.target_states = os.getenv(
             "MARKET_TARGET_STATES",
-            "Maharashtra",
+            "Maharashtra,Gujarat,Telangana,Rajasthan,Karnataka,Andhra Pradesh,Madhya Pradesh,Haryana,Punjab,Odisha,Tamil Nadu",
         )
 
         self.request_timeout = int(
@@ -60,9 +60,6 @@ def get_settings() -> MarketSettings:
     if _settings is None:
         _settings = MarketSettings()
 
-    if not _settings.datagov_api_key:
-        raise RuntimeError(
-            "DATAGOV_API_KEY is not configured in backend/.env"
-        )
-
+    # DATAGOV_API_KEY is only needed by the data.gov.in sync job
+    # (market/jobs/sync_mandi.py), which checks it itself; Agmarknet needs no key.
     return _settings

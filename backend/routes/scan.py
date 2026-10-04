@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from database.db import get_db
 from models.models import User, Scan
 from models.schemas import PredictResponse
-from services import disease_detection
+from services import disease_detection, regions
 
 
 router = APIRouter(prefix="/api", tags=["scan"])
@@ -39,6 +39,16 @@ async def predict(
         raise HTTPException(
             status_code=404,
             detail="Farmer not found. Verify OTP first.",
+        )
+
+    state = user.profile.state if user.profile else None
+    if not regions.features_for_state(state)["disease_detection"]:
+        raise HTTPException(
+            status_code=403,
+            detail=(
+                "Disease detection is available only for farms in Maharashtra, "
+                "where the model was trained and tested."
+            ),
         )
 
     image_bytes = await image.read()
@@ -86,9 +96,16 @@ async def predict(
         confidence=stored_confidence,
         model_version="ResNet-50 + ResNet-101",
         is_demo=result["is_demo"],
+        model1_name=result["model1"]["name"],
+        model1_prediction=result["model1"]["prediction"],
+        model1_confidence=result["model1"]["confidence"],
+        model2_name=result["model2"]["name"],
+        model2_prediction=result["model2"]["prediction"],
+        model2_confidence=result["model2"]["confidence"],
     )
 
     db.add(scan)
     db.commit()
 
-    return result
+    # The scan id lets the farmer send this exact scan to an expert.
+    return {**result, "scan_id": scan.id}

@@ -59,11 +59,32 @@ export default {
           "0%,100%": { transform: "scale(1)" },
           "50%": { transform: "scale(1.04)" },
         },
+        // Slow zoom on hero photos.
+        kenburns: {
+          "0%": { transform: "scale(1)" },
+          "100%": { transform: "scale(1.12)" },
+        },
+        float: {
+          "0%,100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        popIn: {
+          "0%": { opacity: 0, transform: "scale(0.92) translateY(12px)" },
+          "100%": { opacity: 1, transform: "scale(1) translateY(0)" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
       },
       animation: {
         riseIn: "riseIn 0.7s ease-out both",
         pulseSoft: "pulseSoft 2s ease-in-out infinite",
         boll: "boll 3s ease-in-out infinite",
+        kenburns: "kenburns 18s ease-out both",
+        float: "float 4s ease-in-out infinite",
+        popIn: "popIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both",
+        shimmer: "shimmer 2.5s linear infinite",
       },
     },
   },

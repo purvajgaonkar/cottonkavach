@@ -2,262 +2,218 @@
 
 **Kapas Kavach ≈ "Cotton Shield."**
 
-KapasKavach is an AI-powered farming assistant for Indian cotton farmers.
-This repository is the **Review 1 prototype**: a working, full-stack
-demonstration of the core product journey — mobile onboarding, a farmer
-profile, and AI-assisted crop disease scanning — built so the real trained
-disease-detection model can be dropped in later with minimal changes.
+KapasKavach is a final-year research project: one app that helps Indian
+cotton farmers through the whole season, from sowing to selling, in
+**Marathi, Hindi and English**. It starts in Maharashtra (Vidarbha), and most
+features are open to cotton farmers anywhere in India.
 
-> **This is a prototype, not a finished product.** The AI disease-detection
-> model is being trained separately. Nothing in this repo trains a model,
-> fabricates predictions, or claims real AI accuracy — see
-> [AI Integration](#-ai-integration-point) below.
+The full plan, competitor review and research design are in
+[`docs/KapasKavach – Updated Project Plan.md`](docs/KapasKavach%20–%20Updated%20Project%20Plan.md). What is left to build is tracked in [`docs/WORK_LEFT.md`](docs/WORK_LEFT.md).
+
+> **Advisory tool, not a diagnosis.** Every AI result, price signal and pest
+> warning in the app says why it was given and that the farmer's own
+> judgement — and their KVK or agriculture assistant — comes first.
 
 ---
 
-## The problem
+## What works today
 
-Cotton farmers often discover crop disease only after visible symptoms
-appear — by then, the damage has usually already started to spread. Early,
-easy identification gives a farmer more time to respond.
+Module numbers refer to the project plan.
 
-## What this prototype does
+| | Feature | Where | Plan |
+|---|---|---|---|
+| 📷 | **Disease scan** — two models (ResNet-50 + ResNet-101) check a leaf photo; *Healthy*, *Unhealthy*, or *Uncertain* when they disagree | Maharashtra | 2 |
+| 👩‍🌾 | **Ask a KVK expert** — unsure scans go to an expert review page; answers show in the farmer's history and export as a labelled test set | Maharashtra | USP 3 |
+| 🌿 | **Crop stage guide** — growth stage from the sowing date, with this week's tasks | India | 3 |
+| 🌦 | **Weather & spray advice** — 7-day forecast, hour-by-hour spray windows, spray-safety checklist, stage-aware warnings | India | 5, USP 1 |
+| 🐛 | **Pest early warning** — pink bollworm, whitefly, jassid risk from crop stage + weather + the farmer's trap counts vs. the economic threshold | Maharashtra | 6, 15 |
+| 📈 | **Mandi prices & MSP** — live Agmarknet prices for 11 cotton states, trend chart, sell/hold signal, earnings calculator | India | 9 |
+| 🔔 | **Price alerts** — when any mandi (or a chosen one) reaches MSP or the farmer's target price | India | USP 9 |
+| 📒 | **Farm diary & profit** — costs and sales (with voice notes), season profit per acre | India | 13, 14 |
+| 🏛 | **Government schemes** — central schemes everywhere, Maharashtra schemes for Maharashtra farms, ranked by what matters now | India | 11 |
+| 📸 | **Crop-damage claim pack** — 72-hour PMFBY reporting countdown, GPS- and time-stamped photos, printable evidence pack | India | USP 5 |
+| 📰 | **Cotton news** — latest cotton market headlines in Marathi, Hindi or English on the Market page, filtered to cotton | India | 9 |
+| 📅 | **Farm calendar** — day-to-day tasks with time and repeats, crop-stage dates from the sowing date, diary entries, suggested tasks for the current stage; today's count on the dashboard | India | 3, 13 |
+| 👥 | **Farmer community** — questions, updates and photos, *near me* (district) / state / all India, answers, "useful" marks; reported posts hide after 3 reports | India | new |
+| 🆘 | **Helplines & complaints** — 17 helplines, each linked to its official source (emergency, pesticide poisoning, Tele MANAS, KCC, PMFBY, PM-Kisan, consumer, cyber fraud, Maharashtra agri-complaint WhatsApp …) with tap-to-call/WhatsApp; complaints spoken by voice become a written complaint (EN/MR/HI) with GPS- and time-stamped photo proof, shared to the right office in one tap, then tracked with the token number | India; MH channels for MH | new |
+| 🌐 | **Three languages** — every screen in English, मराठी, हिंदी; voice dictation in all three (Chrome on Android) | India | 12 |
 
-1. A farmer signs up with a mobile number (OTP is mocked for the demo).
-2. They complete a short, four-step farm profile.
-3. From their dashboard, they scan a cotton leaf photo.
-4. The app calls a backend `/api/predict` endpoint and shows one of two
-   results: **Disease Detected** or **No Disease Detected** — the current
-   model's real capability, with confidence clearly marked as demo data
-   until the trained model is connected.
-5. Past scans are saved and viewable in a history screen.
-6. A "Coming to KapasKavach" section previews the rest of the roadmap —
-   weather intelligence, market prices, government schemes, and more —
-   clearly labelled **Soon**, not built.
+**Region rule** (project decision): disease detection, pest warnings and
+treatment advice are offered only in Maharashtra, where the models and
+thresholds were trained and validated. It lives in one place:
+[`backend/services/regions.py`](backend/services/regions.py).
+
+### Not built yet
+
+- **Kapas Sahayak** — the Marathi RAG assistant (research core; planned on the Claude API).
+- **Treatment recommendations** (module 4) — waiting for the multi-class disease model.
+- Yield prediction (7), boll health (8), warehouses (10), post-harvest hand-off (16).
+- USPs: village outbreak map, offline detection, label check, shopping list, WhatsApp bulletin.
+- Calendar reminders as phone notifications (tasks show in the app only), and live
+  updates in the community (pull to refresh for now).
+- Explaining scan results visually (e.g. a heatmap of the leaf).
 
 ---
 
 ## Architecture
 
 ```text
-frontend/  (React + Vite + Tailwind CSS)
-      │  REST calls only — never touches model internals
-      ▼
-backend/   (FastAPI)
-      │
-      ├── routes/            → HTTP layer (auth, farmer, scan)
-      ├── models/             → SQLAlchemy ORM models + Pydantic schemas
-      ├── services/
-      │     └── disease_detection.py   ← the ONLY file that will change
-      │                                   when the real model is ready
-      └── database/           → SQLite (swap DATABASE_URL for Postgres later)
+frontend/  React + Vite + Tailwind — talks to the backend over REST only
+   │
+   ▼
+backend/   FastAPI
+   ├── routes/          auth, farmer, scan, weather, diary, pests, schemes, claims, expert,
+   │                    calendar, community, complaints
+   ├── market/          mandi prices: Agmarknet client, sync job, prices + alerts + news routes
+   ├── services/        disease_detection (models), crop_stage, regions, weather,
+   │                    pest_risk, schemes
+   ├── models/          SQLAlchemy tables + Pydantic schemas
+   └── database/        SQLite (set DATABASE_URL for Postgres); migrate.py adds new columns
 ```
 
-The frontend never imports, calls, or knows about any ML library. It only
-ever talks to `POST /api/predict`. This is what makes the model swap a
-one-file change.
+- **Translations** live in `frontend/src/i18n/` — one file per area (`farm.js`,
+  `weather.js`, `pests.js`, …), each with `en`, `mr` and `hi`. Pages use
+  `const { t } = useI18n()`. Keys missing in a language fall back to English.
+- **Signed-in pages load on demand** (`React.lazy`) to keep the first download
+  small on slow networks.
 
-### Tech stack, and why
+### Data sources
 
-| Layer     | Choice                          | Why |
-|-----------|----------------------------------|-----|
-| Frontend  | React + Vite + Tailwind CSS      | Fast dev loop, small bundle for low-bandwidth mobile users, and Tailwind keeps the farmer-first design system (large touch targets, consistent spacing) enforced in one place. |
-| Backend   | FastAPI                          | Async-friendly, automatic OpenAPI docs at `/docs`, and its typed request/response models (Pydantic) keep the API contract explicit — useful when a second team member later wires in the real model. |
-| Database  | SQLite (dev) → PostgreSQL (prod) | SQLAlchemy models are database-agnostic; moving to Postgres later is a one-line `DATABASE_URL` change. |
-| AI        | Isolated `services/disease_detection.py` module | Keeps every ML concern (preprocessing, inference, model loading) in exactly one file, so the frontend/API never need to change when the model changes. |
+| Data | Source | Notes |
+|---|---|---|
+| Mandi prices, MSP | [Agmarknet 2.0](https://agmarknet.gov.in) public API | No key needed. Undocumented — may change. Synced every 6 h; 90-day backfill on first run. |
+| Weather | [Open-Meteo](https://open-meteo.com) | Free, no key. Stand-in for IMD/Meghdoot and MahaVedh, whose APIs need whitelisting. |
+| Disease models | Trained separately (`resnet50_best.pth`, `resnet101_best.pth` in the project root) | Binary: healthy / unhealthy. |
+| Pest thresholds | ICAR-CICR / NIPHM cotton IPM package | Pink bollworm 8 moths/trap/night, whitefly 8/leaf, jassid 2/leaf. |
+| Cotton news | [Google News](https://news.google.com) search RSS | No key. Terms allow personal, non-commercial use only — fine for the research prototype; use a licensed feed or publishers' own RSS before launch. Cached 1 h. |
+| data.gov.in | Optional alternative price source | Blocked on some networks; `python -m market.jobs.sync_mandi`. |
 
 ---
 
-## Project structure
-
-```text
-kapaskavach/
-├── frontend/
-│   ├── src/
-│   │   ├── components/     Shared UI (ShieldMark, Button, BottomNav, ...)
-│   │   ├── pages/           Landing, GetStarted, VerifyOtp, Onboarding,
-│   │   │                    Dashboard, Scan, Analyzing, Result, History, More
-│   │   ├── services/api.js  All backend calls live here
-│   │   └── context/         Lightweight session state (user id, profile)
-│   └── .env.example
-│
-├── backend/
-│   ├── main.py               FastAPI app entrypoint
-│   ├── routes/                auth.py, farmer.py, scan.py
-│   ├── models/                models.py (DB), schemas.py (API)
-│   ├── services/
-│   │   └── disease_detection.py   ← model integration point
-│   ├── database/db.py
-│   └── .env.example
-│
-└── README.md   (this file)
-```
-
----
-
-## Running the prototype
+## Running it
 
 ### Backend
 
 ```bash
 cd backend
-python3 -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env
-uvicorn main:app --reload --port 8000
+python -m venv venv
+venv\Scripts\activate            # macOS/Linux: source venv/bin/activate
+python -m pip install -r requirements.txt
+copy .env.example .env           # macOS/Linux: cp .env.example .env
+python -m uvicorn main:app --reload --port 8000
 ```
 
-The API is now at `http://localhost:8000`. Interactive docs (Swagger UI)
-are auto-generated at `http://localhost:8000/docs`.
+Put the two `.pth` model files in the project root (next to this README), or
+set `RESNET50_MODEL_PATH` / `RESNET101_MODEL_PATH`. Without them, set
+`USE_MOCK_MODEL=true` — results are then clearly labelled *Demo*.
+
+API docs: <http://localhost:8000/docs>. On first start the server backfills 90
+days of mandi prices in the background (a few minutes).
+
+> If the project folder moves, recreate the venv (`venv\Scripts\*.exe`
+> launchers hard-code the old path); `python -m uvicorn …` works meanwhile.
 
 ### Frontend
 
 ```bash
 cd frontend
 npm install
-cp .env.example .env
+copy .env.example .env           # macOS/Linux: cp .env.example .env
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open <http://localhost:5173>.
 
-Make sure `VITE_API_BASE_URL` in `frontend/.env` matches where the backend
-is running (defaults to `http://localhost:8000`).
+### Testing on a phone
 
----
+Run `npm run dev -- --host`, set `VITE_API_BASE_URL=http://<your-PC-IP>:8000`
+in `frontend/.env`, and add `http://<your-PC-IP>:5173` to `ALLOWED_ORIGINS`.
+Browsers allow GPS (claim photos) and voice input only on `localhost` or
+HTTPS, so deploy behind HTTPS for full phone testing.
 
-## Demo flow / demo credentials
+### Sign-in
 
-This prototype uses **mock OTP** and a **mock disease-detection model** —
-both are clearly labelled in the UI so nobody mistakes them for the real
-thing during a review.
+Switch each method on or off in `backend/.env`; the sign-in page shows only
+what is on (`GET /api/auth/config`).
 
-1. Open the app → **Start Protecting Your Crop**.
-2. Enter any valid-looking 10-digit mobile number (e.g. `9876543210`).
-3. On the OTP screen, enter **`1234`** (shown directly in a demo-mode badge).
-4. Fill in the four-step profile (or skip fields — nothing is required to
-   continue exploring).
-5. From the dashboard, tap **Scan Crop** → upload any photo.
-6. On the scan screen, use the **Demo mode** toggle to choose whether the
-   mock model should return "Disease Detected" or "No Disease Detected."
-7. View the result, then check **Scan history** to see it saved.
+- **Mobile + 4-digit PIN** (`PIN_LOGIN_ENABLED=true`) — no SMS, no cost. The
+  PIN is stored as a salted hash; 5 wrong tries lock it for 15 minutes. It does
+  not prove the farmer owns the number.
+- **SMS code (OTP)** — the app makes and checks the code itself (5-minute
+  expiry, 30-second resend wait, attempt limits). `OTP_PROVIDER` picks who
+  sends it:
+  - `console` — free, for development: the code is printed in the backend
+    terminal instead of being texted.
+  - `2factor` — [2Factor.in](https://2factor.in), an Indian SMS provider with
+    pre-approved OTP templates (no DLT registration of your own). Set
+    `TWOFACTOR_API_KEY`.
+  - `twilio` — Twilio Verify (`TWILIO_*`).
+  - `none` — off.
+- **Forgot PIN?** — when OTP is on, an SMS code lets the farmer set a new PIN.
+- **Demo login** — a "Continue without sign-in" button that signs in as a shared
+  demo farmer. Off by default; set `DEMO_LOGIN_ENABLED=true` only for local
+  testing.
 
----
+### KVK expert review
 
-## API documentation
-
-Full interactive docs: `GET /docs` (Swagger) or `GET /redoc` once the
-backend is running. Summary of the core contract:
-
-### `POST /api/auth/send-otp`
-```json
-// request
-{ "mobile": "9876543210" }
-// response
-{ "status": "sent", "mock": true, "note": "Demo OTP is 1234" }
-```
-
-### `POST /api/auth/verify-otp`
-```json
-// request
-{ "mobile": "9876543210", "otp": "1234" }
-// response
-{ "user_id": "uuid", "mobile": "9876543210", "is_new_user": true }
-```
-
-### `POST /api/farmer/{user_id}/profile`
-Body: any subset of `name, state, district, taluka, village,
-farming_experience_years, farm_size_acres, soil_type, irrigation_method,
-cotton_variety, previous_crop, sowing_date`.
-
-### `POST /api/predict`  — the core disease-detection contract
-```
-multipart/form-data
-  image: <file>
-  user_id: <string>
-  demo_outcome: "disease" | "no_disease"   (optional, demo mode only)
-```
-```json
-// response — this exact shape is what the real model will also return
-{
-  "prediction": "disease",
-  "confidence": 0.94,
-  "model_version": "mock-demo-v0",
-  "status": "success",
-  "is_demo": true
-}
-```
-
-### `GET /api/farmer/{user_id}/scans`
-Returns saved scan history for the farmer.
+Open <http://localhost:5173/expert> and enter `EXPERT_ACCESS_CODE` from
+`backend/.env`. Experts see pending questions with the photo, farm, crop stage
+and both models' outputs, and answer with a label, disease name and advice.
+**Export labelled cases (CSV)** downloads every answered case — the verified
+test set for the research evaluation.
 
 ---
 
-## 🤖 AI integration point
+## API overview
 
-**Where the trained model goes, and exactly what to change:**
+Full, interactive reference at `/docs`.
 
-All model logic is isolated in **`backend/services/disease_detection.py`**.
-Nothing else in the codebase needs to change. Steps:
+| Area | Endpoints |
+|---|---|
+| Auth | `GET /api/auth/config`; `POST /api/auth/pin/status`, `/pin/register`, `/pin/login`, `/pin/reset`, `/send-otp`, `/verify-otp`, `/demo-login` |
+| Farmer | `GET/POST /api/farmer/{id}/profile`, `GET …/crop-status`, `GET …/scans` |
+| Scan | `POST /api/predict` (Maharashtra only) |
+| Expert | `POST/GET /api/expert/farmer/{id}/queries`; `GET /api/expert/review/queries`, `POST …/{qid}/answer`, `GET /api/expert/review/export.csv` (access code) |
+| Weather | `GET /api/weather/{id}` |
+| Diary | `GET/POST /api/farmer/{id}/activities`, `DELETE …/{aid}`, `GET /api/farmer/{id}/finance` |
+| Pests | `GET /api/pests/{id}`, `POST …/observations` (Maharashtra only) |
+| Market | `GET /api/market/prices/current`, `/history`, `/signal`, `/msp`, `/states` |
+| Alerts | `GET/POST /api/alerts/{id}`, `DELETE …/{aid}` |
+| News | `GET /api/market/news?lang=en\|mr\|hi` |
+| Calendar | `GET /api/calendar/{id}?start=&end=`, `GET …/upcoming`, `POST /api/calendar/{id}`, `PATCH/DELETE …/{tid}` |
+| Complaints | `GET/POST /api/complaints/{id}`, `GET/PATCH/DELETE …/{cid}`, `POST …/{cid}/photos`, `GET/DELETE …/photos/{pid}` |
+| Community | `GET/POST /api/community/posts`, `GET/DELETE …/{pid}`, `POST …/{pid}/replies`, `…/like`, `…/report`, `GET …/{pid}/image` |
+| Schemes | `GET /api/schemes/{id}` |
+| Claims | `GET/POST /api/claims/{id}`, `GET/PATCH …/{cid}`, `POST …/{cid}/photos` |
 
-1. Put the trained model file in a new `backend/services/model_artifacts/`
-   folder.
-2. In `backend/.env`, set:
-   ```
-   DISEASE_MODEL_PATH=services/model_artifacts/<your_model_file>
-   USE_MOCK_MODEL=false
-   ```
-3. Implement `_load_model()` in `disease_detection.py` to load that file
-   (a couple of lines — the exact call depends on whether it's a PyTorch,
-   TensorFlow, or ONNX model; both are sketched in the file's docstring).
-4. Implement `_real_predict(image_bytes)` to preprocess the image the same
-   way your training pipeline did, run inference, and return:
-   ```python
-   {"prediction": "disease" | "no_disease", "confidence": 0.0-1.0, "model_version": "..."}
-   ```
-5. Done. `POST /api/predict` already routes to this function once
-   `USE_MOCK_MODEL=false` — the frontend, database schema, and result
-   screen require no changes.
+---
 
-The database (`Scan` table) and API response already store `model_version`
-and `is_demo`, so once the real model is connected, every new scan will
-automatically stop being labelled as a demo result.
+## Before real farmers use it
 
-If a future model version reports disease type, severity, or affected
-region (beyond today's binary output), extend the dict returned by
-`_real_predict` and the `PredictResponse` schema together — the result
-screen was deliberately structured so those fields can be added without a
-redesign.
+- **Authentication.** API calls are keyed only by the farmer's id; anyone who
+  knows an id can read that farmer's data. Add session tokens before launch.
+  This matters most for the community, where anyone with an id could post as
+  that farmer.
+- **Expert review** — check every agronomy text (stage tasks, pest thresholds,
+  spray rules, selling tips) and the Marathi/Hindi farming terms with an
+  agronomist or KVK.
+- **Helpline numbers** — in `frontend/src/data/helplines.js`, each with its
+  official source; checked 4 Oct 2026. Re-check every season (the Maharashtra
+  agri-complaint WhatsApp number dates from 2024).
+- **Schemes** — amounts, premiums and deadlines change each season; re-check
+  them against the official sites linked in the app.
+- **Migrations** — `database/migrate.py` only adds missing columns. Move to
+  Alembic before production.
+- **Automated tests** — none yet; features were tested by hand and in a
+  headless browser.
 
 ---
 
 ## Trust & safety
 
-KapasKavach's AI analysis is an **advisory tool**. Field conditions vary,
-and a result does not guarantee a crop outcome — this is stated directly
-on the result screen and in the landing page's honesty section.
-
----
-
-## Roadmap (previewed, not built, in Review 1)
-
-- 🌦 Weather Intelligence
-- 🦠 Disease Early Warning
-- 🌱 Smart Recommendations
-- 📈 Yield Prediction
-- 💰 Market Intelligence
-- 🏛 Government Scheme Advisor
-- 🎙 Voice & Regional Language support (UI selector is built; only
-  English copy is implemented)
-- 📒 Farm Activity Log (database table stubbed, no UI yet)
-- Boll Health & Cotton Quality, Post-Harvest & Selling Support, Explainable AI
-
----
-
-## What was deliberately left out of Review 1
-
-Per the brief, only the primary journey was fully built. Everything else
-in the long-term vision is represented as an honest "Coming Soon" card,
-not a fake working feature — including on the landing page itself, so a
-reviewer sees the same scope story a farmer would.
+KapasKavach's AI analysis is an **advisory tool**. Field conditions vary, and a
+result does not guarantee a crop outcome. The app never invents results: when
+data is missing it says so, and demo-mode results are labelled. Pest warnings
+reach "Act now" only from the farmer's own counts above the official economic
+threshold, and the app never names a pesticide — it sends the farmer to their
+KVK for an approved spray.

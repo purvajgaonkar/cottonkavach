@@ -12,7 +12,7 @@ that module being built.
 import datetime
 import uuid
 
-from sqlalchemy import Column, String, Integer, Float, DateTime, ForeignKey, Boolean
+from sqlalchemy import Column, String, Integer, Float, Date, DateTime, ForeignKey, Boolean
 from sqlalchemy.orm import relationship
 
 from database.db import Base
@@ -28,6 +28,11 @@ class User(Base):
     id = Column(String, primary_key=True, default=gen_id)
     mobile = Column(String, unique=True, index=True, nullable=False)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    # Mobile + PIN sign-in (no SMS needed). Only a salted hash is stored.
+    pin_hash = Column(String, nullable=True)
+    pin_failed_attempts = Column(Integer, default=0)
+    pin_locked_until = Column(DateTime, nullable=True)
 
     profile = relationship("FarmerProfile", back_populates="user", uselist=False)
     scans = relationship("Scan", back_populates="user")
@@ -83,6 +88,14 @@ class Scan(Base):
     model_version = Column(String, nullable=False)
     is_demo = Column(Boolean, default=True)
 
+    # Each model's own output, so an expert reviewing the scan sees both.
+    model1_name = Column(String, nullable=True)
+    model1_prediction = Column(String, nullable=True)
+    model1_confidence = Column(Float, nullable=True)
+    model2_name = Column(String, nullable=True)
+    model2_prediction = Column(String, nullable=True)
+    model2_confidence = Column(Float, nullable=True)
+
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
     user = relationship("User", back_populates="scans")
@@ -90,14 +103,252 @@ class Scan(Base):
 
 class FarmActivity(Base):
     """
-    Placeholder table for the future Farm Activity Log module (sowing,
-    spraying, irrigation, harvest events). Not exposed via any API in
-    Review 1 — included so the schema doesn't need to change later.
+    One farm diary entry (module 13): work done on the farm and the money
+    spent on it, or a cotton sale. The per-acre profit and loss (module 14)
+    is computed from these rows.
+
+    `amount` is rupees spent, except for activity_type "sale", where it is
+    rupees received.
     """
     __tablename__ = "farm_activities"
 
     id = Column(String, primary_key=True, default=gen_id)
-    user_id = Column(String, ForeignKey("users.id"), nullable=False)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
     activity_type = Column(String, nullable=True)
     notes = Column(String, nullable=True)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    activity_date = Column(Date, nullable=True)
+    amount = Column(Float, nullable=True)
+    quantity = Column(Float, nullable=True)
+    unit = Column(String, nullable=True)
+
+
+class PestObservation(Base):
+    """
+    A farmer's field count for one pest (module 6): pheromone-trap moths
+    for pink bollworm, or insects per leaf for sucking pests. Compared with
+    the economic threshold level (ETL) to raise pest warnings.
+    """
+    __tablename__ = "pest_observations"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    pest = Column(String, nullable=False)
+    count = Column(Float, nullable=False)
+    observed_on = Column(Date, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class CropClaim(Base):
+    """
+    A crop-damage report for a PMFBY claim (USP 5). PMFBY needs field-level
+    losses reported within 72 hours of noticing them; `noticed_at` drives
+    the countdown, and the attached ClaimPhotos form the evidence pack.
+    """
+    __tablename__ = "crop_claims"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    cause = Column(String, nullable=False)
+    noticed_at = Column(DateTime, nullable=False)
+    affected_acres = Column(Float, nullable=True)
+    notes = Column(String, nullable=True)
+    reported = Column(Boolean, default=False)
+    report_reference = Column(String, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    photos = relationship("ClaimPhoto", back_populates="claim", cascade="all, delete-orphan")
+
+
+class ClaimPhoto(Base):
+    """A damage photo, stamped with where and when it was taken."""
+    __tablename__ = "claim_photos"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    claim_id = Column(String, ForeignKey("crop_claims.id"), nullable=False, index=True)
+    filename = Column(String, nullable=False)
+    latitude = Column(Float, nullable=True)
+    longitude = Column(Float, nullable=True)
+    accuracy_m = Column(Float, nullable=True)
+    taken_at = Column(DateTime, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    claim = relationship("CropClaim", back_populates="photos")
+
+
+class ExpertQuery(Base):
+    """
+    A scan the AI was unsure about, sent to a KVK expert (USP 3). The
+    expert's label turns it into a verified test case for the research
+    evaluation (see the export endpoint in routes/expert.py).
+    """
+    __tablename__ = "expert_queries"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    scan_id = Column(String, ForeignKey("scans.id"), nullable=False, index=True)
+    image_filename = Column(String, nullable=False)
+    note = Column(String, nullable=True)
+    status = Column(String, nullable=False, default="pending")  # pending | answered
+
+    expert_label = Column(String, nullable=True)  # healthy | unhealthy | not_cotton | unclear
+    expert_disease = Column(String, nullable=True)
+    expert_reply = Column(String, nullable=True)
+    expert_name = Column(String, nullable=True)
+
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    answered_at = Column(DateTime, nullable=True)
+
+    scan = relationship("Scan")
+
+
+class PriceAlert(Base):
+    """
+    Price alert (USP 9): tell the farmer when a mandi price reaches MSP or
+    their own target. `market` is None for "any mandi in the state".
+    """
+    __tablename__ = "price_alerts"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    state = Column(String, nullable=False)
+    market = Column(String, nullable=True)
+    kind = Column(String, nullable=False)  # above_msp | above_target
+    target_price = Column(Float, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class OtpCode(Base):
+    """
+    A one-time sign-in code we generated (any OTP_PROVIDER except Twilio,
+    which keeps its own codes). Only a salted hash is stored.
+    """
+    __tablename__ = "otp_codes"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    mobile = Column(String, nullable=False, index=True)
+    code_hash = Column(String, nullable=False)
+    expires_at = Column(DateTime, nullable=False)
+    attempts = Column(Integer, default=0)
+    used = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class CalendarTask(Base):
+    """
+    A farmer's own reminder or to-do on the farm calendar (e.g. "Labour for
+    weeding, 7 am", "Collect fertilizer from the dealer"). The calendar also
+    shows crop-stage dates and diary entries, which are read from their own
+    tables rather than copied here.
+    """
+    __tablename__ = "calendar_tasks"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    title = Column(String, nullable=False)
+    category = Column(String, nullable=False, default="other")
+    task_date = Column(Date, nullable=False, index=True)
+    task_time = Column(String, nullable=True)  # "07:30", phone local time
+    notes = Column(String, nullable=True)
+    done = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class CommunityPost(Base):
+    """
+    A question or update in the farmer community. Posts carry the author's
+    district and state at the time of posting, so the feed can show "near
+    me" first. Posts reported by several farmers are hidden automatically.
+    """
+    __tablename__ = "community_posts"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    topic = Column(String, nullable=False, default="general")
+    body = Column(String, nullable=False)
+    image_filename = Column(String, nullable=True)
+    state = Column(String, nullable=True, index=True)
+    district = Column(String, nullable=True, index=True)
+    hidden = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow, index=True)
+
+    replies = relationship("CommunityReply", back_populates="post", cascade="all, delete-orphan")
+    likes = relationship("CommunityLike", cascade="all, delete-orphan")
+    reports = relationship("CommunityReport", cascade="all, delete-orphan")
+
+
+class CommunityReply(Base):
+    __tablename__ = "community_replies"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    post_id = Column(String, ForeignKey("community_posts.id"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False)
+    body = Column(String, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    post = relationship("CommunityPost", back_populates="replies")
+
+
+class CommunityLike(Base):
+    """One farmer finding a post useful; at most one per farmer per post."""
+    __tablename__ = "community_likes"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    post_id = Column(String, ForeignKey("community_posts.id"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class CommunityReport(Base):
+    """A farmer flagging a post as wrong, rude or selling something."""
+    __tablename__ = "community_reports"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    post_id = Column(String, ForeignKey("community_posts.id"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False)
+    reason = Column(String, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class Complaint(Base):
+    """
+    A farmer's complaint (fake seed, overcharged fertilizer, unpaid insurance
+    claim ...), dictated by voice and turned into a written complaint with
+    photo proof. KapasKavach cannot file it with the government itself (no
+    public API); the farmer sends it by WhatsApp, the official portal or on
+    paper, then records the reference number here to keep track.
+    """
+    __tablename__ = "complaints"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    category = Column(String, nullable=False)
+    description = Column(String, nullable=False)
+    against_name = Column(String, nullable=True)  # shop, company, office or person
+    against_place = Column(String, nullable=True)
+    incident_date = Column(Date, nullable=True)
+    amount = Column(Float, nullable=True)  # rupees involved, if any
+    status = Column(String, nullable=False, default="draft")  # draft | sent | resolved
+    sent_via = Column(String, nullable=True)
+    reference = Column(String, nullable=True)
+    sent_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    photos = relationship("ComplaintPhoto", back_populates="complaint", cascade="all, delete-orphan")
+
+
+class ComplaintPhoto(Base):
+    """Proof for a complaint (bill, product label, seed packet, field), stamped with time and place."""
+    __tablename__ = "complaint_photos"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    complaint_id = Column(String, ForeignKey("complaints.id"), nullable=False, index=True)
+    filename = Column(String, nullable=False)
+    latitude = Column(Float, nullable=True)
+    longitude = Column(Float, nullable=True)
+    accuracy_m = Column(Float, nullable=True)
+    taken_at = Column(DateTime, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    complaint = relationship("Complaint", back_populates="photos")

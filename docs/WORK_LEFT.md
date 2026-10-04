@@ -1,0 +1,140 @@
+# KapasKavach — Work Left
+
+_Last updated: 4 Oct 2026_
+
+This is the to-do list for the final-year project. It starts with what is
+already built, then lists what is left in priority order. Module numbers
+refer to the [project plan](KapasKavach%20–%20Updated%20Project%20Plan.md).
+
+---
+
+## Where the project stands
+
+**Built and working** (web app: React + FastAPI, in English, मराठी and हिंदी):
+
+| Area | Feature | Plan module |
+|---|---|---|
+| Sign-in | Mobile + PIN, SMS OTP (console / 2Factor / Twilio), forgot PIN | — |
+| Farm profile | State, district, village, farm size, sowing date; the state unlocks Maharashtra-only features | 1 |
+| Disease scan | Two models (ResNet-50 + ResNet-101), healthy / unhealthy / uncertain — Maharashtra only | 2 |
+| Ask a KVK expert | Unsure scans go to an expert page; answers export as a labelled test set (CSV) | USP 3 |
+| Crop stage | Growth stage from the sowing date, with this week's tasks | 3 |
+| Weather & spraying | 7-day forecast, hourly spray windows, spray-safety checklist | 5, USP 1 |
+| Pest warning | Pink bollworm, whitefly, jassid risk from stage + weather + trap counts — Maharashtra only | 6, 15 |
+| Market | Live Agmarknet mandi prices, trend, sell/hold signal, MSP, earnings calculator | 9 |
+| Price alerts | In-app alert when a mandi reaches MSP or the farmer's target | USP 9 |
+| Cotton news | Cotton market headlines in the farmer's language | 9 |
+| Farm diary & profit | Costs and sales by voice, season profit per acre | 13, 14 |
+| Farm calendar | Daily tasks with time and repeats, crop-stage dates, diary entries, suggested tasks | 3, 13 |
+| Farmer community | Posts with photos, answers, "useful", district / state / India feeds, report & auto-hide | new |
+| Government schemes | Central + Maharashtra schemes, ranked by what matters now | 11 |
+| Crop-damage claim | 72-hour PMFBY countdown, GPS + time-stamped photos, printable pack | USP 5 |
+| Helplines & complaints | 17 helplines; spoken complaint → written complaint with photo proof, shared in one tap, tracked | new |
+| Voice | Dictation in all three languages; voice navigation to every page | 12 |
+
+---
+
+## 1. Research core — needed to complete the project
+
+These are what the project is graded on. Nothing here is built yet.
+
+- [ ] **Kapas Sahayak — the Marathi RAG assistant** (research contribution)
+  - [ ] Collect the knowledge base: ICAR-CICR cotton package of practices,
+        PDKV Akola / VNMKV Parbhani / MPKV Rahuri advisories, weekly
+        Maharashtra agro-met advisories, PMFBY and MahaDBT guidelines,
+        CIB&RC-approved pesticide labels. Check which exist in Marathi.
+  - [ ] Split documents into passages, embed them, store them in a vector index.
+  - [ ] Answer questions with citations to the source document (module 15).
+  - [ ] Make it stage-aware: pass the farm's growth stage, location and weather.
+  - [ ] Let it call the existing modules as tools (crop stage, weather, pest
+        risk, mandi price, schemes, scan result).
+  - [ ] Voice in and voice out in Marathi, Hindi and English; handle Varhadi.
+  - [ ] Send low-confidence answers to the KVK expert queue instead of guessing.
+- [ ] **Evaluation**
+  - [ ] Test set of 200–300 real cotton questions in Marathi, with reference
+        answers checked by an agronomist.
+  - [ ] Compare three systems: plain LLM, general-crop RAG, KapasKavach.
+  - [ ] Score correctness, faithfulness to sources, citation accuracy and
+        Marathi fluency (expert + automatic scoring).
+  - [ ] Report the photo model's precision, recall and F1 on Maharashtra field
+        images (use the expert-labelled CSV export).
+  - [ ] User study with 10–20 cotton farmers on usefulness and ease of voice use.
+- [ ] **Report / paper**: related work must cover MahaVISTAAR, Farmer.CHAT,
+      CottonAce and Plantix.
+- [ ] _Optional second contribution_: forecast pink bollworm and whitefly risk
+      from weather + trap-count history, if historical pest data can be found.
+
+## 2. Open decisions (from the project plan)
+
+- [ ] Confirm the role of the RAG system (recommended: voice/chat front door that calls the other modules).
+- [ ] Confirm pilot region (recommended: Vidarbha, rainfed kharif cotton).
+- [ ] Confirm channel (recommended: Android app + WhatsApp bot; web app is fine for the prototype).
+- [ ] Team size, submission date, paper target (Q8).
+- [ ] Find an agronomist / KVK contact for the test set and content review (Q9).
+- [ ] Decide what a farmer outside Maharashtra sees after uploading a diseased-crop photo.
+
+## 3. Modules from the plan not built yet
+
+- [ ] **Treatment recommendations** (module 4) — blocked until the disease
+      model is multi-class (names the disease, not just healthy / unhealthy).
+      Only CIB&RC-approved products, from the state university package of practices.
+- [ ] **Multi-class disease model** — retrain on Maharashtra field photos with disease labels.
+- [ ] **Scan explanation** — heatmap (Grad-CAM) showing which part of the leaf the model looked at (module 15).
+- [ ] **Yield prediction** (module 7).
+- [ ] **Boll health and quality** from boll photos, linked to CCI grading (module 8).
+- [ ] **Warehouses and storage** — WDRA-registered warehouses, MSWC in Maharashtra (module 10).
+- [ ] **Post-harvest hand-off** to CCI Kapas Kisan slot booking (module 16).
+
+## 4. USPs not built yet
+
+- [ ] Village outbreak map from anonymised scan results (Maharashtra).
+- [ ] Offline disease detection on the phone (compressed model; compare accuracy with the full model).
+- [ ] Seed and pesticide label check (flags unregistered products and illegal HTBt seed).
+- [ ] Brand-neutral shopping list (active ingredient and quantity, no brands).
+- [ ] Weekly personalised voice bulletin on WhatsApp.
+
+## 5. Gaps in features that are built
+
+- [ ] Price alerts and calendar reminders only show inside the app — send them
+      by SMS / WhatsApp / push notification.
+- [ ] Community: no live updates (reopen to refresh) and no moderator screen
+      (only auto-hide after 3 reports).
+- [ ] Complaints: the app cannot file into government portals (no public API);
+      the farmer sends them by WhatsApp / portal / print. Optional: clean up the
+      spoken text into a formal complaint with the RAG assistant's LLM.
+- [ ] Cotton news uses Google News RSS — personal, non-commercial use only.
+      Switch to a licensed feed or publishers' own RSS before any public launch.
+- [ ] Weather uses Open-Meteo as a stand-in — switch to IMD / Meghdoot and
+      MahaVedh village stations once API access is granted.
+- [ ] Android app (wrap the web app, e.g. as a PWA or with Capacitor) and the WhatsApp bot.
+
+## 6. Before real farmers use it
+
+- [ ] **Login tokens (top priority).** Every API call is keyed only by the
+      farmer's id, so anyone who knows an id can read that farmer's data,
+      post in the community as them, or see their complaints (name, mobile,
+      location). Issue a session token at sign-in and check it on every request.
+- [ ] **Automated tests** — there are none; features were tested by hand and in a headless browser.
+- [ ] **Database migrations** — move from `database/migrate.py` to Alembic; move to PostgreSQL.
+- [ ] **Expert review of all advice text** — stage tasks, pest thresholds, spray
+      rules, selling tips, scheme amounts.
+- [ ] **Language review** — a native speaker (ideally a farmer or KVK contact)
+      should check the Marathi and Hindi farming terms.
+- [ ] **Re-check helpline numbers and scheme details every season**
+      (`frontend/src/data/helplines.js`, `backend/services/schemes.py`). The
+      Maharashtra agri-complaint WhatsApp number dates from 2024 — confirm it is still active.
+- [ ] Deploy behind HTTPS (needed for GPS and voice on phones).
+
+---
+
+## Notes for setting up from GitHub
+
+- The model files (`resnet50_best.pth`, `resnet101_best.pth`,
+  `best_densenet121_binary.pth`) are **not in the repository** — they are
+  larger than GitHub's 100 MB file limit. Keep them in the project root, or
+  share them by Google Drive / Git LFS. Without them, set `USE_MOCK_MODEL=true`.
+- `.env` files are not in the repository. Copy `backend/.env.example` and
+  `frontend/.env.example` to `.env`.
+- Start the backend with the project's virtual environment
+  (`backend\venv_new\Scripts\python.exe -m uvicorn main:app --reload --port 8000`);
+  the system Python does not have `torchvision`.

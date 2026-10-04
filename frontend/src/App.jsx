@@ -1,16 +1,36 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AppProvider, useApp } from "./context/AppContext";
+import { I18nProvider } from "./i18n/I18nProvider";
+import { VoiceProvider } from "./voice/VoiceProvider";
 import Landing from "./pages/Landing";
 import GetStarted from "./pages/GetStarted";
 import VerifyOtp from "./pages/VerifyOtp";
-import Onboarding from "./pages/Onboarding";
-import Dashboard from "./pages/Dashboard";
-import Scan from "./pages/Scan";
-import Analyzing from "./pages/Analyzing";
-import Result from "./pages/Result";
-import History from "./pages/History";
-import More from "./pages/More";
-import Market from "./pages/Market";
+import PinEntry from "./pages/PinEntry";
+
+// Signed-in pages load on demand to keep the first download small on slow networks.
+const Onboarding = lazy(() => import("./pages/Onboarding"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Scan = lazy(() => import("./pages/Scan"));
+const Analyzing = lazy(() => import("./pages/Analyzing"));
+const Result = lazy(() => import("./pages/Result"));
+const History = lazy(() => import("./pages/History"));
+const More = lazy(() => import("./pages/More"));
+const Market = lazy(() => import("./pages/Market"));
+const Weather = lazy(() => import("./pages/Weather"));
+const FarmDiary = lazy(() => import("./pages/FarmDiary"));
+const Pests = lazy(() => import("./pages/Pests"));
+const Schemes = lazy(() => import("./pages/Schemes"));
+const Claims = lazy(() => import("./pages/Claims"));
+const ClaimDetail = lazy(() => import("./pages/ClaimDetail"));
+const ExpertReview = lazy(() => import("./pages/ExpertReview"));
+const Credits = lazy(() => import("./pages/Credits"));
+const Calendar = lazy(() => import("./pages/Calendar"));
+const Community = lazy(() => import("./pages/Community"));
+const CommunityPost = lazy(() => import("./pages/CommunityPost"));
+const Help = lazy(() => import("./pages/Help"));
+const NewComplaint = lazy(() => import("./pages/NewComplaint"));
+const ComplaintDetail = lazy(() => import("./pages/ComplaintDetail"));
 
 function RequireAuth({ children }) {
   const { userId } = useApp();
@@ -24,11 +44,20 @@ function AppRoutes() {
       <Route path="/" element={<Landing />} />
       <Route path="/get-started" element={<GetStarted />} />
       <Route path="/verify-otp" element={<VerifyOtp />} />
+      <Route path="/pin" element={<PinEntry />} />
       <Route
         path="/onboarding"
         element={
           <RequireAuth>
             <Onboarding />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <RequireAuth>
+            <Onboarding editing />
           </RequireAuth>
         }
       />
@@ -88,6 +117,105 @@ function AppRoutes() {
           </RequireAuth>
         }
       />
+      <Route
+        path="/weather"
+        element={
+          <RequireAuth>
+            <Weather />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/diary"
+        element={
+          <RequireAuth>
+            <FarmDiary />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/pests"
+        element={
+          <RequireAuth>
+            <Pests />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/schemes"
+        element={
+          <RequireAuth>
+            <Schemes />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/claim"
+        element={
+          <RequireAuth>
+            <Claims />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/claim/:claimId"
+        element={
+          <RequireAuth>
+            <ClaimDetail />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/calendar"
+        element={
+          <RequireAuth>
+            <Calendar />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/community"
+        element={
+          <RequireAuth>
+            <Community />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/community/:postId"
+        element={
+          <RequireAuth>
+            <CommunityPost />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/help"
+        element={
+          <RequireAuth>
+            <Help />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/complaints/new"
+        element={
+          <RequireAuth>
+            <NewComplaint />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/complaints/:complaintId"
+        element={
+          <RequireAuth>
+            <ComplaintDetail />
+          </RequireAuth>
+        }
+      />
+      {/* KVK experts: protected by EXPERT_ACCESS_CODE, not a farmer login */}
+      <Route path="/expert" element={<ExpertReview />} />
+      <Route path="/credits" element={<Credits />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
@@ -95,10 +223,16 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <AppProvider>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
-    </AppProvider>
+    <I18nProvider>
+      <AppProvider>
+        <BrowserRouter>
+          <VoiceProvider>
+            <Suspense fallback={<div className="min-h-screen bg-cotton-50" />}>
+              <AppRoutes />
+            </Suspense>
+          </VoiceProvider>
+        </BrowserRouter>
+      </AppProvider>
+    </I18nProvider>
   );
 }

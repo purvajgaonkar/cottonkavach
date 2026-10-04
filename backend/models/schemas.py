@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Optional, List
 from pydantic import BaseModel, Field
 
@@ -64,12 +65,14 @@ class PredictResponse(BaseModel):
     comparison: PredictionComparison
     status: str
     is_demo: bool
+    scan_id: Optional[str] = None
 
 class ScanOut(BaseModel):
     model_config = {"protected_namespaces": (), "from_attributes": True}
 
     id: str
     date: str
+    created_at: Optional[str] = None  # ISO date-time, for localized display
     prediction: str
     confidence: float
     model_version: str
@@ -78,3 +81,52 @@ class ScanOut(BaseModel):
 
 class ScanListResponse(BaseModel):
     scans: List[ScanOut]
+
+
+class CropStatusResponse(BaseModel):
+    state: Optional[str] = None
+    supported_region: bool
+    features: dict[str, bool]
+
+    sowing_date: Optional[str] = None
+    das: Optional[int] = None
+    stage: Optional[str] = None
+    stage_index: Optional[int] = None
+    stage_count: int
+    days_into_stage: Optional[int] = None
+    stage_length: Optional[int] = None
+    next_stage: Optional[str] = None
+    days_to_next_stage: Optional[int] = None
+
+
+ACTIVITY_TYPES = (
+    "seed", "sowing", "fertilizer", "spraying", "irrigation",
+    "weeding", "labour", "picking", "sale", "other",
+)
+
+
+class ActivityIn(BaseModel):
+    activity_type: str = Field(..., pattern="^(" + "|".join(ACTIVITY_TYPES) + ")$")
+    activity_date: date
+    amount: Optional[float] = Field(None, ge=0)
+    quantity: Optional[float] = Field(None, ge=0)
+    unit: Optional[str] = Field(None, max_length=20)
+    notes: Optional[str] = Field(None, max_length=500)
+
+
+class ActivityOut(ActivityIn):
+    model_config = {"from_attributes": True}
+
+    id: str
+
+
+class FinanceSummary(BaseModel):
+    season: str
+    season_start: date
+    spent: float
+    earned: float
+    profit: float
+    farm_size_acres: Optional[float] = None
+    profit_per_acre: Optional[float] = None
+    spent_by_type: dict[str, float]
+    entry_count: int
