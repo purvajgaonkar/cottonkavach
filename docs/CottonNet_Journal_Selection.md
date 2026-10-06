@@ -271,3 +271,6 @@ Before submitting to any high-impact journal, verify that the following points a
 - [ ] **Correct the EfficientNet Comparison:** State that EfficientNet-B0 achieved 99.1% internal accuracy, but the difference from CottonNet (95.0%) was not statistically significant, so CottonNet should not be presented as superior on accuracy alone. Emphasize that CottonNet’s contribution is its scratch-trained architecture together with the robustness and shortcut-learning evaluation.
 - [ ] **Correct the Powdery Mildew Statement:** Clarify that Powdery Mildew was outside the model's five-class label space and was included in the external-photo evaluation, where all five Powdery Mildew photographs were incorrectly classified as Curl Virus, demonstrating a limitation of the current reject mechanism rather than a successful rejection experiment.
 - [ ] **Report Inference Latency on Hardware:** Provide measured inference runtime (milliseconds per image) on CPU and GPU hardware to substantiate the lightweight, practical suitability of the 7.92M parameter design.
+
+
+## **Concerns: https://chatgpt.com/s/t_6ac527b5f9cc8191aa81e01d61ebcbbb**
