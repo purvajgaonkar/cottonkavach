@@ -1,6 +1,6 @@
 """
 Farmer community: questions, field updates and photos shared between cotton
-farmers, so they can talk inside KapasKavach instead of scattered WhatsApp
+farmers, so they can talk inside CottonKavach instead of scattered WhatsApp
 groups. Open to all of India; the feed shows the farmer's own district first.
 
 Safety:

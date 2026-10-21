@@ -25,9 +25,9 @@ export default function PageHero({ image, icon, title, subtitle, back = "/dashbo
 
       <div className="relative">
         <header className="container-px flex items-center justify-between gap-3 py-5">
-          <Link to="/dashboard" className="flex items-center gap-2.5" aria-label="KapasKavach">
+          <Link to="/dashboard" className="flex items-center gap-2.5" aria-label="CottonKavach">
             <ShieldMark className="h-8 w-8" tone="light" />
-            <span className="hidden font-display text-lg font-semibold sm:inline">KapasKavach</span>
+            <span className="hidden font-display text-lg font-semibold sm:inline">CottonKavach</span>
           </Link>
           <div className="flex items-center gap-2">
             <LanguageSelector light />

@@ -1,8 +1,8 @@
-# 🛡🌱 KapasKavach — AI Cotton Crop Protection
+# 🛡🌱 CottonKavach — AI Cotton Crop Protection
 
-**Kapas Kavach ≈ "Cotton Shield."**
+**Cotton Kavach ≈ "Cotton Shield."**
 
-KapasKavach is a final-year research project: one app that helps Indian
+CottonKavach is a final-year research project: one app that helps Indian
 cotton farmers through the whole season, from sowing to selling, in
 **Marathi, Hindi and English**. It starts in Maharashtra (Vidarbha), and most
 features are open to cotton farmers anywhere in India.
@@ -211,7 +211,7 @@ Full, interactive reference at `/docs`.
 
 ## Trust & safety
 
-KapasKavach's AI analysis is an **advisory tool**. Field conditions vary, and a
+CottonKavach's AI analysis is an **advisory tool**. Field conditions vary, and a
 result does not guarantee a crop outcome. The app never invents results: when
 data is missing it says so, and demo-mode results are labelled. Pest warnings
 reach "Act now" only from the farmer's own counts above the official economic

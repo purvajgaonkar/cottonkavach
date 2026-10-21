@@ -128,7 +128,7 @@ export default function Onboarding({ editing = false }) {
         <div className="flex items-center gap-2.5">
           <ShieldMark className="h-8 w-8" />
           <span className="font-display text-lg font-semibold text-shield-950">
-            {editing ? t("onboarding.editTitle") : "KapasKavach"}
+            {editing ? t("onboarding.editTitle") : "CottonKavach"}
           </span>
         </div>
         <LanguageSelector />

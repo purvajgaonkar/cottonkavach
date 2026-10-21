@@ -1,4 +1,4 @@
-# KapasKavach — Work Left
+# CottonKavach — Work Left
 
 _Last updated: 4 Oct 2026_
 
@@ -53,7 +53,7 @@ These are what the project is graded on. Nothing here is built yet.
 - [ ] **Evaluation**
   - [ ] Test set of 200–300 real cotton questions in Marathi, with reference
         answers checked by an agronomist.
-  - [ ] Compare three systems: plain LLM, general-crop RAG, KapasKavach.
+  - [ ] Compare three systems: plain LLM, general-crop RAG, CottonKavach.
   - [ ] Score correctness, faithfulness to sources, citation accuracy and
         Marathi fluency (expert + automatic scoring).
   - [ ] Report the photo model's precision, recall and F1 on Maharashtra field

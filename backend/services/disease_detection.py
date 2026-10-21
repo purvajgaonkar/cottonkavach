@@ -1,5 +1,5 @@
 """
-KapasKavach two-model cotton image inference service.
+CottonKavach two-model cotton image inference service.
 
 Models:
     - ResNet-50

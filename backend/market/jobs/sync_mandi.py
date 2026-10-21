@@ -44,7 +44,7 @@ def parse_args():
     parser = argparse.ArgumentParser(
         description=(
             "Sync AGMARKNET cotton mandi "
-            "prices into KapasKavach."
+            "prices into CottonKavach."
         )
     )
 

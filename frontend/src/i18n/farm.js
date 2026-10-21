@@ -186,7 +186,7 @@ export const FARM_MESSAGES = {
 
     "more.title": "More",
     "more.profileIncomplete": "Profile not fully set up yet",
-    "more.coming": "Coming to KapasKavach",
+    "more.coming": "Coming to CottonKavach",
     "more.logout": "Log out",
     "more.module.weather": "Weather & spray advice",
     "more.module.pests": "Pest early warning",
@@ -339,7 +339,7 @@ export const FARM_MESSAGES = {
 
     "more.title": "अधिक",
     "more.profileIncomplete": "प्रोफाइल अजून पूर्ण नाही",
-    "more.coming": "कापसकवचमध्ये लवकरच",
+    "more.coming": "कॉटनकवचमध्ये लवकरच",
     "more.logout": "बाहेर पडा",
     "more.module.weather": "हवामान व फवारणी सल्ला",
     "more.module.pests": "कीड पूर्वसूचना",
@@ -492,7 +492,7 @@ export const FARM_MESSAGES = {
 
     "more.title": "और",
     "more.profileIncomplete": "प्रोफ़ाइल अभी पूरी नहीं",
-    "more.coming": "कपासकवच में जल्द",
+    "more.coming": "कॉटनकवच में जल्द",
     "more.logout": "लॉग आउट",
     "more.module.weather": "मौसम और छिड़काव सलाह",
     "more.module.pests": "कीट पूर्व चेतावनी",

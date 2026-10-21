@@ -21,7 +21,7 @@ if not account_sid or not auth_token:
 client = Client(account_sid, auth_token)
 
 service = client.verify.v2.services.create(
-    friendly_name="KapasKavach OTP"
+    friendly_name="CottonKavach OTP"
 )
 
 print()

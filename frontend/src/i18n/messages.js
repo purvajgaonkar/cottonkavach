@@ -179,7 +179,7 @@ export const MESSAGES = {
     "market.tips.receipt.title": "Always take a receipt",
     "market.tips.receipt.body": "Ask for a written sale slip with weight, rate and total before you leave.",
 
-    "market.disclaimer": "Prices are from Agmarknet, Government of India. Actual rates vary by mandi, quality and moisture. KapasKavach does not guarantee future prices.",
+    "market.disclaimer": "Prices are from Agmarknet, Government of India. Actual rates vary by mandi, quality and moisture. CottonKavach does not guarantee future prices.",
   },
 
   mr: {
@@ -293,7 +293,7 @@ export const MESSAGES = {
     "market.tips.receipt.title": "पावती नक्की घ्या",
     "market.tips.receipt.body": "निघण्यापूर्वी वजन, दर आणि एकूण रक्कम असलेली लेखी पावती मागा.",
 
-    "market.disclaimer": "दर भारत सरकारच्या ॲगमार्कनेटवरून घेतले आहेत. प्रत्यक्ष दर बाजार, गुणवत्ता आणि ओलाव्यानुसार बदलतात. कापसकवच भविष्यातील दरांची हमी देत नाही.",
+    "market.disclaimer": "दर भारत सरकारच्या ॲगमार्कनेटवरून घेतले आहेत. प्रत्यक्ष दर बाजार, गुणवत्ता आणि ओलाव्यानुसार बदलतात. कॉटनकवच भविष्यातील दरांची हमी देत नाही.",
   },
 
   hi: {
@@ -407,6 +407,6 @@ export const MESSAGES = {
     "market.tips.receipt.title": "रसीद ज़रूर लें",
     "market.tips.receipt.body": "जाने से पहले वज़न, भाव और कुल रकम वाली लिखित पर्ची माँगें।",
 
-    "market.disclaimer": "भाव भारत सरकार के एगमार्कनेट से लिए गए हैं। असली भाव मंडी, गुणवत्ता और नमी के अनुसार बदलते हैं। कपासकवच भविष्य के भावों की गारंटी नहीं देता।",
+    "market.disclaimer": "भाव भारत सरकार के एगमार्कनेट से लिए गए हैं। असली भाव मंडी, गुणवत्ता और नमी के अनुसार बदलते हैं। कॉटनकवच भविष्य के भावों की गारंटी नहीं देता।",
   },
 };

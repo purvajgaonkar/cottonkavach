@@ -53,7 +53,7 @@ export default function Landing() {
         <header className="container-px relative z-30 flex items-center justify-between py-5">
           <div className="flex items-center gap-2.5">
             <ShieldMark className="h-9 w-9" tone="light" />
-            <span className="font-display text-xl font-semibold">KapasKavach</span>
+            <span className="font-display text-xl font-semibold">CottonKavach</span>
           </div>
           <div className="flex items-center gap-3">
             <LanguageSelector light />
@@ -257,7 +257,7 @@ export default function Landing() {
       <footer className="container-px flex flex-col items-center gap-3 py-8 text-center text-xs text-shield-700/70 sm:flex-row sm:justify-between">
         <div className="flex items-center gap-2">
           <ShieldMark className="h-5 w-5" />
-          <span className="font-semibold text-shield-900">KapasKavach</span>
+          <span className="font-semibold text-shield-900">CottonKavach</span>
         </div>
         <p>{t("landing.footer")}</p>
         <Link to="/credits" className="font-semibold underline underline-offset-2">

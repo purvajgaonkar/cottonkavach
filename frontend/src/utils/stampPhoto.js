@@ -69,7 +69,7 @@ export async function stampPhoto(file, takenAt, position) {
 
   ctx.textAlign = "right";
   ctx.font = `700 ${fontSize}px sans-serif`;
-  ctx.fillText("KapasKavach", width - pad, height - band + band * 0.32);
+  ctx.fillText("CottonKavach", width - pad, height - band + band * 0.32);
 
   return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
 }

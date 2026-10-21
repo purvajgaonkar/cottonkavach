@@ -51,7 +51,7 @@ export default function ExpertReview() {
       <header className="container-px flex items-center justify-between gap-3 border-b border-shield-100 py-4">
         <div className="flex items-center gap-2.5">
           <ShieldMark className="h-8 w-8" />
-          <span className="font-display text-lg font-semibold text-shield-950">KapasKavach · Expert review</span>
+          <span className="font-display text-lg font-semibold text-shield-950">CottonKavach · Expert review</span>
         </div>
         {code && state.status === "ready" && (
           <a

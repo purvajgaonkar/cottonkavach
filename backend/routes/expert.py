@@ -221,5 +221,5 @@ def export_labelled_cases(db: Session = Depends(get_db)):
     return StreamingResponse(
         iter([out.getvalue()]),
         media_type="text/csv",
-        headers={"Content-Disposition": 'attachment; filename="kapaskavach_expert_labels.csv"'},
+        headers={"Content-Disposition": 'attachment; filename="cottonkavach_expert_labels.csv"'},
     )

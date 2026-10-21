@@ -1,5 +1,5 @@
 """
-Which KapasKavach features a farm can use, based on its state.
+Which CottonKavach features a farm can use, based on its state.
 
 Project decision (see "KapasKavach – Updated Project Plan"): disease
 detection, pest/disease early warning and treatment recommendations are

@@ -153,7 +153,7 @@ export default function Dashboard() {
         <header className="container-px relative flex items-center justify-between py-5">
           <div className="flex items-center gap-2.5">
             <ShieldMark className="h-8 w-8" tone="light" />
-            <span className="font-display text-lg font-semibold">KapasKavach</span>
+            <span className="font-display text-lg font-semibold">CottonKavach</span>
           </div>
           <LanguageSelector light />
         </header>

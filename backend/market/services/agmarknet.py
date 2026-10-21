@@ -23,7 +23,7 @@ HEADERS = {
     "Content-Type": "application/json",
     "Origin": "https://agmarknet.gov.in",
     "Referer": "https://agmarknet.gov.in/",
-    "User-Agent": "KapasKavach/0.1 (cotton price advisory)",
+    "User-Agent": "CottonKavach/0.1 (cotton price advisory)",
 }
 
 RETRY_DELAYS = (1.0, 3.0)

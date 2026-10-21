@@ -50,7 +50,7 @@ export const CLAIM_MESSAGES = {
     "claim.location": "Location",
     "claim.crop": "Crop",
     "claim.cottonSown": "Cotton, sown {date}",
-    "claim.generated": "Prepared with KapasKavach on {when}",
+    "claim.generated": "Prepared with CottonKavach on {when}",
     "claim.photoNoGps": "location not recorded",
 
     "cause.heavy_rain": "Heavy rain / waterlogging",
@@ -112,7 +112,7 @@ export const CLAIM_MESSAGES = {
     "claim.location": "ठिकाण",
     "claim.crop": "पीक",
     "claim.cottonSown": "कापूस, पेरणी {date}",
-    "claim.generated": "कापसकवचद्वारे {when} रोजी तयार",
+    "claim.generated": "कॉटनकवचद्वारे {when} रोजी तयार",
     "claim.photoNoGps": "ठिकाण नोंदलेले नाही",
 
     "cause.heavy_rain": "अतिवृष्टी / पाणी साचणे",
@@ -174,7 +174,7 @@ export const CLAIM_MESSAGES = {
     "claim.location": "स्थान",
     "claim.crop": "फ़सल",
     "claim.cottonSown": "कपास, बुवाई {date}",
-    "claim.generated": "कपासकवच द्वारा {when} को तैयार",
+    "claim.generated": "कॉटनकवच द्वारा {when} को तैयार",
     "claim.photoNoGps": "स्थान दर्ज नहीं",
 
     "cause.heavy_rain": "भारी बारिश / जलभराव",

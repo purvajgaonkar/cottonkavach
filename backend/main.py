@@ -63,8 +63,8 @@ if os.getenv("MARKET_AUTO_SYNC", "true").lower() == "true":
     threading.Thread(target=_market_auto_sync, name="market-sync", daemon=True).start()
 
 app = FastAPI(
-    title="KapasKavach API",
-    description="Review 1 prototype backend for KapasKavach — AI cotton crop protection.",
+    title="CottonKavach API",
+    description="Review 1 prototype backend for CottonKavach — AI cotton crop protection.",
     version="0.1.0",
 )
 
@@ -98,9 +98,9 @@ app.include_router(complaints.router)
 @app.get("/")
 def root():
     return {
-        "service": "KapasKavach API",
+        "service": "CottonKavach API",
         "status": "ok",
-        "note": "KapasKavach two-model inference using ResNet-50 and ResNet-101.",
+        "note": "CottonKavach two-model inference using ResNet-50 and ResNet-101.",
     }
 
 

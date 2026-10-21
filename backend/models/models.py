@@ -1,5 +1,5 @@
 """
-Database schema for the KapasKavach Review 1 prototype.
+Database schema for the CottonKavach Review 1 prototype.
 
 Only the entities needed for the core journey (mobile auth -> profile ->
 scan -> result -> history) are fully implemented. Farm and Crop details are
@@ -315,7 +315,7 @@ class Complaint(Base):
     """
     A farmer's complaint (fake seed, overcharged fertilizer, unpaid insurance
     claim ...), dictated by voice and turned into a written complaint with
-    photo proof. KapasKavach cannot file it with the government itself (no
+    photo proof. CottonKavach cannot file it with the government itself (no
     public API); the farmer sends it by WhatsApp, the official portal or on
     paper, then records the reference number here to keep track.
     """

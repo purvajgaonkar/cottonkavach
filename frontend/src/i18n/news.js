@@ -10,7 +10,7 @@ export const NEWS_MESSAGES = {
     "news.showMore": "Show more news",
     "news.showLess": "Show less",
     "news.disclaimer":
-      "Headlines from Google News. KapasKavach does not check these articles — prices and claims in the news may differ from your mandi.",
+      "Headlines from Google News. CottonKavach does not check these articles — prices and claims in the news may differ from your mandi.",
     "time.justNow": "just now",
     "time.minutesAgo": "{n} min ago",
     "time.hoursAgo": "{n} h ago",
@@ -26,7 +26,7 @@ export const NEWS_MESSAGES = {
     "news.showMore": "आणखी बातम्या",
     "news.showLess": "कमी दाखवा",
     "news.disclaimer":
-      "बातम्या Google News वरून. कापसकवच या बातम्या तपासत नाही — बातमीतील दर तुमच्या बाजार समितीपेक्षा वेगळे असू शकतात.",
+      "बातम्या Google News वरून. कॉटनकवच या बातम्या तपासत नाही — बातमीतील दर तुमच्या बाजार समितीपेक्षा वेगळे असू शकतात.",
     "time.justNow": "आत्ताच",
     "time.minutesAgo": "{n} मिनिटांपूर्वी",
     "time.hoursAgo": "{n} तासांपूर्वी",
@@ -42,7 +42,7 @@ export const NEWS_MESSAGES = {
     "news.showMore": "और ख़बरें",
     "news.showLess": "कम दिखाएँ",
     "news.disclaimer":
-      "ख़बरें Google News से। कपासकवच इन ख़बरों की जाँच नहीं करता — ख़बरों के भाव आपकी मंडी से अलग हो सकते हैं।",
+      "ख़बरें Google News से। कॉटनकवच इन ख़बरों की जाँच नहीं करता — ख़बरों के भाव आपकी मंडी से अलग हो सकते हैं।",
     "time.justNow": "अभी",
     "time.minutesAgo": "{n} मिनट पहले",
     "time.hoursAgo": "{n} घंटे पहले",

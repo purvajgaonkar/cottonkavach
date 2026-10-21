@@ -3,7 +3,7 @@
 export const DIARY_MESSAGES = {
   en: {
     "diary.title": "Farm diary",
-    "diary.subtitle": "Note the work you do and what you spend. KapasKavach adds up your profit.",
+    "diary.subtitle": "Note the work you do and what you spend. CottonKavach adds up your profit.",
     "diary.season": "Season {season}",
     "diary.spent": "Spent",
     "diary.earned": "Earned",
@@ -53,7 +53,7 @@ export const DIARY_MESSAGES = {
 
   mr: {
     "diary.title": "शेत नोंदवही",
-    "diary.subtitle": "शेतात केलेली कामे आणि खर्च नोंदवा. कापसकवच तुमचा नफा मोजेल.",
+    "diary.subtitle": "शेतात केलेली कामे आणि खर्च नोंदवा. कॉटनकवच तुमचा नफा मोजेल.",
     "diary.season": "हंगाम {season}",
     "diary.spent": "खर्च",
     "diary.earned": "उत्पन्न",
@@ -103,7 +103,7 @@ export const DIARY_MESSAGES = {
 
   hi: {
     "diary.title": "खेत डायरी",
-    "diary.subtitle": "खेत के काम और खर्च लिखें। कपासकवच आपका मुनाफ़ा जोड़ेगा।",
+    "diary.subtitle": "खेत के काम और खर्च लिखें। कॉटनकवच आपका मुनाफ़ा जोड़ेगा।",
     "diary.season": "सीज़न {season}",
     "diary.spent": "खर्च",
     "diary.earned": "कमाई",

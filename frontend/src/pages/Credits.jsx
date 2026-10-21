@@ -13,7 +13,7 @@ export default function Credits() {
       <header className="container-px flex items-center justify-between py-5">
         <Link to="/" className="flex items-center gap-2.5">
           <ShieldMark className="h-8 w-8" />
-          <span className="font-display text-lg font-semibold text-shield-950">KapasKavach</span>
+          <span className="font-display text-lg font-semibold text-shield-950">CottonKavach</span>
         </Link>
         <LanguageSelector />
       </header>

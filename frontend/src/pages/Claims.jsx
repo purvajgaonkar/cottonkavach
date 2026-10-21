@@ -191,7 +191,7 @@ export function ClaimHeader() {
     <header className="container-px flex items-center justify-between gap-3 py-5 print:hidden">
       <Link to="/dashboard" className="flex items-center gap-2.5">
         <ShieldMark className="h-8 w-8" />
-        <span className="hidden font-display text-lg font-semibold text-shield-950 sm:inline">KapasKavach</span>
+        <span className="hidden font-display text-lg font-semibold text-shield-950 sm:inline">CottonKavach</span>
       </Link>
       <div className="flex items-center gap-2">
         <LanguageSelector />

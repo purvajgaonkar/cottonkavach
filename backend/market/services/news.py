@@ -7,7 +7,7 @@ as English trade news. Its terms allow personal, non-commercial use, which
 fits this research prototype; a production app needs a licensed feed (or
 the publishers' own RSS) instead. Swap `_fetch_feed` to change source.
 
-Only headlines, the publisher and a link go to the farmer. KapasKavach does
+Only headlines, the publisher and a link go to the farmer. CottonKavach does
 not check or summarise the articles, and the page says so.
 """
 import re
