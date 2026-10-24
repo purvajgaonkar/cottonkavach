@@ -6,13 +6,18 @@ import Button from "../components/Button";
 import { api } from "../services/api";
 import { useApp } from "../context/AppContext";
 import { useI18n } from "../i18n/I18nProvider";
+import { scanLabel } from "../i18n/disease";
 import PageHero from "../components/PageHero";
 
 const STYLE = {
-  unhealthy: { icon: "⚠️", circle: "bg-alert-500/15" },
+  disease: { icon: "⚠️", circle: "bg-alert-500/15" },
   uncertain: { icon: "❔", circle: "bg-turmeric-500/15" },
+  retake: { icon: "📷", circle: "bg-turmeric-500/15" },
   healthy: { icon: "🌱", circle: "bg-shield-100" },
 };
+
+// CottonNet diseases share one style; "unhealthy" is from the earlier model pair.
+const styleFor = (prediction) => STYLE[prediction] ?? (prediction === "uncertain" ? STYLE.uncertain : STYLE.disease);
 
 export default function History() {
   const { userId } = useApp();
@@ -59,7 +64,7 @@ export default function History() {
         {state.status === "ready" && state.scans.length > 0 && (
           <ul className="mt-2 space-y-3">
             {state.scans.map((s) => {
-              const style = STYLE[s.prediction] ?? STYLE.uncertain;
+              const style = styleFor(s.prediction);
               const expert = expertByScan[s.id];
               return (
                 <li key={s.id} className="rounded-xl2 border border-shield-100 bg-cotton-50 p-4 shadow-card">
@@ -69,7 +74,7 @@ export default function History() {
                     </div>
                     <div className="flex-1">
                       <p className="text-sm font-bold text-shield-950">
-                        {t(`health.${s.prediction}`)}
+                        {scanLabel(t, s.prediction)}
                         {s.is_demo && (
                           <span className="ml-2 rounded-full bg-turmeric-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-turmeric-600">
                             {t("history.demoBadge")}
@@ -79,7 +84,7 @@ export default function History() {
                       <p className="text-xs text-shield-700/70">{s.created_at ? dateTime(s.created_at) : s.date}</p>
                     </div>
                     <span className="font-mono text-sm font-semibold text-shield-800/70">
-                      {s.confidence ? `${Math.round(s.confidence * 100)}%` : "—"}
+                      {s.confidence && s.prediction !== "retake" ? `${Math.round(s.confidence * 100)}%` : "—"}
                     </span>
                   </div>
                   {expert && <ExpertNote query={expert} />}

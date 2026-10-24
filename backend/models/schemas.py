@@ -47,26 +47,31 @@ class ProfileSaveResponse(BaseModel):
     profile: ProfileOut
 
 
-class ModelPrediction(BaseModel):
+class TopPrediction(BaseModel):
+    label: str
+    probability: float
+
+
+class ModelInfo(BaseModel):
     name: str
-    prediction: str
-    confidence: float
-
-
-class PredictionComparison(BaseModel):
-    agreement: bool
-    final_prediction: str
+    version: str
 
 
 class PredictResponse(BaseModel):
+    """One CottonNet scan (services/disease_detection.py)."""
+
     model_config = {"protected_namespaces": ()}
 
-    model1: ModelPrediction
-    model2: ModelPrediction
-    comparison: PredictionComparison
+    scan_id: Optional[str] = None
+    model: ModelInfo
+    prediction: str  # disease key, or "retake"
+    health: Optional[str] = None  # healthy | unhealthy; None when refused
+    confidence: float
+    top: List[TopPrediction]
+    reject_reason: Optional[str] = None
     status: str
     is_demo: bool
-    scan_id: Optional[str] = None
+
 
 class ScanOut(BaseModel):
     model_config = {"protected_namespaces": (), "from_attributes": True}
@@ -78,6 +83,7 @@ class ScanOut(BaseModel):
     confidence: float
     model_version: str
     is_demo: bool
+    reject_reason: Optional[str] = None
 
 
 class ScanListResponse(BaseModel):

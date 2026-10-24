@@ -2,7 +2,7 @@
 
 export const LANDING_MESSAGES = {
   en: {
-    "landing.preview.healthy": "Healthy — both AI models agree",
+    "landing.preview.healthy": "Healthy leaf — checked by CottonNet",
     "landing.preview.spray": "Good time to spray",
     "landing.preview.price": "Mandi price above MSP",
     "landing.madeForLabel": "Made for farmers",
@@ -25,7 +25,7 @@ export const LANDING_MESSAGES = {
   },
 
   mr: {
-    "landing.preview.healthy": "निरोगी — दोन्ही AI मॉडेल्स सहमत",
+    "landing.preview.healthy": "निरोगी पान — CottonNet ने तपासले",
     "landing.preview.spray": "फवारणीसाठी योग्य वेळ",
     "landing.preview.price": "बाजारभाव हमीभावापेक्षा जास्त",
     "landing.madeForLabel": "शेतकऱ्यांसाठी बनवले",
@@ -48,7 +48,7 @@ export const LANDING_MESSAGES = {
   },
 
   hi: {
-    "landing.preview.healthy": "स्वस्थ — दोनों AI मॉडल सहमत",
+    "landing.preview.healthy": "स्वस्थ पत्ती — CottonNet से जाँची",
     "landing.preview.spray": "छिड़काव का सही समय",
     "landing.preview.price": "मंडी भाव MSP से ऊपर",
     "landing.madeForLabel": "किसानों के लिए बना",

@@ -35,6 +35,7 @@ const SOURCES = {
   spray: { title: "CottonKavach spray safety", publisher: "General pesticide-safety guidance (CIB&RC labels, state agricultural universities)", url: "https://ppqs.gov.in" },
   claim: { title: "PMFBY crop-loss reporting", publisher: "Pradhan Mantri Fasal Bima Yojana", url: "https://pmfby.gov.in" },
   scheme: { title: "CottonKavach scheme guide", publisher: "Official scheme websites, checked Oct 2026", url: null },
+  disease: { title: "CottonKavach disease guide", publisher: "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)", url: null },
   yield: { title: "CottonKavach yield estimate", publisher: "Boll-count method used by cotton extension services", url: null },
   selling: { title: "CottonKavach selling help", publisher: "CCI MSP procurement rules and WDRA warehouse receipts, checked Oct 2026", url: "https://cotcorp.org.in" },
   market: { title: "CottonKavach selling tips", publisher: "CCI / Kapas Kisan and mandi practice", url: "https://cotcorp.org.in" },
@@ -129,6 +130,14 @@ add("market_tips", "market", {
   title: (lang) => t(lang, "market.tips.title"),
   keys: keysWith("market.tips.").filter((k) => k !== "market.tips.title" && k !== "market.tips.msp.body"),
 });
+
+// Leaf diseases CottonNet recognises: symptoms and what to do (no chemicals).
+for (const disease of ["bacterial_blight", "curl_virus", "fusarium_wilt", "verticillium_wilt"]) {
+  add(`disease_${disease}`, "disease", {
+    title: (lang) => t(lang, `disease.${disease}`),
+    keys: [`disease.about.${disease}`, `result.next.${disease}`],
+  });
+}
 
 // Yield estimate: how to count bolls.
 add("yield_estimate", "yield", {

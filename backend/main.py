@@ -109,7 +109,7 @@ def root():
     return {
         "service": "CottonKavach API",
         "status": "ok",
-        "note": "CottonKavach two-model inference using ResNet-50 and ResNet-101.",
+        "note": "Cotton leaf disease detection with CottonNet (5 classes, reject option).",
     }
 
 

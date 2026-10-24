@@ -901,6 +901,150 @@
 }
 },
 {
+"id": "disease_bacterial_blight:en",
+"kind": "disease",
+"lang": "en",
+"title": "Bacterial blight",
+"text": "Angular, water-soaked spots on the leaf that turn brown, often along the veins.\nRemove and destroy badly spotted leaves. Don't work in the field or water from above while leaves are wet. Show the plant to your KVK before spraying anything.",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
+"id": "disease_bacterial_blight:mr",
+"kind": "disease",
+"lang": "mr",
+"title": "जिवाणूजन्य करपा",
+"text": "पानावर कोनात्मक, पाणथळ ठिपके जे तपकिरी होतात, अनेकदा शिरांच्या कडेने.\nजास्त ठिपके असलेली पाने काढून नष्ट करा. पाने ओली असताना शेतात काम करू नका किंवा वरून पाणी देऊ नका. कोणतीही फवारणी करण्यापूर्वी झाड KVK ला दाखवा.",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
+"id": "disease_bacterial_blight:hi",
+"kind": "disease",
+"lang": "hi",
+"title": "जीवाणु झुलसा (बैक्टीरियल ब्लाइट)",
+"text": "पत्ती पर कोणदार, पानी जैसे धब्बे जो भूरे हो जाते हैं, अक्सर नसों के साथ-साथ।\nज़्यादा धब्बों वाली पत्तियाँ तोड़कर नष्ट करें। पत्तियाँ गीली हों तो खेत में काम न करें और ऊपर से पानी न दें। कोई भी छिड़काव करने से पहले पौधा KVK को दिखाएँ।",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
+"id": "disease_curl_virus:en",
+"kind": "disease",
+"lang": "en",
+"title": "Leaf curl virus",
+"text": "Leaves curl upwards or downwards, veins thicken and plants stay small. Spread by whitefly.\nLeaf curl spreads through whitefly — check whitefly counts on the Pest watch page and pull out badly curled plants early. Ask your KVK before any spray.",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
+"id": "disease_curl_virus:mr",
+"kind": "disease",
+"lang": "mr",
+"title": "पाने गुंडाळणारा विषाणू (लीफ कर्ल)",
+"text": "पाने वर किंवा खाली गुंडाळतात, शिरा जाड होतात आणि झाडे खुजी राहतात. पांढऱ्या माशीमुळे पसरतो.\nलीफ कर्ल पांढऱ्या माशीमुळे पसरतो — कीड पूर्वसूचना पानावर पांढऱ्या माशीची संख्या तपासा आणि जास्त गुंडाळलेली झाडे लवकर उपटून टाका. फवारणीपूर्वी KVK ला विचारा.",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
+"id": "disease_curl_virus:hi",
+"kind": "disease",
+"lang": "hi",
+"title": "पत्ती मरोड़ विषाणु (लीफ कर्ल)",
+"text": "पत्तियाँ ऊपर या नीचे मुड़ती हैं, नसें मोटी होती हैं और पौधे छोटे रह जाते हैं। सफ़ेद मक्खी से फैलता है।\nलीफ कर्ल सफ़ेद मक्खी से फैलता है — कीट निगरानी पेज पर सफ़ेद मक्खी की गिनती देखें और ज़्यादा मुड़े पौधे जल्दी उखाड़ दें। छिड़काव से पहले KVK से पूछें।",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
+"id": "disease_fusarium_wilt:en",
+"kind": "disease",
+"lang": "en",
+"title": "Fusarium wilt",
+"text": "Leaves turn yellow and droop from the bottom up; the stem inside turns brown. Comes from the soil.\nWilt comes from the soil. Mark the wilted plants, don't carry soil or water from them to healthy plants, and plan crop rotation. Ask your KVK — sprays on the leaves do not cure wilt.",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
+"id": "disease_fusarium_wilt:mr",
+"kind": "disease",
+"lang": "mr",
+"title": "फ्युजेरियम मर",
+"text": "खालून वर पाने पिवळी पडून कोमेजतात; खोडाचा आतील भाग तपकिरी होतो. जमिनीतून येतो.\nमर रोग जमिनीतून येतो. मर झालेली झाडे खूण करा, त्यांच्याकडील माती किंवा पाणी निरोगी झाडांकडे नेऊ नका, आणि पीक फेरपालट ठरवा. KVK ला विचारा — पानांवरील फवारणीने मर बरा होत नाही.",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
+"id": "disease_fusarium_wilt:hi",
+"kind": "disease",
+"lang": "hi",
+"title": "फ्यूजेरियम उकठा",
+"text": "नीचे से ऊपर पत्तियाँ पीली होकर मुरझाती हैं; तने का भीतरी भाग भूरा हो जाता है। मिट्टी से आता है।\nउकठा मिट्टी से आता है। मुरझाए पौधों पर निशान लगाएँ, उनकी मिट्टी या पानी स्वस्थ पौधों तक न ले जाएँ, और फ़सल चक्र की योजना बनाएँ। KVK से पूछें — पत्तियों पर छिड़काव से उकठा ठीक नहीं होता।",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
+"id": "disease_verticillium_wilt:en",
+"kind": "disease",
+"lang": "en",
+"title": "Verticillium wilt",
+"text": "Yellow patches between the veins that turn brown; leaves dry and fall. Comes from the soil.\nWilt comes from the soil. Mark the wilted plants, keep the field well drained, and plan crop rotation. Ask your KVK — sprays on the leaves do not cure wilt.",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
+"id": "disease_verticillium_wilt:mr",
+"kind": "disease",
+"lang": "mr",
+"title": "व्हर्टिसिलियम मर",
+"text": "शिरांच्या मधे पिवळे चट्टे जे तपकिरी होतात; पाने वाळून गळतात. जमिनीतून येतो.\nमर रोग जमिनीतून येतो. मर झालेली झाडे खूण करा, शेतात पाण्याचा निचरा चांगला ठेवा, आणि पीक फेरपालट ठरवा. KVK ला विचारा — पानांवरील फवारणीने मर बरा होत नाही.",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
+"id": "disease_verticillium_wilt:hi",
+"kind": "disease",
+"lang": "hi",
+"title": "वर्टिसिलियम उकठा",
+"text": "नसों के बीच पीले धब्बे जो भूरे हो जाते हैं; पत्तियाँ सूखकर गिरती हैं। मिट्टी से आता है।\nउकठा मिट्टी से आता है। मुरझाए पौधों पर निशान लगाएँ, खेत में पानी की निकासी अच्छी रखें, और फ़सल चक्र की योजना बनाएँ। KVK से पूछें — पत्तियों पर छिड़काव से उकठा ठीक नहीं होता।",
+"source": {
+"title": "CottonKavach disease guide",
+"publisher": "Symptoms of the leaf diseases CottonNet recognises (to be reviewed by a KVK)",
+"url": null
+}
+},
+{
 "id": "yield_estimate:en",
 "kind": "yield",
 "lang": "en",

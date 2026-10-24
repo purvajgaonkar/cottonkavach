@@ -67,6 +67,7 @@ def get_scans(user_id: str, db: Session = Depends(get_db)):
             date=s.created_at.strftime("%d %b"),
             created_at=s.created_at.isoformat() + "Z",  # stored as UTC
             prediction=s.prediction,
+            reject_reason=s.reject_reason,
             confidence=s.confidence,
             model_version=s.model_version,
             is_demo=s.is_demo,

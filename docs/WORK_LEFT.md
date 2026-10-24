@@ -16,7 +16,7 @@ refer to the [project plan](KapasKavach%20–%20Updated%20Project%20Plan.md).
 |---|---|---|
 | Sign-in | Mobile + PIN, SMS OTP (console / 2Factor / Twilio), forgot PIN | — |
 | Farm profile | State, district, village, farm size, sowing date; the state unlocks Maharashtra-only features | 1 |
-| Disease scan | Two models (ResNet-50 + ResNet-101), healthy / unhealthy / uncertain — Maharashtra only | 2 |
+| Disease scan | CottonNet (5 classes, reject option) — Maharashtra only; replaced the ResNet-50 + ResNet-101 pair on 24 Oct 2026 | 2 |
 | Ask a KVK expert | Unsure scans go to an expert page; answers export as a labelled test set (CSV) | USP 3 |
 | Crop stage | Growth stage from the sowing date, with this week's tasks | 3 |
 | Weather & spraying | 7-day forecast, hourly spray windows, spray-safety checklist | 5, USP 1 |
@@ -78,7 +78,7 @@ These are what the project is graded on. Kapas Sahayak and its evaluation script
 - [ ] **Treatment recommendations** (module 4) — blocked until the disease
       model is multi-class (names the disease, not just healthy / unhealthy).
       Only CIB&RC-approved products, from the state university package of practices.
-- [ ] **Multi-class disease model** — retrain on Maharashtra field photos with disease labels.
+- [x] **Multi-class disease model** — CottonNet integrated (24 Oct 2026). Still to do: retrain/test on Maharashtra field photos (expert answers now use CottonNet's 5 classes, so the expert CSV export is that test set).
 - [ ] **Scan explanation** — heatmap (Grad-CAM) showing which part of the leaf the model looked at (module 15).
 - [x] **Yield prediction** (module 7) — boll-count estimate (`/yield`), 24 Oct 2026.
 - [ ] **Boll health and quality** from boll photos, linked to CCI grading (module 8).
@@ -129,10 +129,9 @@ These are what the project is graded on. Kapas Sahayak and its evaluation script
 
 ## Notes for setting up from GitHub
 
-- The model files (`resnet50_best.pth`, `resnet101_best.pth`,
-  `best_densenet121_binary.pth`) are **not in the repository** — they are
-  larger than GitHub's 100 MB file limit. Keep them in the project root, or
-  share them by Google Drive / Git LFS. Without them, set `USE_MOCK_MODEL=true`.
+- The disease model, CottonNet (`backend/ml/final_cottonnet.pt`, 33 MB), **is in
+  the repository**. The earlier ResNet/DenseNet `.pth` files are no longer used
+  (kept locally in `old_models/`, not in git).
 - `.env` files are not in the repository. Copy `backend/.env.example` and
   `frontend/.env.example` to `.env`.
 - Start the backend with the project's virtual environment

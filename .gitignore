@@ -23,3 +23,6 @@ backend/*.db
 
 # Farmer-uploaded files (claim, complaint, community and expert photos)
 backend/uploads/
+
+# Earlier ResNet/DenseNet models, kept aside after the switch to CottonNet
+old_models/

@@ -12,6 +12,7 @@ side is switched off.
 import csv
 import datetime
 import io
+import json
 import os
 import secrets
 from pathlib import Path
@@ -30,15 +31,19 @@ router = APIRouter(prefix="/api/expert", tags=["expert"])
 UPLOAD_DIR = Path(__file__).resolve().parent.parent / "uploads" / "expert"
 MAX_PHOTO_BYTES = 8 * 1024 * 1024
 PHOTO_TYPES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}
-LABELS = ("healthy", "unhealthy", "not_cotton", "unclear")
+# CottonNet's five classes, so answered cases form a field test set for the
+# model, plus answers for anything else. "unhealthy" is kept for answers given
+# before CottonNet (binary model).
+DISEASE_LABELS = ("healthy", "bacterial_blight", "curl_virus", "fusarium_wilt", "verticillium_wilt")
+LABELS = DISEASE_LABELS + ("other_disease", "not_cotton", "unclear", "unhealthy")
 
-# A scan is worth an expert's look when the models disagree, or when the
-# averaged confidence is below this.
+# A scan is worth an expert's look when the photo was refused, the earlier
+# model pair disagreed, or the confidence is below this.
 LOW_CONFIDENCE = 0.7
 
 
 def needs_expert(scan: Scan) -> bool:
-    return scan.prediction == "uncertain" or (scan.confidence or 0) < LOW_CONFIDENCE
+    return scan.prediction in ("retake", "uncertain") or (scan.confidence or 0) < LOW_CONFIDENCE
 
 
 def _scan_summary(scan: Scan) -> dict:
@@ -47,10 +52,14 @@ def _scan_summary(scan: Scan) -> dict:
         "prediction": scan.prediction,
         "confidence": scan.confidence,
         "is_demo": bool(scan.is_demo),
+        "model_version": scan.model_version,
+        "top": json.loads(scan.top_json) if scan.top_json else [],
+        "reject_reason": scan.reject_reason,
+        # Scans from the earlier ResNet-50 + ResNet-101 pair.
         "models": [
             {"name": scan.model1_name, "prediction": scan.model1_prediction, "confidence": scan.model1_confidence},
             {"name": scan.model2_name, "prediction": scan.model2_prediction, "confidence": scan.model2_confidence},
-        ],
+        ] if scan.model1_name else [],
         "scanned_at": scan.created_at.isoformat() + "Z",
     }
 
@@ -190,12 +199,13 @@ def answer(query_id: str, payload: AnswerIn, db: Session = Depends(get_db)):
 
 @router.get("/review/export.csv", dependencies=[Depends(require_expert)])
 def export_labelled_cases(db: Session = Depends(get_db)):
-    """Expert-labelled scans as a CSV test set, with both models' outputs."""
+    """Expert-labelled scans as a CSV test set, with the model's answer (CottonNet, or the earlier pair)."""
 
     out = io.StringIO()
     writer = csv.writer(out)
     writer.writerow([
         "query_id", "image_file", "answered_at", "district", "state",
+        "model_version", "model_prediction", "model_confidence", "model_top3", "reject_reason",
         "model1", "model1_prediction", "model1_confidence",
         "model2", "model2_prediction", "model2_confidence",
         "final_prediction", "expert_label", "expert_disease", "expert_name",
@@ -212,6 +222,9 @@ def export_labelled_cases(db: Session = Depends(get_db)):
         writer.writerow([
             query.id, query.image_filename, query.answered_at.isoformat(),
             profile.district if profile else "", profile.state if profile else "",
+            scan.model_version, scan.prediction, scan.confidence,
+            " | ".join(f"{t['label']} {t['probability']:.2f}" for t in json.loads(scan.top_json)) if scan.top_json else "",
+            scan.reject_reason or "",
             scan.model1_name, scan.model1_prediction, scan.model1_confidence,
             scan.model2_name, scan.model2_prediction, scan.model2_confidence,
             scan.prediction, query.expert_label, query.expert_disease or "", query.expert_name,

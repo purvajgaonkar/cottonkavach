@@ -7,12 +7,23 @@ import { api } from "../services/api";
 // EXPERT_ACCESS_CODE from backend/.env instead of a farmer login.
 
 const CODE_KEY = "kk_expert_code";
+// CottonNet's five classes first, so answered cases form a field test set for the model.
 const LABELS = [
   { id: "healthy", text: "Healthy" },
-  { id: "unhealthy", text: "Diseased" },
+  { id: "bacterial_blight", text: "Bacterial blight" },
+  { id: "curl_virus", text: "Leaf curl virus" },
+  { id: "fusarium_wilt", text: "Fusarium wilt" },
+  { id: "verticillium_wilt", text: "Verticillium wilt" },
+  { id: "other_disease", text: "Another disease" },
   { id: "not_cotton", text: "Not a cotton leaf" },
   { id: "unclear", text: "Photo not clear" },
 ];
+const RESULT_NAMES = {
+  ...Object.fromEntries(LABELS.map((l) => [l.id, l.text])),
+  retake: "Refused — asked to retake",
+  unhealthy: "Diseased",
+  uncertain: "Models disagreed",
+};
 
 function readCode() {
   try {
@@ -173,12 +184,19 @@ function QueryCard({ code, query, onAnswered }) {
           <dd className="font-semibold text-shield-950">{new Date(query.created_at).toLocaleString("en-IN")}</dd>
           <dt className="text-shield-700/70">AI result</dt>
           <dd className="font-semibold text-shield-950">
-            {scan.prediction}
+            {RESULT_NAMES[scan.prediction] ?? scan.prediction}
+            {scan.reject_reason && ` (${scan.reject_reason.replace("_", " ")})`}
             {scan.is_demo && " (demo)"}
           </dd>
         </dl>
 
         <ul className="mt-2 space-y-0.5 text-xs text-shield-800/80">
+          {scan.model_version && <li className="font-semibold">{scan.model_version}</li>}
+          {scan.top.map((item) => (
+            <li key={item.label}>
+              {RESULT_NAMES[item.label] ?? item.label}: {Math.round(item.probability * 100)}%
+            </li>
+          ))}
           {scan.models.map((m) => (
             <li key={m.name}>
               {m.name}: {m.prediction} ({Math.round((m.confidence ?? 0) * 100)}%)

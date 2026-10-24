@@ -22,7 +22,7 @@ Module numbers refer to the project plan.
 
 | | Feature | Where | Plan |
 |---|---|---|---|
-| 📷 | **Disease scan** — two models (ResNet-50 + ResNet-101) check a leaf photo; *Healthy*, *Unhealthy*, or *Uncertain* when they disagree | Maharashtra | 2 |
+| 📷 | **Disease scan** — **CottonNet**, the project's own model (7.92 M parameters, trained from scratch; 95.0 % test accuracy), names *bacterial blight*, *leaf curl virus*, *Fusarium wilt*, *Verticillium wilt* or *healthy*, with its confidence and the next most likely classes; unclear photos or unsure answers get *please retake* with the reason (quality gate + calibrated-confidence reject option). Symptoms and safe next steps, no chemicals | Maharashtra | 2 |
 | 👩‍🌾 | **Ask a KVK expert** — unsure scans go to an expert review page; answers show in the farmer's history and export as a labelled test set | Maharashtra | USP 3 |
 | 🌿 | **Crop stage guide** — growth stage from the sowing date, with this week's tasks | India | 3 |
 | 🌦 | **Weather & spray advice** — 7-day forecast, hour-by-hour spray windows, spray-safety checklist, stage-aware warnings | India | 5, USP 1 |
@@ -55,7 +55,7 @@ thresholds were trained and validated. It lives in one place:
 - **Kapas Sahayak evaluation** — the assistant and the evaluation script are built
   (see below); the 200–300 real farmer questions with agronomist-checked answers,
   and the expert scoring, are still to do.
-- **Treatment recommendations** (module 4) — waiting for the multi-class disease model.
+- **Treatment recommendations** (module 4) — CottonNet now names the disease; treatment advice is left out on purpose until a KVK reviews it.
 - Boll health and quality from photos (8). Warehouses are guidance and a link to
   WDRA's search, not a list of nearby warehouses (no public data feed).
 - USPs: village outbreak map, offline detection, label check, shopping list, WhatsApp bulletin.
@@ -95,7 +95,7 @@ backend/   FastAPI
 |---|---|---|
 | Mandi prices, MSP | [Agmarknet 2.0](https://agmarknet.gov.in) public API | No key needed. Undocumented — may change. Synced every 6 h; 90-day backfill on first run. |
 | Weather | [Open-Meteo](https://open-meteo.com) | Free, no key. Stand-in for IMD/Meghdoot and MahaVedh, whose APIs need whitelisting. |
-| Disease models | Trained separately (`resnet50_best.pth`, `resnet101_best.pth` in the project root) | Binary: healthy / unhealthy. |
+| Disease model | CottonNet, `backend/ml/final_cottonnet.pt` (33 MB, in the repository), from the `new-dataset` branch (`CottonNet_FINAL.ipynb`) | 5 classes; inference matches `CottonNet_Test_v2.ipynb` exactly (same answer and decision on all 22 outside photos). On photos from other sources it was right 8 of 17 times, so results are advisory and every scan can go to a KVK expert. |
 | Pest thresholds | ICAR-CICR / NIPHM cotton IPM package | Pink bollworm 8 moths/trap/night, whitefly 8/leaf, jassid 2/leaf. |
 | Pesticide registrations | CIB&RC [Major Uses of Pesticides](https://ppqs.gov.in/divisions/cib-rc/major-uses-of-pesticides) (as on 30.09.2026) and the banned/refused/restricted list (31.07.2026) → `backend/knowledge/pesticides.json` | Rebuild each season: `python -m services.labels_build <folder of PDFs>`. |
 | Assistant guidance | [IPM Package for Cotton](https://niphm.gov.in/IPMPackages/Cotton.pdf) (NCIPM / DPPQ&S / NIPHM, 2014) and the app's own guidance text in EN/MR/HI | Pesticide product and dose tables are left out of the index on purpose. |
@@ -118,9 +118,9 @@ copy .env.example .env           # macOS/Linux: cp .env.example .env
 python -m uvicorn main:app --reload --port 8000
 ```
 
-Put the two `.pth` model files in the project root (next to this README), or
-set `RESNET50_MODEL_PATH` / `RESNET101_MODEL_PATH`. Without them, set
-`USE_MOCK_MODEL=true` — results are then clearly labelled *Demo*.
+The disease model, CottonNet, is in the repository (`backend/ml/final_cottonnet.pt`)
+and loads on the CPU in about a second. `USE_MOCK_MODEL=true` returns a fixed result
+instead, clearly labelled *Demo*.
 
 API docs: <http://localhost:8000/docs>. On first start the server backfills 90
 days of mandi prices in the background (a few minutes).

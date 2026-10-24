@@ -180,8 +180,8 @@ export const FARM_MESSAGES = {
     "scan.tip1": "Keep the leaf clearly visible and centered",
     "scan.tip2": "Avoid very dark or blurry images",
     "scan.tip3": "Hold the camera steady, close to the leaf",
-    "scan.twoModelTitle": "Two-model analysis",
-    "scan.twoModelBody": "Your image will be analyzed by two AI models. Their predictions will be compared to give you a clearer result.",
+    "scan.twoModelTitle": "Checked by CottonNet",
+    "scan.twoModelBody": "CottonKavach's own cotton model names the disease: bacterial blight, leaf curl virus, Fusarium wilt or Verticillium wilt — or says the leaf looks healthy. If the photo is unclear, it asks you to take it again.",
     "scan.analyze": "Analyze This Photo",
 
     "more.title": "More",
@@ -333,8 +333,8 @@ export const FARM_MESSAGES = {
     "scan.tip1": "पान स्पष्ट आणि मध्यभागी ठेवा",
     "scan.tip2": "खूप अंधारे किंवा धूसर फोटो टाळा",
     "scan.tip3": "कॅमेरा स्थिर आणि पानाजवळ धरा",
-    "scan.twoModelTitle": "दोन मॉडेल्सद्वारे तपासणी",
-    "scan.twoModelBody": "तुमचा फोटो दोन AI मॉडेल्स तपासतील आणि अधिक खात्रीशीर निकालासाठी त्यांच्या निष्कर्षांची तुलना केली जाईल.",
+    "scan.twoModelTitle": "CottonNet द्वारे तपासणी",
+    "scan.twoModelBody": "CottonKavach चे स्वतःचे कापूस मॉडेल रोगाचे नाव सांगते: जिवाणूजन्य करपा, पाने गुंडाळणारा विषाणू, फ्युजेरियम मर किंवा व्हर्टिसिलियम मर — किंवा पान निरोगी आहे असे सांगते. फोटो अस्पष्ट असल्यास पुन्हा घ्यायला सांगते.",
     "scan.analyze": "हा फोटो तपासा",
 
     "more.title": "अधिक",
@@ -486,8 +486,8 @@ export const FARM_MESSAGES = {
     "scan.tip1": "पत्ती साफ़ और बीच में रखें",
     "scan.tip2": "बहुत अंधेरी या धुंधली फ़ोटो से बचें",
     "scan.tip3": "कैमरा स्थिर और पत्ती के पास रखें",
-    "scan.twoModelTitle": "दो मॉडल से जाँच",
-    "scan.twoModelBody": "आपकी फ़ोटो दो AI मॉडल जाँचेंगे और साफ़ नतीजे के लिए उनके निष्कर्षों की तुलना की जाएगी।",
+    "scan.twoModelTitle": "CottonNet से जाँच",
+    "scan.twoModelBody": "CottonKavach का अपना कपास मॉडल रोग का नाम बताता है: जीवाणु झुलसा, पत्ती मरोड़ विषाणु, फ्यूजेरियम उकठा या वर्टिसिलियम उकठा — या बताता है कि पत्ती स्वस्थ है। फ़ोटो साफ़ न हो तो दोबारा लेने को कहता है।",
     "scan.analyze": "यह फ़ोटो जाँचें",
 
     "more.title": "और",

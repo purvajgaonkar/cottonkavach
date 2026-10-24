@@ -83,12 +83,17 @@ class Scan(Base):
 
     image_filename = Column(String, nullable=True)
 
-    prediction = Column(String, nullable=False)  # "disease" | "no_disease"
+    # CottonNet: bacterial_blight | curl_virus | fusarium_wilt | healthy |
+    # verticillium_wilt, or "retake" when the photo was refused. Scans from
+    # the earlier ResNet pair hold healthy | unhealthy | uncertain.
+    prediction = Column(String, nullable=False)
     confidence = Column(Float, nullable=False)
     model_version = Column(String, nullable=False)
     is_demo = Column(Boolean, default=True)
+    top_json = Column(Text, nullable=True)  # [{"label", "probability"}], most likely first
+    reject_reason = Column(String, nullable=True)  # why the photo was refused
 
-    # Each model's own output, so an expert reviewing the scan sees both.
+    # Earlier ResNet-50 + ResNet-101 scans only: each model's own output.
     model1_name = Column(String, nullable=True)
     model1_prediction = Column(String, nullable=True)
     model1_confidence = Column(Float, nullable=True)

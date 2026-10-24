@@ -1,3 +1,5 @@
+import json
+
 from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException
 from sqlalchemy.orm import Session
 
@@ -24,7 +26,8 @@ async def predict(
     db: Session = Depends(get_db),
 ):
     """
-    Analyze one cotton-leaf image using both ResNet-50 and ResNet-101.
+    Analyse one cotton-leaf photo with CottonNet: the disease (or healthy), or
+    "retake" when the photo is unclear or the model is not confident enough.
     """
 
     if image.content_type not in ALLOWED_CONTENT_TYPES:
@@ -77,31 +80,15 @@ async def predict(
             detail=str(exc),
         ) from exc
 
-    final_prediction = result["comparison"]["final_prediction"]
-
-    # Keep the existing database schema compatible.
-    # History stores the final comparison result.
-    if final_prediction == "uncertain":
-        stored_confidence = 0.0
-    else:
-        stored_confidence = (
-            result["model1"]["confidence"]
-            + result["model2"]["confidence"]
-        ) / 2
-
     scan = Scan(
         user_id=user_id,
         image_filename=image.filename,
-        prediction=final_prediction,
-        confidence=stored_confidence,
-        model_version="ResNet-50 + ResNet-101",
+        prediction=result["prediction"],
+        confidence=result["confidence"],
+        model_version=result["model"]["version"],
         is_demo=result["is_demo"],
-        model1_name=result["model1"]["name"],
-        model1_prediction=result["model1"]["prediction"],
-        model1_confidence=result["model1"]["confidence"],
-        model2_name=result["model2"]["name"],
-        model2_prediction=result["model2"]["prediction"],
-        model2_confidence=result["model2"]["confidence"],
+        top_json=json.dumps(result["top"]),
+        reject_reason=result["reject_reason"],
     )
 
     db.add(scan)
