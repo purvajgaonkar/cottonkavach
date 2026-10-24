@@ -190,6 +190,11 @@ export const api = {
 
   storageCheck: (payload) => request("/api/harvest/storage-check", { method: "POST", body: JSON.stringify(payload) }),
 
+  symptomGroups: (lang) => request(`/api/symptoms/groups?lang=${lang}`),
+
+  symptomCheck: (userId, body) =>
+    request(`/api/symptoms/${userId}/check`, { method: "POST", body: JSON.stringify(body) }),
+
   checkPesticideLabel: (text) => request("/api/labels/pesticide", { method: "POST", body: JSON.stringify({ text }) }),
 
   checkSeedLabel: (text) => request("/api/labels/seed", { method: "POST", body: JSON.stringify({ text }) }),

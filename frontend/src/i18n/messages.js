@@ -28,6 +28,7 @@ import { BULLETIN_MESSAGES } from "./bulletin";
 import { OUTBREAK_MESSAGES } from "./outbreaks";
 import { LABEL_MESSAGES } from "./labels";
 import { DISEASE_MESSAGES } from "./disease";
+import { SYMPTOM_MESSAGES } from "./symptoms";
 
 // Profile state choices. Cotton is grown mainly in the first eleven; the rest
 // are listed so any Indian farmer can sign up.
@@ -98,6 +99,7 @@ export const MESSAGES = {
     ...OUTBREAK_MESSAGES.en,
     ...LABEL_MESSAGES.en,
     ...DISEASE_MESSAGES.en,
+    ...SYMPTOM_MESSAGES.en,
 
     "common.backToDashboard": "← Dashboard",
     "common.language": "Language",
@@ -219,6 +221,7 @@ export const MESSAGES = {
     ...OUTBREAK_MESSAGES.mr,
     ...LABEL_MESSAGES.mr,
     ...DISEASE_MESSAGES.mr,
+    ...SYMPTOM_MESSAGES.mr,
 
     "common.backToDashboard": "← मुख्य पान",
     "common.language": "भाषा",
@@ -340,6 +343,7 @@ export const MESSAGES = {
     ...OUTBREAK_MESSAGES.hi,
     ...LABEL_MESSAGES.hi,
     ...DISEASE_MESSAGES.hi,
+    ...SYMPTOM_MESSAGES.hi,
 
     "common.backToDashboard": "← डैशबोर्ड",
     "common.language": "भाषा",

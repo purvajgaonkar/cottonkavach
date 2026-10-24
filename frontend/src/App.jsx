@@ -39,6 +39,7 @@ const Bulletin = lazy(() => import("./pages/Bulletin"));
 const Outbreaks = lazy(() => import("./pages/Outbreaks"));
 const LabelCheck = lazy(() => import("./pages/LabelCheck"));
 const Moderate = lazy(() => import("./pages/Moderate"));
+const SymptomCheck = lazy(() => import("./pages/SymptomCheck"));
 const Sell = lazy(() => import("./pages/Sell"));
 
 function RequireAuth({ children }) {
@@ -195,6 +196,14 @@ function AppRoutes() {
         element={
           <RequireAuth>
             <CommunityPost />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/symptoms"
+        element={
+          <RequireAuth>
+            <SymptomCheck />
           </RequireAuth>
         }
       />

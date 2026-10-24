@@ -100,6 +100,18 @@ export default function Result() {
             )}
           </div>
 
+          {result.scan_id && (
+            <Link
+              to="/symptoms"
+              state={{ scanId: result.scan_id }}
+              className="mt-5 flex items-center gap-3 rounded-xl2 border-2 border-shield-700/20 bg-shield-100 p-4 text-sm font-bold text-shield-900"
+            >
+              <span className="text-2xl">🗣</span>
+              <span className="flex-1">{t("result.describe")}</span>
+              <span>→</span>
+            </Link>
+          )}
+
           {result.scan_id && state.imageUrl && (
             <AskExpert
               scanId={result.scan_id}

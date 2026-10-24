@@ -13,6 +13,7 @@ import { useVoice } from "../voice/VoiceProvider";
 // Feature tiles. `regional` features are Maharashtra-only (services/regions.py).
 const TILES = [
   { key: "scan", to: "/scan", icon: "📷", label: "dashboard.actions.scan", image: "cotton-crop.webp", tone: "from-shield-950/90 to-shield-700/60", text: "text-cotton-50", wide: true, regional: true },
+  { key: "symptoms", to: "/symptoms", icon: "🗣", label: "dashboard.actions.symptoms", image: "cotton-bloom.webp", tone: "from-shield-900/95 to-turmeric-600/70", text: "text-cotton-50", regional: true },
   { key: "market", to: "/market", icon: "📈", label: "dashboard.actions.market", image: "cotton-boll.webp", tone: "from-turmeric-600/95 to-turmeric-400/70", text: "text-shield-950" },
   { key: "weather", to: "/weather", icon: "🌦", label: "dashboard.actions.weather", image: "field-irrigation.webp", tone: "from-sky-600/95 to-sky-400/70", text: "text-cotton-50" },
   { key: "pests", to: "/pests", icon: "🐛", label: "dashboard.actions.pests", image: "cotton-bloom.webp", tone: "from-soil-700/95 to-soil-500/70", text: "text-cotton-50", regional: true },

@@ -418,3 +418,29 @@ class UserSession(Base):
     token_hash = Column(String, nullable=False, unique=True, index=True)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
     last_used_at = Column(DateTime, nullable=True)
+
+
+class SymptomCheck(Base):
+    """
+    A farmer's symptom check: their own description, the symptoms found in it
+    and their yes/no answers, and the resulting ranking. Kept with the scan it
+    came from (if any) so photo, description and any expert answer can be
+    compared later (the evaluation of photo vs. description vs. both).
+    """
+    __tablename__ = "symptom_checks"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    scan_id = Column(String, ForeignKey("scans.id"), nullable=True, index=True)
+    lang = Column(String, nullable=False)
+    group = Column(String, nullable=True)  # what the farmer said they see most
+    description = Column(Text, nullable=True)
+    extracted_by = Column(String, nullable=True)  # ai | keywords | none
+    answers_json = Column(Text, nullable=False, default="{}")
+    ranking_json = Column(Text, nullable=False, default="[]")
+    top_condition = Column(String, nullable=True)
+    top_level = Column(String, nullable=True)
+    done = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
+

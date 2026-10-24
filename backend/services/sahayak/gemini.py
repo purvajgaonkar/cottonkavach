@@ -31,13 +31,22 @@ def enabled() -> bool:
     return bool(api_key())
 
 
-def generate(system: str, contents: list[dict], tools: list[dict] | None = None, allow_calls: bool = True) -> dict:
+def generate(
+    system: str,
+    contents: list[dict],
+    tools: list[dict] | None = None,
+    allow_calls: bool = True,
+    json_output: bool = False,
+) -> dict:
     """
     One generateContent call; returns the first candidate's content {role, parts}.
     allow_calls=False keeps the tools declared but makes the model answer in text.
+    json_output=True asks for a JSON answer (no tools).
     """
 
     config = {"temperature": 0.2, "maxOutputTokens": 1024}
+    if json_output:
+        config["responseMimeType"] = "application/json"
     budget = os.getenv("GEMINI_THINKING_BUDGET", "0").strip()
     if budget:
         config["thinkingConfig"] = {"thinkingBudget": int(budget)}

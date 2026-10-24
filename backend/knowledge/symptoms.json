@@ -1,0 +1,1149 @@
+{
+  "source": {
+    "title": "Integrated Pest Management Package for Cotton",
+    "publisher": "NCIPM / Directorate of Plant Protection, Quarantine & Storage / NIPHM, Govt. of India",
+    "year": 2014,
+    "url": "https://niphm.gov.in/IPMPackages/Cotton.pdf",
+    "note": "Symptoms and weights below are taken from the pages cited for each condition (printed page numbers + 9 = PDF page). To be reviewed by a KVK or agronomist."
+  },
+  "features": {
+    "spots_angular": {
+      "en": "Are there angular spots (with straight edges, limited by the small veins) on the leaves?",
+      "mr": "पानांवर कोनात्मक ठिपके (सरळ कडा असलेले, लहान शिरांनी मर्यादित) आहेत का?",
+      "hi": "क्या पत्तियों पर कोणदार धब्बे (सीधे किनारों वाले, छोटी नसों से घिरे) हैं?",
+      "fact": {
+        "en": "Angular spots limited by the veins",
+        "mr": "शिरांनी मर्यादित कोनात्मक ठिपके",
+        "hi": "नसों से घिरे कोणदार धब्बे"
+      },
+      "keywords": {
+        "en": [
+          "angular spot",
+          "angular",
+          "square spot"
+        ],
+        "mr": [
+          "कोनात्मक",
+          "चौकोनी ठिपके",
+          "कोनाकार"
+        ],
+        "hi": [
+          "कोणदार",
+          "चौकोर धब्बे",
+          "कोणीय"
+        ]
+      }
+    },
+    "spots_water_soaked": {
+      "en": "Did the spots look dark green and water-soaked (oily) at first?",
+      "mr": "ठिपके सुरुवातीला गडद हिरवे आणि पाणथळ (तेलकट) दिसत होते का?",
+      "hi": "क्या धब्बे शुरू में गहरे हरे और पानी जैसे (तैलीय) दिखते थे?",
+      "fact": {
+        "en": "Spots dark and water-soaked at first",
+        "mr": "सुरुवातीला गडद, पाणथळ ठिपके",
+        "hi": "शुरू में गहरे, पानी जैसे धब्बे"
+      },
+      "keywords": {
+        "en": [
+          "water soaked",
+          "water-soaked",
+          "oily spot",
+          "wet spot"
+        ],
+        "mr": [
+          "पाणथळ",
+          "तेलकट",
+          "ओलसर ठिपके"
+        ],
+        "hi": [
+          "पानी जैसे",
+          "तैलीय",
+          "चिकने धब्बे",
+          "गीले धब्बे"
+        ]
+      }
+    },
+    "spots_along_veins": {
+      "en": "Are there dark spots or lines running along the main veins of the leaf?",
+      "mr": "पानाच्या मुख्य शिरांच्या कडेने गडद ठिपके किंवा रेषा आहेत का?",
+      "hi": "क्या पत्ती की मुख्य नसों के साथ-साथ गहरे धब्बे या रेखाएँ हैं?",
+      "fact": {
+        "en": "Dark spots or lines along the main veins",
+        "mr": "मुख्य शिरांच्या कडेने गडद ठिपके/रेषा",
+        "hi": "मुख्य नसों के साथ गहरे धब्बे/रेखाएँ"
+      },
+      "keywords": {
+        "en": [
+          "along the vein",
+          "along veins",
+          "vein blight",
+          "black vein"
+        ],
+        "mr": [
+          "शिरांच्या कडेने",
+          "शिरेवर काळ",
+          "शिरा काळ्या"
+        ],
+        "hi": [
+          "नसों के साथ",
+          "नस काली",
+          "नसों पर काले"
+        ]
+      }
+    },
+    "black_stem_lesion": {
+      "en": "Are there black, sunken patches on the stem or branches (stem looks burnt black)?",
+      "mr": "खोडावर किंवा फांद्यांवर काळे, खोलगट चट्टे आहेत का (खोड काळे करपलेले दिसते)?",
+      "hi": "क्या तने या शाखाओं पर काले, धँसे हुए धब्बे हैं (तना जला-काला दिखता है)?",
+      "fact": {
+        "en": "Black patches on stems or branches",
+        "mr": "खोड/फांद्यांवर काळे चट्टे",
+        "hi": "तने/शाखाओं पर काले धब्बे"
+      },
+      "keywords": {
+        "en": [
+          "black arm",
+          "blackarm",
+          "black stem",
+          "black branch",
+          "stem black",
+          "stem is black",
+          "branches black",
+          "branches look black",
+          "stem looks black"
+        ],
+        "mr": [
+          "खोड काळे",
+          "फांदी काळी",
+          "काळा फांदी",
+          "ब्लॅक आर्म"
+        ],
+        "hi": [
+          "तना काला",
+          "शाखा काली",
+          "काली शाखा",
+          "ब्लैक आर्म"
+        ]
+      }
+    },
+    "white_powder_underside": {
+      "en": "Is there white or grey powdery growth on the underside of the leaves (rubs off like powder)?",
+      "mr": "पानांच्या खालच्या बाजूला पांढरी किंवा राखाडी भुकटीसारखी वाढ आहे का (पावडरसारखी पुसली जाते)?",
+      "hi": "क्या पत्तियों के निचले हिस्से पर सफ़ेद या स्लेटी पाउडर जैसी परत है (पाउडर की तरह मिट जाती है)?",
+      "fact": {
+        "en": "White or grey powder under the leaves",
+        "mr": "पानाखाली पांढरी/राखाडी भुकटी",
+        "hi": "पत्तियों के नीचे सफ़ेद/स्लेटी पाउडर"
+      },
+      "keywords": {
+        "en": [
+          "white powder",
+          "powdery",
+          "grey powder",
+          "mildew",
+          "white growth",
+          "dahiya"
+        ],
+        "mr": [
+          "पांढरी भुकटी",
+          "भुकटी",
+          "पावडर",
+          "बुरशी पांढरी",
+          "दहिया",
+          "भुरी"
+        ],
+        "hi": [
+          "सफ़ेद पाउडर",
+          "सफेद पाउडर",
+          "पाउडर",
+          "चूर्ण",
+          "दहिया",
+          "फफूंद सफ़ेद"
+        ]
+      }
+    },
+    "spots_concentric_rings": {
+      "en": "Are there brown spots with rings inside like a target, often with a purple-brown edge?",
+      "mr": "आत नेमासारखी वर्तुळे असलेले तपकिरी ठिपके आहेत का, कडेला जांभळट-तपकिरी किनार?",
+      "hi": "क्या भूरे धब्बों के अंदर निशाने जैसे छल्ले हैं, अक्सर बैंगनी-भूरे किनारे के साथ?",
+      "fact": {
+        "en": "Brown spots with target-like rings",
+        "mr": "नेमासारखी वर्तुळे असलेले तपकिरी ठिपके",
+        "hi": "निशाने जैसे छल्लों वाले भूरे धब्बे"
+      },
+      "keywords": {
+        "en": [
+          "ring",
+          "rings",
+          "target spot",
+          "concentric"
+        ],
+        "mr": [
+          "वर्तुळ",
+          "कडी",
+          "नेम",
+          "गोल कड्या"
+        ],
+        "hi": [
+          "छल्ले",
+          "छल्ला",
+          "गोल घेरे",
+          "निशाने जैसे"
+        ]
+      }
+    },
+    "leaf_curl_up": {
+      "en": "Are the leaves curling upwards (like a cup)?",
+      "mr": "पाने वरच्या बाजूला (वाटीसारखी) गुंडाळली जात आहेत का?",
+      "hi": "क्या पत्तियाँ ऊपर की ओर (कटोरी जैसी) मुड़ रही हैं?",
+      "fact": {
+        "en": "Leaves curling upwards",
+        "mr": "पाने वरच्या बाजूला गुंडाळणे",
+        "hi": "पत्तियाँ ऊपर की ओर मुड़ना"
+      },
+      "keywords": {
+        "en": [
+          "curl up",
+          "curling up",
+          "cup shape",
+          "cupped",
+          "upward curl"
+        ],
+        "mr": [
+          "वर गुंडाळ",
+          "वरच्या बाजूला गुंडाळ",
+          "वाटीसारखी",
+          "पाने वर वळ"
+        ],
+        "hi": [
+          "ऊपर मुड़",
+          "ऊपर की ओर मुड़",
+          "कटोरी जैसी"
+        ]
+      }
+    },
+    "leaf_curl_down": {
+      "en": "Are the leaves curling downwards (edges bending down)?",
+      "mr": "पाने खालच्या बाजूला गुंडाळली जात आहेत का (कडा खाली वळतात)?",
+      "hi": "क्या पत्तियाँ नीचे की ओर मुड़ रही हैं (किनारे नीचे झुकते हैं)?",
+      "fact": {
+        "en": "Leaves curling downwards",
+        "mr": "पाने खालच्या बाजूला गुंडाळणे",
+        "hi": "पत्तियाँ नीचे की ओर मुड़ना"
+      },
+      "keywords": {
+        "en": [
+          "curl down",
+          "curling down",
+          "downward curl",
+          "edges bend down"
+        ],
+        "mr": [
+          "खाली गुंडाळ",
+          "खालच्या बाजूला गुंडाळ",
+          "कडा खाली"
+        ],
+        "hi": [
+          "नीचे मुड़",
+          "नीचे की ओर मुड़",
+          "किनारे नीचे"
+        ]
+      }
+    },
+    "vein_thickening": {
+      "en": "On the young top leaves, do the small veins look thick or swollen?",
+      "mr": "वरच्या कोवळ्या पानांवर लहान शिरा जाड किंवा फुगलेल्या दिसतात का?",
+      "hi": "ऊपर की नई पत्तियों पर क्या छोटी नसें मोटी या फूली दिखती हैं?",
+      "fact": {
+        "en": "Thick, swollen small veins on young leaves",
+        "mr": "कोवळ्या पानांवर जाड, फुगलेल्या लहान शिरा",
+        "hi": "नई पत्तियों पर मोटी, फूली छोटी नसें"
+      },
+      "keywords": {
+        "en": [
+          "vein thick",
+          "thick vein",
+          "swollen vein",
+          "veins thick"
+        ],
+        "mr": [
+          "शिरा जाड",
+          "जाड शिरा",
+          "शिरा फुगल"
+        ],
+        "hi": [
+          "नसें मोटी",
+          "मोटी नस",
+          "नस फूली"
+        ]
+      }
+    },
+    "leaf_outgrowth": {
+      "en": "Under the leaf, are there small leaf-like cups or outgrowths on the veins?",
+      "mr": "पानाखाली शिरांवर लहान पानासारखी वाटी किंवा वाढ आहे का?",
+      "hi": "पत्ती के नीचे नसों पर क्या छोटी पत्ती जैसी कटोरी या उभार हैं?",
+      "fact": {
+        "en": "Leaf-like cups or outgrowths under the leaf",
+        "mr": "पानाखाली पानासारखी वाटी/वाढ",
+        "hi": "पत्ती के नीचे पत्ती जैसे उभार"
+      },
+      "keywords": {
+        "en": [
+          "outgrowth",
+          "enation",
+          "small leaf under",
+          "cup under leaf"
+        ],
+        "mr": [
+          "पानाखाली वाढ",
+          "पानाखाली पान",
+          "लहान पानासारखी"
+        ],
+        "hi": [
+          "पत्ती के नीचे उभार",
+          "नीचे छोटी पत्ती",
+          "उभार"
+        ]
+      }
+    },
+    "plant_stunted": {
+      "en": "Are the plants stunted (short, with leaves bunched close together)?",
+      "mr": "झाडे खुजी झाली आहेत का (बुटकी, पाने एकमेकांजवळ गुच्छासारखी)?",
+      "hi": "क्या पौधे बौने रह गए हैं (छोटे, पत्तियाँ पास-पास गुच्छे में)?",
+      "fact": {
+        "en": "Plants stunted, leaves bunched",
+        "mr": "झाडे खुजी, पाने गुच्छासारखी",
+        "hi": "पौधे बौने, पत्तियाँ गुच्छे में"
+      },
+      "keywords": {
+        "en": [
+          "stunted",
+          "short plant",
+          "not growing",
+          "dwarf",
+          "bushy"
+        ],
+        "mr": [
+          "खुजे",
+          "खुजी",
+          "बुटके",
+          "वाढ खुंटली",
+          "वाढ थांबली"
+        ],
+        "hi": [
+          "बौने",
+          "बौना",
+          "बढ़वार रुकी",
+          "छोटे रह गए"
+        ]
+      }
+    },
+    "whitefly_seen": {
+      "en": "Are there tiny white flies under the leaves that fly up when you shake the plant?",
+      "mr": "पानाखाली लहान पांढऱ्या माश्या आहेत का, ज्या झाड हलवल्यावर उडतात?",
+      "hi": "क्या पत्तियों के नीचे छोटी सफ़ेद मक्खियाँ हैं जो पौधा हिलाने पर उड़ती हैं?",
+      "fact": {
+        "en": "Tiny white flies under the leaves",
+        "mr": "पानाखाली लहान पांढऱ्या माश्या",
+        "hi": "पत्तियों के नीचे छोटी सफ़ेद मक्खियाँ"
+      },
+      "keywords": {
+        "en": [
+          "whitefly",
+          "white fly",
+          "white flies",
+          "white insects"
+        ],
+        "mr": [
+          "पांढरी माशी",
+          "पांढऱ्या माश्या",
+          "पांढरे किडे"
+        ],
+        "hi": [
+          "सफ़ेद मक्खी",
+          "सफेद मक्खी",
+          "सफ़ेद मक्खियाँ",
+          "सफेद मक्खियां"
+        ]
+      }
+    },
+    "sticky_black_coating": {
+      "en": "Are the leaves sticky, or covered with a black sooty layer?",
+      "mr": "पाने चिकट आहेत का, किंवा त्यांवर काळा काजळीसारखा थर आहे का?",
+      "hi": "क्या पत्तियाँ चिपचिपी हैं, या उन पर काली कालिख जैसी परत है?",
+      "fact": {
+        "en": "Sticky leaves or black sooty layer",
+        "mr": "चिकट पाने किंवा काळा काजळीसारखा थर",
+        "hi": "चिपचिपी पत्तियाँ या काली कालिख जैसी परत"
+      },
+      "keywords": {
+        "en": [
+          "sticky",
+          "sooty",
+          "black coating",
+          "black layer",
+          "honeydew"
+        ],
+        "mr": [
+          "चिकट",
+          "काजळी",
+          "काळा थर",
+          "काळी बुरशी"
+        ],
+        "hi": [
+          "चिपचिपी",
+          "चिपचिपा",
+          "कालिख",
+          "काली परत"
+        ]
+      }
+    },
+    "jassid_seen": {
+      "en": "Are there small pale-green, wedge-shaped insects under the leaves that walk sideways?",
+      "mr": "पानाखाली लहान फिकट-हिरवे, पाचरीसारखे किडे आहेत का, जे तिरके चालतात?",
+      "hi": "क्या पत्तियों के नीचे छोटे हल्के-हरे, कील जैसे कीड़े हैं जो तिरछे चलते हैं?",
+      "fact": {
+        "en": "Small green wedge-shaped insects (jassids)",
+        "mr": "लहान हिरवे पाचरीसारखे किडे (तुडतुडे)",
+        "hi": "छोटे हरे कील जैसे कीड़े (जैसिड)"
+      },
+      "keywords": {
+        "en": [
+          "jassid",
+          "leafhopper",
+          "leaf hopper",
+          "green insect",
+          "hopper"
+        ],
+        "mr": [
+          "तुडतुडे",
+          "तुडतुडा",
+          "हिरवे किडे"
+        ],
+        "hi": [
+          "जैसिड",
+          "हरा तेला",
+          "फुदका",
+          "हरे कीड़े"
+        ]
+      }
+    },
+    "edges_yellow_red_brown": {
+      "en": "Are the leaf edges turning yellow, then red or brown, and drying (burnt look)?",
+      "mr": "पानांच्या कडा पिवळ्या, मग लाल किंवा तपकिरी होऊन वाळत आहेत का (करपल्यासारख्या)?",
+      "hi": "क्या पत्तियों के किनारे पीले, फिर लाल या भूरे होकर सूख रहे हैं (जले जैसे)?",
+      "fact": {
+        "en": "Leaf edges yellow, then red/brown and dry",
+        "mr": "पानांच्या कडा पिवळ्या, मग लाल/तपकिरी होऊन वाळणे",
+        "hi": "पत्तियों के किनारे पीले, फिर लाल/भूरे होकर सूखना"
+      },
+      "keywords": {
+        "en": [
+          "edges red",
+          "red edges",
+          "edges brown",
+          "burnt edges",
+          "hopper burn",
+          "edges dry"
+        ],
+        "mr": [
+          "कडा लाल",
+          "कडा तपकिरी",
+          "कडा करपल",
+          "कडा वाळ"
+        ],
+        "hi": [
+          "किनारे लाल",
+          "किनारे भूरे",
+          "किनारे सूख",
+          "किनारे जले"
+        ]
+      }
+    },
+    "silvery_patches": {
+      "en": "Are there silvery or white shiny patches or scratches on the leaves, with a rusty underside?",
+      "mr": "पानांवर चंदेरी किंवा पांढरे चमकदार चट्टे/ओरखडे आहेत का, खालची बाजू गंजलेली?",
+      "hi": "क्या पत्तियों पर चाँदी जैसे या सफ़ेद चमकीले धब्बे/खरोंच हैं, नीचे की सतह जंग जैसी?",
+      "fact": {
+        "en": "Silvery, shiny patches on leaves",
+        "mr": "पानांवर चंदेरी, चमकदार चट्टे",
+        "hi": "पत्तियों पर चाँदी जैसे, चमकीले धब्बे"
+      },
+      "keywords": {
+        "en": [
+          "silvery",
+          "silver",
+          "shiny patch",
+          "rusty",
+          "thrips"
+        ],
+        "mr": [
+          "चंदेरी",
+          "चमकदार चट्टे",
+          "गंजलेली",
+          "फुलकिडे"
+        ],
+        "hi": [
+          "चाँदी जैसे",
+          "चांदी जैसे",
+          "चमकीले धब्बे",
+          "थ्रिप्स",
+          "जंग जैसी"
+        ]
+      }
+    },
+    "lower_leaves_first": {
+      "en": "Did the problem start on the lower, older leaves first?",
+      "mr": "समस्या आधी खालच्या, जुन्या पानांवर सुरू झाली का?",
+      "hi": "क्या समस्या पहले नीचे की, पुरानी पत्तियों पर शुरू हुई?",
+      "fact": {
+        "en": "Started on the lower, older leaves",
+        "mr": "आधी खालच्या, जुन्या पानांवर सुरू",
+        "hi": "पहले नीचे की, पुरानी पत्तियों पर शुरू"
+      },
+      "keywords": {
+        "en": [
+          "lower leaves",
+          "older leaves",
+          "bottom leaves",
+          "from the bottom"
+        ],
+        "mr": [
+          "खालची पाने",
+          "खालच्या पानांवर",
+          "जुनी पाने"
+        ],
+        "hi": [
+          "नीचे की पत्तियाँ",
+          "नीचे की पत्तियां",
+          "पुरानी पत्तियाँ",
+          "नीचे से"
+        ]
+      }
+    },
+    "yellow_between_veins": {
+      "en": "Are there yellow patches between the main veins while the rest of the leaf is green?",
+      "mr": "मुख्य शिरांच्या मधे पिवळे चट्टे आहेत का, बाकी पान हिरवे?",
+      "hi": "क्या मुख्य नसों के बीच पीले धब्बे हैं जबकि बाकी पत्ती हरी है?",
+      "fact": {
+        "en": "Yellow patches between the main veins",
+        "mr": "मुख्य शिरांच्या मधे पिवळे चट्टे",
+        "hi": "मुख्य नसों के बीच पीले धब्बे"
+      },
+      "keywords": {
+        "en": [
+          "yellow between veins",
+          "yellow patches",
+          "yellowing between"
+        ],
+        "mr": [
+          "शिरांमधे पिवळ",
+          "पिवळे चट्टे",
+          "शिरांच्या मधे पिवळ"
+        ],
+        "hi": [
+          "नसों के बीच पीले",
+          "पीले धब्बे",
+          "नसों के बीच पीला"
+        ]
+      }
+    },
+    "tiger_stripes": {
+      "en": "Between the veins, are there stripes going yellow, then red, then white-dead (like tiger stripes)?",
+      "mr": "शिरांच्या मधे पिवळे, मग लाल, मग पांढरे-मृत पट्टे आहेत का (वाघाच्या पट्ट्यांसारखे)?",
+      "hi": "नसों के बीच क्या पीली, फिर लाल, फिर सफ़ेद-मृत धारियाँ हैं (बाघ की धारियों जैसी)?",
+      "fact": {
+        "en": "Yellow-red-white 'tiger stripes' between veins",
+        "mr": "शिरांमधे पिवळे-लाल-पांढरे 'वाघाचे पट्टे'",
+        "hi": "नसों के बीच पीली-लाल-सफ़ेद 'बाघ की धारियाँ'"
+      },
+      "keywords": {
+        "en": [
+          "tiger stripe",
+          "stripes",
+          "mosaic"
+        ],
+        "mr": [
+          "वाघाच्या पट्ट्या",
+          "पट्टे",
+          "पट्ट्या"
+        ],
+        "hi": [
+          "बाघ की धारियाँ",
+          "धारियाँ",
+          "धारियां"
+        ]
+      }
+    },
+    "plant_wilting": {
+      "en": "Is the whole plant drooping or wilting, even when the soil is moist?",
+      "mr": "जमिनीत ओल असूनही संपूर्ण झाड मलूल होत आहे किंवा कोमेजत आहे का?",
+      "hi": "क्या मिट्टी में नमी होने पर भी पूरा पौधा मुरझा रहा है?",
+      "fact": {
+        "en": "Whole plant wilting though soil is moist",
+        "mr": "जमिनीत ओल असूनही झाड मलूल",
+        "hi": "मिट्टी में नमी के बावजूद पौधा मुरझाया"
+      },
+      "keywords": {
+        "en": [
+          "wilt",
+          "wilting",
+          "drooping",
+          "plant dying",
+          "plant drying"
+        ],
+        "mr": [
+          "मर",
+          "मलूल",
+          "कोमेज",
+          "झाड वाळ",
+          "झाड सुक"
+        ],
+        "hi": [
+          "मुरझा",
+          "उकठा",
+          "पौधा सूख",
+          "पौधा मर"
+        ]
+      }
+    },
+    "sudden_wilt_leaves_attached": {
+      "en": "Did plants wilt suddenly, with the dry leaves still hanging on the plant?",
+      "mr": "झाडे अचानक मरली का, आणि वाळलेली पाने झाडावरच लटकत राहिली?",
+      "hi": "क्या पौधे अचानक मुरझाए, और सूखी पत्तियाँ पौधे पर ही लटकी रहीं?",
+      "fact": {
+        "en": "Sudden wilt, dry leaves still hanging",
+        "mr": "अचानक मर, वाळलेली पाने झाडावरच",
+        "hi": "अचानक मुरझाना, सूखी पत्तियाँ पौधे पर ही"
+      },
+      "keywords": {
+        "en": [
+          "suddenly",
+          "sudden wilt",
+          "overnight",
+          "leaves still attached"
+        ],
+        "mr": [
+          "अचानक",
+          "एका दिवसात",
+          "पाने चिकटून"
+        ],
+        "hi": [
+          "अचानक",
+          "एक दिन में",
+          "पत्तियाँ लटकी"
+        ]
+      }
+    },
+    "pulls_out_easily": {
+      "en": "Does a wilted plant pull out of the soil easily, with rotten or discoloured roots?",
+      "mr": "मरलेले झाड जमिनीतून सहज उपटते का, मुळे कुजलेली किंवा रंग बदललेली?",
+      "hi": "क्या मुरझाया पौधा मिट्टी से आसानी से उखड़ जाता है, जड़ें सड़ी या बदरंग?",
+      "fact": {
+        "en": "Plant pulls out easily, roots rotten",
+        "mr": "झाड सहज उपटते, मुळे कुजलेली",
+        "hi": "पौधा आसानी से उखड़ता है, जड़ें सड़ी"
+      },
+      "keywords": {
+        "en": [
+          "pulls out",
+          "comes out easily",
+          "root rot",
+          "roots rotten",
+          "rotten root"
+        ],
+        "mr": [
+          "सहज उपट",
+          "मुळे कुज",
+          "मूळ कुज",
+          "मुळकूज"
+        ],
+        "hi": [
+          "आसानी से उखड़",
+          "जड़ सड़",
+          "जड़ें सड़",
+          "जड़ गलन"
+        ]
+      }
+    },
+    "field_patches": {
+      "en": "Is the problem in round patches in the field, rather than scattered plants?",
+      "mr": "समस्या शेतात गोलाकार पट्ट्यांमध्ये आहे का, विखुरलेल्या झाडांवर नव्हे?",
+      "hi": "क्या समस्या खेत में गोल हिस्सों में है, न कि बिखरे पौधों पर?",
+      "fact": {
+        "en": "Problem in round patches in the field",
+        "mr": "शेतात गोलाकार पट्ट्यांमध्ये समस्या",
+        "hi": "खेत में गोल हिस्सों में समस्या"
+      },
+      "keywords": {
+        "en": [
+          "patches in the field",
+          "round patch",
+          "in patches",
+          "circle in field"
+        ],
+        "mr": [
+          "गोल पट्टे",
+          "शेतात ठिकठिकाणी",
+          "पट्ट्यात",
+          "गोलाकार भाग"
+        ],
+        "hi": [
+          "गोल हिस्से",
+          "खेत में जगह-जगह",
+          "गोल घेरे में"
+        ]
+      }
+    },
+    "leaf_reddening_whole": {
+      "en": "Are whole leaves turning red (starting from the edges), without spots or insects?",
+      "mr": "संपूर्ण पाने लाल होत आहेत का (कडांपासून सुरुवात), ठिपके किंवा किडे नसताना?",
+      "hi": "क्या पूरी पत्तियाँ लाल हो रही हैं (किनारों से शुरू), बिना धब्बों या कीड़ों के?",
+      "fact": {
+        "en": "Whole leaves turning red, no spots or insects",
+        "mr": "ठिपके/किड्यांशिवाय संपूर्ण पाने लाल",
+        "hi": "बिना धब्बों/कीड़ों के पूरी पत्तियाँ लाल"
+      },
+      "keywords": {
+        "en": [
+          "red leaves",
+          "leaves red",
+          "reddening",
+          "turning red",
+          "lalya"
+        ],
+        "mr": [
+          "लाल पाने",
+          "पाने लाल",
+          "लाल्या",
+          "लालसर"
+        ],
+        "hi": [
+          "लाल पत्तियाँ",
+          "पत्तियाँ लाल",
+          "लाली",
+          "लालिमा",
+          "पत्ते लाल"
+        ]
+      }
+    },
+    "leaves_shedding": {
+      "en": "Are leaves falling off early?",
+      "mr": "पाने लवकर गळत आहेत का?",
+      "hi": "क्या पत्तियाँ जल्दी गिर रही हैं?",
+      "fact": {
+        "en": "Leaves falling early",
+        "mr": "पाने लवकर गळणे",
+        "hi": "पत्तियाँ जल्दी गिरना"
+      },
+      "keywords": {
+        "en": [
+          "leaves falling",
+          "leaf drop",
+          "defoliation",
+          "shedding"
+        ],
+        "mr": [
+          "पानगळ",
+          "पाने गळ"
+        ],
+        "hi": [
+          "पत्तियाँ गिर",
+          "पत्ते झड़",
+          "पत्ती झड़"
+        ]
+      }
+    },
+    "cool_weather": {
+      "en": "Has the weather been cool lately (cold nights, days around 20–24 °C)?",
+      "mr": "अलीकडे हवामान थंड आहे का (रात्री थंड, दिवसा सुमारे 20–24 °C)?",
+      "hi": "क्या हाल में मौसम ठंडा रहा है (रातें ठंडी, दिन लगभग 20–24 °C)?",
+      "fact": {
+        "en": "Cool weather lately",
+        "mr": "अलीकडे थंड हवामान",
+        "hi": "हाल में ठंडा मौसम"
+      },
+      "keywords": {
+        "en": [
+          "cold nights",
+          "cool weather",
+          "cold weather",
+          "winter"
+        ],
+        "mr": [
+          "थंडी",
+          "थंड रात्री",
+          "गारठा"
+        ],
+        "hi": [
+          "ठंड",
+          "ठंडी रातें",
+          "सर्दी"
+        ]
+      }
+    },
+    "desi_cotton": {
+      "en": "Is this desi (deshi, non-Bt) cotton rather than a Bt hybrid?",
+      "mr": "हा बीटी संकर नसून देशी कापूस आहे का?",
+      "hi": "क्या यह बीटी संकर नहीं, देसी कपास है?",
+      "fact": {
+        "en": "Desi (non-Bt) cotton",
+        "mr": "देशी (बीटी नसलेला) कापूस",
+        "hi": "देसी (गैर-बीटी) कपास"
+      },
+      "keywords": {
+        "en": [
+          "desi cotton",
+          "deshi cotton",
+          "desi variety",
+          "non bt"
+        ],
+        "mr": [
+          "देशी कापूस",
+          "देशी वाण"
+        ],
+        "hi": [
+          "देसी कपास",
+          "देशी कपास",
+          "देसी किस्म"
+        ]
+      }
+    }
+  },
+  "groups": {
+    "spots": {
+      "icon": "🟤",
+      "en": "Spots on leaves",
+      "mr": "पानांवर ठिपके",
+      "hi": "पत्तियों पर धब्बे",
+      "conditions": [
+        "bacterial_blight",
+        "grey_mildew",
+        "alternaria_leaf_spot"
+      ]
+    },
+    "curling": {
+      "icon": "🌀",
+      "en": "Leaves curling",
+      "mr": "पाने गुंडाळणे",
+      "hi": "पत्तियाँ मुड़ना",
+      "conditions": [
+        "curl_virus",
+        "jassid_damage",
+        "thrips_damage"
+      ]
+    },
+    "powder": {
+      "icon": "🌫",
+      "en": "White or grey powder",
+      "mr": "पांढरी / राखाडी भुकटी",
+      "hi": "सफ़ेद या स्लेटी पाउडर",
+      "conditions": [
+        "grey_mildew"
+      ]
+    },
+    "wilting": {
+      "icon": "🥀",
+      "en": "Plant wilting or drying",
+      "mr": "झाड मलूल / वाळणे",
+      "hi": "पौधा मुरझाना या सूखना",
+      "conditions": [
+        "fusarium_wilt",
+        "verticillium_wilt",
+        "root_rot"
+      ]
+    },
+    "insects": {
+      "icon": "🐛",
+      "en": "Insects or sticky leaves",
+      "mr": "किडे किंवा चिकट पाने",
+      "hi": "कीड़े या चिपचिपी पत्तियाँ",
+      "conditions": [
+        "jassid_damage",
+        "thrips_damage",
+        "whitefly_sooty_mould"
+      ]
+    },
+    "red": {
+      "icon": "🍂",
+      "en": "Leaves turning red",
+      "mr": "पाने लाल होणे",
+      "hi": "पत्तियाँ लाल होना",
+      "conditions": [
+        "leaf_reddening",
+        "jassid_damage"
+      ]
+    }
+  },
+  "conditions": {
+    "bacterial_blight": {
+      "kind": "disease",
+      "name": {
+        "en": "Bacterial blight (black arm)",
+        "mr": "जिवाणूजन्य करपा (ब्लॅक आर्म)",
+        "hi": "जीवाणु झुलसा (ब्लैक आर्म)"
+      },
+      "pages": [
+        13
+      ],
+      "features": {
+        "spots_angular": 3,
+        "spots_water_soaked": 3,
+        "spots_along_veins": 2.5,
+        "black_stem_lesion": 3,
+        "white_powder_underside": -1.5,
+        "plant_wilting": -1
+      }
+    },
+    "curl_virus": {
+      "kind": "disease",
+      "name": {
+        "en": "Leaf curl virus",
+        "mr": "पाने गुंडाळणारा विषाणू (लीफ कर्ल)",
+        "hi": "पत्ती मरोड़ विषाणु (लीफ कर्ल)"
+      },
+      "pages": [
+        14,
+        4
+      ],
+      "features": {
+        "leaf_curl_up": 2.5,
+        "leaf_curl_down": 1.5,
+        "vein_thickening": 3,
+        "leaf_outgrowth": 3.5,
+        "plant_stunted": 2,
+        "whitefly_seen": 1.5,
+        "spots_angular": -1,
+        "white_powder_underside": -1
+      }
+    },
+    "grey_mildew": {
+      "kind": "disease",
+      "name": {
+        "en": "Grey mildew (dahiya; white powdery mildew)",
+        "mr": "दहिया (राखाडी / पांढरी भुरी)",
+        "hi": "दहिया (स्लेटी / सफ़ेद फफूंदी)"
+      },
+      "pages": [
+        14,
+        15
+      ],
+      "features": {
+        "white_powder_underside": 4,
+        "spots_angular": 1.5,
+        "lower_leaves_first": 1.5,
+        "leaves_shedding": 1,
+        "leaf_curl_up": -1,
+        "plant_wilting": -1
+      }
+    },
+    "alternaria_leaf_spot": {
+      "kind": "disease",
+      "name": {
+        "en": "Alternaria leaf spot",
+        "mr": "अल्टरनेरिया पानांवरील ठिपके",
+        "hi": "अल्टरनेरिया पत्ती धब्बा"
+      },
+      "pages": [
+        13,
+        14
+      ],
+      "features": {
+        "spots_concentric_rings": 4,
+        "leaves_shedding": 1,
+        "spots_angular": -1,
+        "white_powder_underside": -1
+      }
+    },
+    "fusarium_wilt": {
+      "kind": "disease",
+      "name": {
+        "en": "Fusarium wilt",
+        "mr": "फ्युजेरियम मर",
+        "hi": "फ्यूजेरियम उकठा"
+      },
+      "pages": [
+        15,
+        16
+      ],
+      "features": {
+        "plant_wilting": 2.5,
+        "lower_leaves_first": 2,
+        "yellow_between_veins": 2.5,
+        "leaves_shedding": 1.5,
+        "desi_cotton": 3,
+        "pulls_out_easily": -1,
+        "leaf_curl_up": -1
+      }
+    },
+    "verticillium_wilt": {
+      "kind": "disease",
+      "name": {
+        "en": "Verticillium wilt",
+        "mr": "व्हर्टिसिलियम मर",
+        "hi": "वर्टिसिलियम उकठा"
+      },
+      "pages": [
+        15
+      ],
+      "features": {
+        "tiger_stripes": 4,
+        "yellow_between_veins": 2,
+        "lower_leaves_first": 1.5,
+        "plant_wilting": 1.5,
+        "cool_weather": 2,
+        "leaves_shedding": 1,
+        "pulls_out_easily": -1
+      }
+    },
+    "root_rot": {
+      "kind": "disease",
+      "name": {
+        "en": "Root rot",
+        "mr": "मूळकूज",
+        "hi": "जड़ गलन"
+      },
+      "pages": [
+        15
+      ],
+      "features": {
+        "sudden_wilt_leaves_attached": 3.5,
+        "pulls_out_easily": 3.5,
+        "field_patches": 2.5,
+        "plant_wilting": 1.5,
+        "tiger_stripes": -1
+      }
+    },
+    "jassid_damage": {
+      "kind": "pest",
+      "name": {
+        "en": "Jassid (leaf hopper) damage — not a disease",
+        "mr": "तुडतुड्यांचे नुकसान — रोग नव्हे",
+        "hi": "जैसिड (फुदका) का नुकसान — रोग नहीं"
+      },
+      "pages": [
+        4
+      ],
+      "features": {
+        "jassid_seen": 4,
+        "leaf_curl_down": 2,
+        "edges_yellow_red_brown": 3,
+        "plant_stunted": 1,
+        "vein_thickening": -1.5,
+        "leaf_outgrowth": -1.5
+      }
+    },
+    "thrips_damage": {
+      "kind": "pest",
+      "name": {
+        "en": "Thrips damage — not a disease",
+        "mr": "फुलकिड्यांचे नुकसान — रोग नव्हे",
+        "hi": "थ्रिप्स का नुकसान — रोग नहीं"
+      },
+      "pages": [
+        5
+      ],
+      "features": {
+        "silvery_patches": 4,
+        "leaf_curl_up": 1.5,
+        "plant_stunted": 1,
+        "vein_thickening": -1.5,
+        "leaf_outgrowth": -1.5
+      }
+    },
+    "whitefly_sooty_mould": {
+      "kind": "pest",
+      "name": {
+        "en": "Whitefly and sooty mould — not a disease (but whitefly spreads leaf curl)",
+        "mr": "पांढरी माशी व काजळी — रोग नव्हे (पण पांढरी माशी लीफ कर्ल पसरवते)",
+        "hi": "सफ़ेद मक्खी और कालिख फफूंद — रोग नहीं (पर सफ़ेद मक्खी लीफ कर्ल फैलाती है)"
+      },
+      "pages": [
+        4
+      ],
+      "features": {
+        "whitefly_seen": 3,
+        "sticky_black_coating": 4,
+        "leaf_outgrowth": -1,
+        "vein_thickening": -1
+      }
+    },
+    "leaf_reddening": {
+      "kind": "disorder",
+      "name": {
+        "en": "Leaf reddening (nutrient / weather stress) — not a disease",
+        "mr": "लाल्या (अन्नद्रव्य / हवामान ताण) — रोग नव्हे",
+        "hi": "पत्ती लाली (पोषक तत्व / मौसम तनाव) — रोग नहीं"
+      },
+      "pages": [
+        16
+      ],
+      "features": {
+        "leaf_reddening_whole": 4.5,
+        "lower_leaves_first": 1,
+        "cool_weather": 1,
+        "leaves_shedding": 0.5,
+        "spots_angular": -1.5,
+        "jassid_seen": -1,
+        "white_powder_underside": -1.5
+      }
+    }
+  },
+  "next": {
+    "bacterial_blight": {
+      "en": "Remove and destroy badly spotted leaves. Don't work in the field or water from above while leaves are wet. Show the plant to your KVK before spraying anything.",
+      "mr": "जास्त ठिपके असलेली पाने काढून नष्ट करा. पाने ओली असताना शेतात काम करू नका किंवा वरून पाणी देऊ नका. कोणतीही फवारणी करण्यापूर्वी झाड KVK ला दाखवा.",
+      "hi": "ज़्यादा धब्बों वाली पत्तियाँ तोड़कर नष्ट करें। पत्तियाँ गीली हों तो खेत में काम न करें और ऊपर से पानी न दें। कोई भी छिड़काव करने से पहले पौधा KVK को दिखाएँ।"
+    },
+    "curl_virus": {
+      "en": "Leaf curl spreads through whitefly — check whitefly counts on the Pest watch page and pull out badly curled plants early. Ask your KVK before any spray.",
+      "mr": "लीफ कर्ल पांढऱ्या माशीमुळे पसरतो — कीड पूर्वसूचना पानावर पांढऱ्या माशीची संख्या तपासा आणि जास्त गुंडाळलेली झाडे लवकर उपटून टाका. फवारणीपूर्वी KVK ला विचारा.",
+      "hi": "लीफ कर्ल सफ़ेद मक्खी से फैलता है — कीट निगरानी पेज पर सफ़ेद मक्खी की गिनती देखें और ज़्यादा मुड़े पौधे जल्दी उखाड़ दें। छिड़काव से पहले KVK से पूछें।"
+    },
+    "grey_mildew": {
+      "en": "Remove badly affected lower leaves and keep the crop canopy open so air moves. Show a leaf to your KVK before spraying anything.",
+      "mr": "जास्त बाधित खालची पाने काढा आणि हवा खेळती राहील असे पिकाचे दाट आच्छादन मोकळे ठेवा. फवारणीपूर्वी KVK ला पान दाखवा.",
+      "hi": "ज़्यादा प्रभावित नीचे की पत्तियाँ हटाएँ और फ़सल को खुला रखें ताकि हवा चले। छिड़काव से पहले KVK को पत्ती दिखाएँ।"
+    },
+    "alternaria_leaf_spot": {
+      "en": "Remove and destroy spotted leaves and fallen leaves. Show a leaf to your KVK before spraying anything.",
+      "mr": "ठिपके असलेली आणि गळलेली पाने गोळा करून नष्ट करा. फवारणीपूर्वी KVK ला पान दाखवा.",
+      "hi": "धब्बे वाली और गिरी हुई पत्तियाँ इकट्ठा कर नष्ट करें। छिड़काव से पहले KVK को पत्ती दिखाएँ।"
+    },
+    "fusarium_wilt": {
+      "en": "Wilt comes from the soil. Mark the wilted plants, don't carry soil or water from them to healthy plants, and plan crop rotation. Ask your KVK — sprays on the leaves do not cure wilt.",
+      "mr": "मर रोग जमिनीतून येतो. मर झालेली झाडे खूण करा, त्यांच्याकडील माती किंवा पाणी निरोगी झाडांकडे नेऊ नका, आणि पीक फेरपालट ठरवा. KVK ला विचारा — पानांवरील फवारणीने मर बरा होत नाही.",
+      "hi": "उकठा मिट्टी से आता है। मुरझाए पौधों पर निशान लगाएँ, उनकी मिट्टी या पानी स्वस्थ पौधों तक न ले जाएँ, और फ़सल चक्र की योजना बनाएँ। KVK से पूछें — पत्तियों पर छिड़काव से उकठा ठीक नहीं होता।"
+    },
+    "verticillium_wilt": {
+      "en": "Wilt comes from the soil. Mark the wilted plants, keep the field well drained, and plan crop rotation. Ask your KVK — sprays on the leaves do not cure wilt.",
+      "mr": "मर रोग जमिनीतून येतो. मर झालेली झाडे खूण करा, शेतात पाण्याचा निचरा चांगला ठेवा, आणि पीक फेरपालट ठरवा. KVK ला विचारा — पानांवरील फवारणीने मर बरा होत नाही.",
+      "hi": "उकठा मिट्टी से आता है। मुरझाए पौधों पर निशान लगाएँ, खेत में पानी की निकासी अच्छी रखें, और फ़सल चक्र की योजना बनाएँ। KVK से पूछें — पत्तियों पर छिड़काव से उकठा ठीक नहीं होता।"
+    },
+    "root_rot": {
+      "en": "Pull out and destroy dead plants with their roots, avoid waterlogging, and don't move soil from the patch to other parts of the field. Ask your KVK for advice.",
+      "mr": "मेलेली झाडे मुळासकट उपटून नष्ट करा, पाणी साचू देऊ नका, आणि त्या भागातील माती शेताच्या इतर भागात नेऊ नका. KVK चा सल्ला घ्या.",
+      "hi": "मरे पौधे जड़ सहित उखाड़कर नष्ट करें, जलभराव न होने दें, और उस हिस्से की मिट्टी खेत के दूसरे हिस्सों में न ले जाएँ। KVK से सलाह लें।"
+    },
+    "jassid_damage": {
+      "en": "This looks like insect damage, not a disease. Count jassids on the Pest watch page — action is needed only above 2 nymphs per leaf. Ask your KVK before spraying.",
+      "mr": "हे रोग नव्हे, किडीचे नुकसान दिसते. कीड पूर्वसूचना पानावर तुडतुडे मोजा — प्रति पान 2 पिल्लांपेक्षा जास्त असल्यासच उपाय लागतो. फवारणीपूर्वी KVK ला विचारा.",
+      "hi": "यह रोग नहीं, कीट का नुकसान लगता है। कीट निगरानी पेज पर जैसिड गिनें — प्रति पत्ती 2 शिशुओं से ज़्यादा होने पर ही उपाय चाहिए। छिड़काव से पहले KVK से पूछें।"
+    },
+    "thrips_damage": {
+      "en": "This looks like thrips damage, not a disease. Check the underside of leaves and keep weeds down around the field. Ask your KVK before spraying.",
+      "mr": "हे रोग नव्हे, फुलकिड्यांचे नुकसान दिसते. पानांची खालची बाजू तपासा आणि शेताभोवतीचे तण कमी ठेवा. फवारणीपूर्वी KVK ला विचारा.",
+      "hi": "यह रोग नहीं, थ्रिप्स का नुकसान लगता है। पत्तियों की निचली सतह देखें और खेत के आसपास खरपतवार कम रखें। छिड़काव से पहले KVK से पूछें।"
+    },
+    "whitefly_sooty_mould": {
+      "en": "Whitefly causes the sticky leaves and black mould, and it also spreads leaf curl virus. Count whitefly on the Pest watch page and put up yellow sticky traps. Ask your KVK before spraying.",
+      "mr": "पांढऱ्या माशीमुळे पाने चिकट होतात व काळी बुरशी येते, आणि ती लीफ कर्ल विषाणूही पसरवते. कीड पूर्वसूचना पानावर पांढरी माशी मोजा आणि पिवळे चिकट सापळे लावा. फवारणीपूर्वी KVK ला विचारा.",
+      "hi": "सफ़ेद मक्खी से पत्तियाँ चिपचिपी होती हैं और काली फफूंद आती है, और यह लीफ कर्ल विषाणु भी फैलाती है। कीट निगरानी पेज पर सफ़ेद मक्खी गिनें और पीले चिपचिपे ट्रैप लगाएँ। छिड़काव से पहले KVK से पूछें।"
+    },
+    "leaf_reddening": {
+      "en": "Leaf reddening usually comes from low nitrogen or other nutrients, cold nights, dry spells or heavy jassid feeding. Get a soil test and ask your KVK or agriculture assistant about nutrition.",
+      "mr": "लाल्या सहसा नत्र किंवा इतर अन्नद्रव्यांची कमतरता, थंड रात्री, पावसाचा खंड किंवा तुडतुड्यांच्या प्रादुर्भावामुळे होतो. माती परीक्षण करा आणि अन्नद्रव्यांबाबत KVK किंवा कृषी सहायकाला विचारा.",
+      "hi": "पत्ती लाली आमतौर पर नाइट्रोजन या दूसरे पोषक तत्वों की कमी, ठंडी रातों, सूखे या जैसिड के प्रकोप से होती है। मिट्टी की जाँच कराएँ और पोषण के बारे में KVK या कृषि सहायक से पूछें।"
+    }
+  }
+}

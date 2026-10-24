@@ -129,6 +129,16 @@ export const FEATURES = [
     ],
   },
   {
+    id: "symptoms",
+    path: "/symptoms",
+    icon: "🗣",
+    regional: true,
+    keywords: [
+      "symptom", "describe problem", "what is wrong", "lakshan",
+      "लक्षणे", "लक्षण", "समस्या सांग", "रोग ओळख", "काय झाले", "समस्या बता", "क्या हुआ", "रोग पहचान",
+    ],
+  },
+  {
     id: "labels",
     path: "/label-check",
     icon: "🔍",

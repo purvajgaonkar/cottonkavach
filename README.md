@@ -23,6 +23,7 @@ Module numbers refer to the project plan.
 | | Feature | Where | Plan |
 |---|---|---|---|
 | 📷 | **Disease scan** — **CottonNet**, the project's own model (7.92 M parameters, trained from scratch; 95.0 % test accuracy), names *bacterial blight*, *leaf curl virus*, *Fusarium wilt*, *Verticillium wilt* or *healthy*, with its confidence and the next most likely classes; unclear photos or unsure answers get *please retake* with the reason (quality gate + calibrated-confidence reject option). Symptoms and safe next steps, no chemicals | Maharashtra | 2 |
+| 🗣 | **Symptom check (second opinion)** — the farmer describes the problem by voice or text (or taps what they see most: spots, curling, powder, wilting, insects, red leaves); symptoms are read from the description (Gemini, or a Marathi/Hindi/English keyword list without a key), a few yes/no questions follow, chosen to tell the likely causes apart, and the result lists *strong match / possible* causes with the matching symptoms, safe next steps and the source page. Covers 11 conditions from the Govt. IPM Package for Cotton — the 4 CottonNet diseases plus grey mildew, Alternaria, root rot, jassid / thrips / whitefly damage and leaf reddening. No medicines. Linked from every scan result | Maharashtra | 2, 15 |
 | 👩‍🌾 | **Ask a KVK expert** — unsure scans go to an expert review page; answers show in the farmer's history and export as a labelled test set | Maharashtra | USP 3 |
 | 🌿 | **Crop stage guide** — growth stage from the sowing date, with this week's tasks | India | 3 |
 | 🌦 | **Weather & spray advice** — 7-day forecast, hour-by-hour spray windows, spray-safety checklist, stage-aware warnings | India | 5, USP 1 |
@@ -232,6 +233,7 @@ Full, interactive reference at `/docs`.
 | Community | `GET /api/community/posts/new-count`; moderation: `GET /api/community/moderation/posts`, `POST …/{pid}` (moderator code); `GET/POST /api/community/posts`, `GET/DELETE …/{pid}`, `POST …/{pid}/replies`, `…/like`, `…/report`, `GET …/{pid}/image` |
 | Schemes | `GET /api/schemes/{id}` |
 | Claims | `GET/POST /api/claims/{id}`, `GET/PATCH …/{cid}`, `POST …/{cid}/photos` |
+| Symptom check | `GET /api/symptoms/groups`, `POST /api/symptoms/{id}/check` |
 | Label check | `POST /api/labels/pesticide`, `POST /api/labels/seed` |
 | Outbreak map | `GET /api/outbreaks/{id}?days=` |
 | Bulletin | `GET /api/bulletin/{id}` |
