@@ -61,6 +61,7 @@ export default function Dashboard() {
   const [topPest, setTopPest] = useState(null);
   const [finance, setFinance] = useState(null);
   const [tasks, setTasks] = useState(null);
+  const [unseen, setUnseen] = useState(0);
 
   useEffect(() => {
     if (!userId) return;
@@ -69,6 +70,7 @@ export default function Dashboard() {
     api.getWeather(userId).then(setWeather).catch(() => {});
     api.getFinance(userId).then(setFinance).catch(() => {});
     api.getUpcomingTasks(userId, 1).then(setTasks).catch(() => {});
+    api.notifications(userId).then((body) => setUnseen(body.unseen)).catch(() => {});
 
     api
       .getCropStatus(userId)
@@ -157,7 +159,21 @@ export default function Dashboard() {
             <ShieldMark className="h-8 w-8" tone="light" />
             <span className="font-display text-lg font-semibold">CottonKavach</span>
           </div>
-          <LanguageSelector light />
+          <div className="flex items-center gap-2">
+            <Link
+              to="/notifications"
+              aria-label={t("notif.open")}
+              className="relative flex h-10 w-10 items-center justify-center rounded-full bg-cotton-50/15 text-lg backdrop-blur"
+            >
+              🔔
+              {unseen > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-alert-500 px-1 text-[11px] font-bold text-cotton-50">
+                  {unseen > 9 ? "9+" : unseen}
+                </span>
+              )}
+            </Link>
+            <LanguageSelector light />
+          </div>
         </header>
 
         <div className="container-px relative mx-auto max-w-3xl">

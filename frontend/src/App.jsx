@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AppProvider, useApp } from "./context/AppContext";
 import { I18nProvider } from "./i18n/I18nProvider";
 import { VoiceProvider } from "./voice/VoiceProvider";
+import NotificationWatcher from "./notifications/NotificationWatcher";
 import Landing from "./pages/Landing";
 import GetStarted from "./pages/GetStarted";
 import VerifyOtp from "./pages/VerifyOtp";
@@ -33,6 +34,7 @@ const NewComplaint = lazy(() => import("./pages/NewComplaint"));
 const ComplaintDetail = lazy(() => import("./pages/ComplaintDetail"));
 const Sahayak = lazy(() => import("./pages/Sahayak"));
 const Yield = lazy(() => import("./pages/Yield"));
+const Notifications = lazy(() => import("./pages/Notifications"));
 const Sell = lazy(() => import("./pages/Sell"));
 
 function RequireAuth({ children }) {
@@ -193,6 +195,14 @@ function AppRoutes() {
         }
       />
       <Route
+        path="/notifications"
+        element={
+          <RequireAuth>
+            <Notifications />
+          </RequireAuth>
+        }
+      />
+      <Route
         path="/yield"
         element={
           <RequireAuth>
@@ -254,6 +264,7 @@ export default function App() {
       <AppProvider>
         <BrowserRouter>
           <VoiceProvider>
+            <NotificationWatcher />
             <Suspense fallback={<div className="min-h-screen bg-cotton-50" />}>
               <AppRoutes />
             </Suspense>

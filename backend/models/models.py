@@ -390,3 +390,13 @@ class YieldEstimate(Base):
     quintals_per_acre_low = Column(Float, nullable=False)
     quintals_per_acre_high = Column(Float, nullable=False)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class NotificationSeen(Base):
+    """A notification the farmer has seen (keys come from services/notifications.py)."""
+    __tablename__ = "notifications_seen"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    key = Column(String, nullable=False)
+    seen_at = Column(DateTime, default=datetime.datetime.utcnow)

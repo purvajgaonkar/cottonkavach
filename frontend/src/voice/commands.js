@@ -129,6 +129,12 @@ export const FEATURES = [
     ],
   },
   {
+    id: "notifications",
+    path: "/notifications",
+    icon: "🔔",
+    keywords: ["notification", "alerts", "updates", "suchna", "सूचना", "नोटिफिकेशन", "अलर्ट", "इशारे"],
+  },
+  {
     id: "assistant",
     path: "/assistant",
     icon: "🌱",

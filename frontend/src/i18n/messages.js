@@ -23,6 +23,7 @@ import { COMMUNITY_MESSAGES } from "./community";
 import { HELP_MESSAGES } from "./help";
 import { SAHAYAK_MESSAGES } from "./sahayak";
 import { HARVEST_MESSAGES } from "./harvest";
+import { NOTIFICATION_MESSAGES } from "./notifications";
 
 // Profile state choices. Cotton is grown mainly in the first eleven; the rest
 // are listed so any Indian farmer can sign up.
@@ -88,6 +89,7 @@ export const MESSAGES = {
     ...HELP_MESSAGES.en,
     ...SAHAYAK_MESSAGES.en,
     ...HARVEST_MESSAGES.en,
+    ...NOTIFICATION_MESSAGES.en,
 
     "common.backToDashboard": "← Dashboard",
     "common.language": "Language",
@@ -204,6 +206,7 @@ export const MESSAGES = {
     ...HELP_MESSAGES.mr,
     ...SAHAYAK_MESSAGES.mr,
     ...HARVEST_MESSAGES.mr,
+    ...NOTIFICATION_MESSAGES.mr,
 
     "common.backToDashboard": "← मुख्य पान",
     "common.language": "भाषा",
@@ -320,6 +323,7 @@ export const MESSAGES = {
     ...HELP_MESSAGES.hi,
     ...SAHAYAK_MESSAGES.hi,
     ...HARVEST_MESSAGES.hi,
+    ...NOTIFICATION_MESSAGES.hi,
 
     "common.backToDashboard": "← डैशबोर्ड",
     "common.language": "भाषा",

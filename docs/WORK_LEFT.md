@@ -95,8 +95,9 @@ These are what the project is graded on. Kapas Sahayak and its evaluation script
 
 ## 5. Gaps in features that are built
 
-- [ ] Price alerts and calendar reminders only show inside the app — send them
-      by SMS / WhatsApp / push notification.
+- [x] Price alerts, calendar reminders, weather, pest, claim-deadline, expert and
+      community notifications — in-app list + phone notifications (24 Oct 2026).
+      SMS / WhatsApp and Web Push (when the app is fully closed) still to do.
 - [ ] Community: no live updates (reopen to refresh) and no moderator screen
       (only auto-hide after 3 reports).
 - [ ] Complaints: the app cannot file into government portals (no public API);

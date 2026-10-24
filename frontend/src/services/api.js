@@ -1,5 +1,5 @@
 // Empty string = same origin (Vite proxies /api to the backend).
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
+export const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -185,6 +185,11 @@ export const api = {
   sellingOverview: (userId) => request(`/api/harvest/${userId}/selling`),
 
   storageCheck: (payload) => request("/api/harvest/storage-check", { method: "POST", body: JSON.stringify(payload) }),
+
+  notifications: (userId) => request(`/api/notifications/${userId}`),
+
+  markNotificationsSeen: (userId, keys) =>
+    request(`/api/notifications/${userId}/seen`, { method: "POST", body: JSON.stringify({ keys }) }),
 
   sahayakStatus: () => request("/api/sahayak/status"),
 
