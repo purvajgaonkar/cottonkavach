@@ -89,7 +89,7 @@ These are what the project is graded on. Kapas Sahayak and its evaluation script
 
 - [x] Pest outbreak map from farmers' trap/field counts, district totals only (24 Oct 2026). Disease-scan results are not mapped yet.
 - [ ] Offline disease detection on the phone (compressed model; compare accuracy with the full model).
-- [ ] Seed and pesticide label check (flags unregistered products and illegal HTBt seed).
+- [x] Seed and pesticide label check — CIB&RC lists, HTBt seed warning (24 Oct 2026). Reading the label from a photo (OCR) not yet.
 - [ ] Brand-neutral shopping list (active ingredient and quantity, no brands).
 - [x] Weekly personalised voice bulletin — read aloud in the app, shared on WhatsApp as text (24 Oct 2026). Sending it automatically to WhatsApp needs a WhatsApp Business account.
 

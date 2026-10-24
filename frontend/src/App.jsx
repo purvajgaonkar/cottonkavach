@@ -37,6 +37,7 @@ const Yield = lazy(() => import("./pages/Yield"));
 const Notifications = lazy(() => import("./pages/Notifications"));
 const Bulletin = lazy(() => import("./pages/Bulletin"));
 const Outbreaks = lazy(() => import("./pages/Outbreaks"));
+const LabelCheck = lazy(() => import("./pages/LabelCheck"));
 const Sell = lazy(() => import("./pages/Sell"));
 
 function RequireAuth({ children }) {
@@ -193,6 +194,14 @@ function AppRoutes() {
         element={
           <RequireAuth>
             <CommunityPost />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/label-check"
+        element={
+          <RequireAuth>
+            <LabelCheck />
           </RequireAuth>
         }
       />

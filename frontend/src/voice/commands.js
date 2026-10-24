@@ -129,6 +129,15 @@ export const FEATURES = [
     ],
   },
   {
+    id: "labels",
+    path: "/label-check",
+    icon: "🔍",
+    keywords: [
+      "label", "check pesticide", "fake seed", "banned", "htbt", "seed packet",
+      "लेबल", "बनावट बियाणे", "बोगस बियाणे", "बंदी", "कीटकनाशक तपास", "नकली बीज", "प्रतिबंधित", "बीज पैकेट", "एचटीबीटी",
+    ],
+  },
+  {
     id: "outbreaks",
     path: "/outbreaks",
     icon: "🗺",

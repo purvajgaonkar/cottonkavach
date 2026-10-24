@@ -34,6 +34,7 @@ export function featureLabel(t, id) {
     notifications: "notif.title",
     bulletin: "bulletin.title",
     outbreaks: "dashboard.actions.outbreaks",
+    labels: "dashboard.actions.labels",
     sell: "dashboard.actions.sell",
     history: "history.title",
     profile: "common.editProfile",

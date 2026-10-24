@@ -186,6 +186,10 @@ export const api = {
 
   storageCheck: (payload) => request("/api/harvest/storage-check", { method: "POST", body: JSON.stringify(payload) }),
 
+  checkPesticideLabel: (text) => request("/api/labels/pesticide", { method: "POST", body: JSON.stringify({ text }) }),
+
+  checkSeedLabel: (text) => request("/api/labels/seed", { method: "POST", body: JSON.stringify({ text }) }),
+
   getOutbreaks: (userId) => request(`/api/outbreaks/${userId}`),
 
   getBulletin: (userId) => request(`/api/bulletin/${userId}`),
