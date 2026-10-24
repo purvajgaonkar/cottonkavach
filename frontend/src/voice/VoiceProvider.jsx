@@ -32,6 +32,7 @@ export function featureLabel(t, id) {
     assistant: "voice.feature.assistant",
     yield: "dashboard.actions.yield",
     notifications: "notif.title",
+    bulletin: "bulletin.title",
     sell: "dashboard.actions.sell",
     history: "history.title",
     profile: "common.editProfile",

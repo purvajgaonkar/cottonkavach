@@ -91,7 +91,7 @@ These are what the project is graded on. Kapas Sahayak and its evaluation script
 - [ ] Offline disease detection on the phone (compressed model; compare accuracy with the full model).
 - [ ] Seed and pesticide label check (flags unregistered products and illegal HTBt seed).
 - [ ] Brand-neutral shopping list (active ingredient and quantity, no brands).
-- [ ] Weekly personalised voice bulletin on WhatsApp.
+- [x] Weekly personalised voice bulletin — read aloud in the app, shared on WhatsApp as text (24 Oct 2026). Sending it automatically to WhatsApp needs a WhatsApp Business account.
 
 ## 5. Gaps in features that are built
 

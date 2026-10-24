@@ -150,8 +150,9 @@ def _community_replies(db: Session, user_id: str, now: datetime.datetime) -> lis
 def _bulletin(profile: FarmerProfile | None, today: date) -> list[dict]:
     if not profile:
         return []
-    year, week, _ = today.isocalendar()
-    return [_item(f"bulletin:{year}-W{week:02d}", "bulletin", "/bulletin", today, "📻")]
+    from services.bulletin import week_key
+
+    return [_item(f"bulletin:{week_key(today)}", "bulletin", "/bulletin", today, "📻")]
 
 
 def for_farmer(db: Session, user_id: str) -> list[dict]:

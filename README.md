@@ -40,6 +40,7 @@ Module numbers refer to the project plan.
 | 📊 | **Yield estimate** — count bolls on 20 plants; plants per acre from the spacing and gaps × bolls per plant × boll weight (usual 4–5 g, or the farmer's own weighed bolls) gives a quintals-per-acre range, the total for the farm and its value at today's best price; earlier estimates are kept | India | 7 |
 | 🏪 | **Selling help** — today's best nearby mandis vs. MSP for the farmer's own quantity; *store or sell now?* (what waiting costs in rent, transport and loan interest, and the price needed before storing pays — no price prediction); selling to CCI at MSP (moisture rules, Kapas Kisan steps); WDRA warehouses and loans against warehouse receipts | India; MSWC note for MH | 10, 16 |
 | 🔔 | **Notifications** — one list (bell on the dashboard) of what needs attention: price alerts hit, tasks due or overdue, weather alerts for the next 3 days, pest counts above the action level, crop-damage reports with under 24 h left, KVK expert answers, replies to your community posts, and the weekly bulletin. With *Phone notifications* on, new ones pop up on the phone while the app is open; an installed app also checks in the background (Chrome Periodic Background Sync) | India | USP 9 |
+| 📻 | **Weekly voice bulletin** — this week for the farmer's own field: crop stage and its tasks, 7-day rain and heat, spray days, weather warnings, pest risk (MH), the local cotton price and its change since last week, and calendar tasks; read aloud in Marathi/Hindi/English and shared on WhatsApp as text. Built from the app's data, so it needs no AI key | India | USP 8, 12 |
 | 🌐 | **Three languages** — every screen in English, मराठी, हिंदी; voice dictation in all three (Chrome on Android) | India | 12 |
 
 **Region rule** (project decision): disease detection, pest warnings and
@@ -226,6 +227,7 @@ Full, interactive reference at `/docs`.
 | Community | `GET/POST /api/community/posts`, `GET/DELETE …/{pid}`, `POST …/{pid}/replies`, `…/like`, `…/report`, `GET …/{pid}/image` |
 | Schemes | `GET /api/schemes/{id}` |
 | Claims | `GET/POST /api/claims/{id}`, `GET/PATCH …/{cid}`, `POST …/{cid}/photos` |
+| Bulletin | `GET /api/bulletin/{id}` |
 | Notifications | `GET /api/notifications/{id}`, `POST …/seen` |
 | Yield & selling | `GET/POST /api/harvest/{id}/yield`, `DELETE …/yield/{eid}`, `GET /api/harvest/{id}/selling`, `POST /api/harvest/storage-check` |
 | Kapas Sahayak | `GET /api/sahayak/status`; `GET/DELETE /api/sahayak/{id}/messages`; `POST /api/sahayak/{id}/ask` |

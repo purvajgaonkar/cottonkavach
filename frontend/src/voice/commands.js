@@ -129,6 +129,12 @@ export const FEATURES = [
     ],
   },
   {
+    id: "bulletin",
+    path: "/bulletin",
+    icon: "📻",
+    keywords: ["bulletin", "weekly news", "this week", "बुलेटिन", "या आठवड्याचे", "आठवड्याची माहिती", "इस हफ़्ते", "इस हफ्ते", "साप्ताहिक"],
+  },
+  {
     id: "notifications",
     path: "/notifications",
     icon: "🔔",

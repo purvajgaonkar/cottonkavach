@@ -247,6 +247,19 @@ export default function Dashboard() {
           <span className="shrink-0 text-xl">→</span>
         </Link>
 
+        {/* Weekly bulletin */}
+        <Link
+          to="/bulletin"
+          className="mt-3 flex items-center gap-4 rounded-xl2 border border-shield-100 bg-cotton-50 p-4 shadow-card transition active:scale-[0.99]"
+        >
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-turmeric-500/20 text-2xl">📻</span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-lg font-semibold text-shield-950">{t("bulletin.title")}</span>
+            <span className="block text-sm text-shield-800/80">{t("bulletin.dashBody")}</span>
+          </span>
+          <span className="shrink-0 text-xl text-shield-800">▶</span>
+        </Link>
+
         {/* Feature tiles */}
         <h2 className="mt-8 font-display text-xl font-semibold text-shield-950">{t("dash.features")}</h2>
         <div className="stagger mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">

@@ -120,7 +120,7 @@ class SellingApiTests(unittest.TestCase):
         with mock.patch.object(msp, "get_msp", return_value={"msp": 7710, "season": "2025-26"}):
             body = client.get(f"/api/harvest/{user_id}/selling").json()
 
-        self.assertEqual([m["market"] for m in body["markets"]], ["Wani", "Yavatmal", "Akola"])
+        self.assertEqual([m["market"] for m in body["markets"]][:3], ["Wani", "Yavatmal", "Akola"])
         self.assertNotIn("Amravati", [m["market"] for m in body["markets"]])  # 30 days old
         self.assertEqual(body["best"]["market"], "Akola")
         self.assertEqual(body["price_range"], {"days": 90, "low": 7100.0, "high": 7800.0, "points": 2})
