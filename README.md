@@ -89,7 +89,7 @@ backend/   FastAPI
 - **Signed-in pages load on demand** (`React.lazy`) to keep the first download
   small on slow networks.
 
-### Data sources
+### Data sources:
 
 | Data | Source | Notes |
 |---|---|---|
