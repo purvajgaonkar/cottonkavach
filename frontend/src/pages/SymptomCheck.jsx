@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import AskExpert from "../components/AskExpert";
 import BottomNav from "../components/BottomNav";
 import Button from "../components/Button";
 import PageHero from "../components/PageHero";
@@ -16,8 +17,103 @@ const LEVEL_STYLE = {
   unlikely: "bg-shield-100 text-shield-800",
 };
 
-function ConditionCard({ item }) {
+function DoseLine({ label, value }) {
+  return (
+    <div className="flex justify-between gap-3 text-xs">
+      <span className="text-shield-700/80">{label}</span>
+      <span className="text-right font-semibold text-shield-950">{value}</span>
+    </div>
+  );
+}
+
+/** IPM practices always; registered products only once the problem is confirmed. */
+function CureAdvice({ condition, checkId }) {
+  const { userId } = useApp();
+  const { t, lang } = useI18n();
+  const [state, setState] = useState({ status: "loading" });
+
+  useEffect(() => {
+    api
+      .cureAdvice(userId, condition, lang, checkId)
+      .then((data) => setState({ status: "ready", data }))
+      .catch(() => setState({ status: "error" }));
+  }, [userId, condition, lang, checkId]);
+
+  if (state.status === "loading") return <p className="mt-3 text-sm text-shield-700/70">{t("cure.loading")}</p>;
+  if (state.status === "error") return <p className="mt-3 text-sm font-semibold text-alert-500">{t("cure.error")}</p>;
+  const d = state.data;
+
+  return (
+    <div className="mt-4 space-y-4 border-t border-shield-100 pt-4">
+      <div>
+        <p className="text-sm font-bold text-shield-950">🌱 {t("cure.ipmTitle")}</p>
+        <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-shield-900">
+          {d.ipm.map((step) => (
+            <li key={step}>• {step}</li>
+          ))}
+        </ul>
+        <a href={d.ipm_source.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[11px] text-shield-700/70 underline underline-offset-2">
+          {t("cure.ipmSource", { pages: d.ipm_source.pages.join(", ") })}
+        </a>
+      </div>
+
+      {d.note && <p className="rounded-lg bg-shield-100 px-3 py-2 text-xs text-shield-900">ℹ️ {d.note}</p>}
+
+      {d.unlocked ? (
+        <div>
+          <p className="text-sm font-bold text-shield-950">🧪 {t("cure.optionsTitle")}</p>
+          <p className="mt-0.5 text-[11px] text-shield-700/70">{t(`cure.reason.${d.unlock_reason}`)} {t("cure.optionsSource")}</p>
+          <div className="mt-2 space-y-2">
+            {d.options.map((o) => (
+              <div key={`${o.product}-${o.page}`} className="rounded-xl border border-shield-100 bg-white p-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${o.type === "bio" ? "bg-shield-600 text-cotton-50" : "bg-shield-100 text-shield-800"}`}>
+                    {o.type === "bio" ? `🌿 ${t("cure.bio")}` : t("cure.chemical")}
+                  </span>
+                  <span className="rounded-full bg-turmeric-500/15 px-2 py-0.5 text-[10px] font-bold text-shield-900">{t(`cure.${o.use}`)}</span>
+                </div>
+                <p className="mt-1.5 text-sm font-bold text-shield-950">{o.product}</p>
+                <p className="text-xs text-shield-800/80">{t("cure.for", { target: o.registered_for })}</p>
+                <div className="mt-2 space-y-0.5">
+                  {o.dose ? (
+                    <>
+                      {o.dose.ai && <DoseLine label={t("cure.ai")} value={o.dose.ai} />}
+                      {o.dose.product && <DoseLine label={t("cure.product")} value={o.dose.product} />}
+                      {o.dose.water && <DoseLine label={t("cure.water")} value={o.dose.water} />}
+                      {o.dose.seed && <DoseLine label={t("cure.seedDose")} value={o.dose.seed} />}
+                    </>
+                  ) : (
+                    <p className="text-xs font-semibold text-shield-800">{t("cure.seePage")}</p>
+                  )}
+                </div>
+                {o.waiting_days != null && <p className="mt-1.5 text-xs font-semibold text-alert-500">⏱ {t("cure.waiting", { days: o.waiting_days })}</p>}
+                <a href={o.url} target="_blank" rel="noreferrer" className="mt-1.5 inline-block text-[11px] text-shield-700/80 underline underline-offset-2">
+                  📄 {t("cure.page", { page: o.page })}
+                </a>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs font-bold text-shield-950">{t("cure.rulesTitle")}</p>
+          <ul className="mt-1 space-y-1 text-xs leading-relaxed text-shield-900">
+            {d.rules.map((rule) => (
+              <li key={rule}>⚠️ {rule}</li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="rounded-lg border border-turmeric-500/40 bg-turmeric-500/10 px-3 py-2 text-xs text-shield-900">
+          🔒 {d.registered_count ? t("cure.locked", { n: d.registered_count }) : t("cure.lockedNone")}
+        </p>
+      )}
+
+      <p className="rounded-lg bg-alert-500/10 px-3 py-2 text-[11px] font-semibold leading-relaxed text-alert-500">🧪 {t("cure.demo")}</p>
+    </div>
+  );
+}
+
+function ConditionCard({ item, checkId }) {
   const { t } = useI18n();
+  const [showCure, setShowCure] = useState(false);
   return (
     <section className="rounded-xl2 border border-shield-100 bg-cotton-50 p-5 shadow-card">
       <div className="flex flex-wrap items-center gap-2">
@@ -50,6 +146,15 @@ function ConditionCard({ item }) {
       <p className="mt-3 text-xs font-bold uppercase tracking-wide text-shield-700/70">{t("sym.whatToDo")}</p>
       <p className="mt-1 text-sm leading-relaxed text-shield-900">{item.next_steps}</p>
 
+      <button
+        type="button"
+        onClick={() => setShowCure((v) => !v)}
+        className="mt-4 w-full rounded-xl bg-shield-900 py-2.5 text-sm font-bold text-cotton-50"
+      >
+        {showCure ? t("cure.hide") : `💊 ${t("cure.show")}`}
+      </button>
+      {showCure && <CureAdvice condition={item.condition} checkId={checkId} />}
+
       <p className="mt-3 text-[11px] text-shield-700/70">
         {item.sources.map((s) => (
           <a key={s.page} href={s.url} target="_blank" rel="noreferrer" className="mr-2 underline underline-offset-2">
@@ -61,11 +166,64 @@ function ConditionCard({ item }) {
   );
 }
 
+const CONFIDENCE_STYLE = {
+  high: "bg-shield-900 text-cotton-50",
+  medium: "bg-turmeric-500 text-shield-950",
+  low: "bg-alert-500 text-cotton-50",
+};
+
+/** The photo result and the description side by side, and what they mean together. */
+function CombinedCard({ combined, scanId, imageUrl, checkId }) {
+  const { t } = useI18n();
+  const photoName = combined.photo.label === "retake" ? t("disease.retake") : t(`disease.${combined.photo.label}`);
+  const symName = combined.symptoms.name ?? t("sym.noClear");
+  const sentence = t(`sym.verdict.${combined.verdict}`, {
+    name: combined.condition ? t(`disease.${combined.condition}`) : symName,
+    photo: photoName,
+    sym: symName,
+  });
+
+  return (
+    <>
+      <section className="mt-6 rounded-xl2 border-2 border-shield-700/20 bg-cotton-50 p-5 shadow-soft">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-display text-xl font-semibold text-shield-950">⚖️ {t("sym.combinedTitle")}</h2>
+          <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${CONFIDENCE_STYLE[combined.confidence]}`}>
+            {t(`sym.confidence.${combined.confidence}`)}
+          </span>
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="rounded-xl bg-shield-100 p-3">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-shield-700/70">📷 {t("sym.photoSaid")}</p>
+            <p className="mt-1 text-sm font-bold text-shield-950">{photoName}</p>
+            {combined.photo.label !== "retake" && (
+              <p className="text-xs text-shield-700/80">{Math.round(combined.photo.confidence * 100)}%</p>
+            )}
+          </div>
+          <div className="rounded-xl bg-shield-100 p-3">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-shield-700/70">🗣 {t("sym.youSaid")}</p>
+            <p className="mt-1 text-sm font-bold text-shield-950">{symName}</p>
+            {combined.symptoms.level && <p className="text-xs text-shield-700/80">{t(`sym.level.${combined.symptoms.level}`)}</p>}
+          </div>
+        </div>
+        <p className="mt-4 text-[15px] leading-relaxed text-shield-950">{sentence}</p>
+        <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-semibold ${combined.needs_expert ? "bg-turmeric-500/15 text-shield-900" : "bg-shield-100 text-shield-900"}`}>
+          {combined.needs_expert ? `👩‍🌾 ${t("sym.expertNeeded")}` : `✅ ${t("sym.expertOptional")}`}
+        </p>
+      </section>
+      {scanId && imageUrl && (
+        <AskExpert scanId={scanId} imageUrl={imageUrl} unsure={combined.needs_expert} symptomCheckId={checkId} />
+      )}
+    </>
+  );
+}
+
 export default function SymptomCheck() {
   const { userId } = useApp();
   const { t, lang } = useI18n();
   const location = useLocation();
   const scanId = location.state?.scanId ?? null;
+  const imageUrl = location.state?.imageUrl ?? null;
   const locale = LANGUAGES.find((l) => l.code === lang)?.locale ?? "en-IN";
 
   const [groups, setGroups] = useState([]);
@@ -235,6 +393,7 @@ export default function SymptomCheck() {
         {/* 4. Result */}
         {step?.done && (
           <>
+            {step.combined && <CombinedCard combined={step.combined} scanId={scanId} imageUrl={imageUrl} checkId={step.check_id} />}
             <h2 className="mt-8 font-display text-2xl font-semibold text-shield-950">{t("sym.resultTitle")}</h2>
             {step.no_clear_match ? (
               <div className="mt-3 rounded-xl2 border border-turmeric-500/40 bg-turmeric-500/10 p-5 text-sm text-shield-900">
@@ -246,7 +405,7 @@ export default function SymptomCheck() {
             ) : (
               <div className="mt-3 space-y-4">
                 {step.ranking.map((item) => (
-                  <ConditionCard key={item.condition} item={item} />
+                  <ConditionCard key={item.condition} item={item} checkId={step.check_id} />
                 ))}
               </div>
             )}

@@ -75,11 +75,11 @@ These are what the project is graded on. Kapas Sahayak and its evaluation script
 
 ## 3. Modules from the plan not built yet
 
-- [ ] **Treatment recommendations** (module 4) — blocked until the disease
+- [~] **Treatment recommendations** (module 4) — built as gated, demo-labelled cure advice from official lists (24 Oct 2026); needs agronomist review before real use. Was: — blocked until the disease
       model is multi-class (names the disease, not just healthy / unhealthy).
       Only CIB&RC-approved products, from the state university package of practices.
 - [x] **Multi-class disease model** — CottonNet integrated (24 Oct 2026). Still to do: retrain/test on Maharashtra field photos (expert answers now use CottonNet's 5 classes, so the expert CSV export is that test set).
-- [x] **Symptom check, step 1 of the "second opinion" plan** (24 Oct 2026) — describe by voice/text, guided questions, likely causes with sources, 11 conditions incl. look-alikes; checks saved with the scan for evaluation. Next: step 2 (combine with the photo result), step 3 (gated cure advice), step 4 (evaluation on expert-labelled cases).
+- [x] **Symptom check, step 1 of the "second opinion" plan** (24 Oct 2026) — describe by voice/text, guided questions, likely causes with sources, 11 conditions incl. look-alikes; checks saved with the scan for evaluation. Step 2 done the same day: photo and description combined (agree / partial / disagree / photo can't see it), disagreements to the KVK expert with the description attached. Step 3 done the same day: cure advice from official sources (IPM package practices; CIB&RC-registered products with dose and page, cross-checked against the banned list), gated until the problem is confirmed; labelled demo until an agronomist reviews it. Next: step 4 (evaluation on expert-labelled cases).
 - [ ] **Scan explanation** — heatmap (Grad-CAM) showing which part of the leaf the model looked at (module 15).
 - [x] **Yield prediction** (module 7) — boll-count estimate (`/yield`), 24 Oct 2026.
 - [ ] **Boll health and quality** from boll photos, linked to CCI grading (module 8).

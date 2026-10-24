@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from database.db import get_db
-from models.models import ExpertQuery, FarmerProfile, Scan, User
+from models.models import ExpertQuery, FarmerProfile, Scan, SymptomCheck, User
 from services import crop_stage
 
 router = APIRouter(prefix="/api/expert", tags=["expert"])
@@ -64,6 +64,20 @@ def _scan_summary(scan: Scan) -> dict:
     }
 
 
+def _symptom_summary(check: SymptomCheck | None) -> dict | None:
+    """The farmer's own description and what the symptom check made of it (English, for the expert)."""
+    if check is None:
+        return None
+    ranking = json.loads(check.ranking_json or "[]")
+    return {
+        "description": check.description,
+        "language": check.lang,
+        "answers": json.loads(check.answers_json or "{}"),
+        "likely": [{"condition": r["condition"], "level": r["level"]} for r in ranking],
+        "verdict": check.verdict,
+    }
+
+
 def _farmer_view(query: ExpertQuery) -> dict:
     return {
         "id": query.id,
@@ -86,6 +100,7 @@ async def ask_expert(
     user_id: str,
     scan_id: str = Form(...),
     note: str | None = Form(None, max_length=1000),
+    symptom_check_id: str | None = Form(None),
     image: UploadFile = File(...),
     db: Session = Depends(get_db),
 ):
@@ -104,7 +119,15 @@ async def ask_expert(
     if not data or len(data) > MAX_PHOTO_BYTES:
         raise HTTPException(status_code=400, detail="The photo is empty or larger than 8 MB.")
 
-    query = ExpertQuery(user_id=user_id, scan_id=scan_id, image_filename="", note=(note or "").strip() or None)
+    if symptom_check_id and not db.query(SymptomCheck).filter(
+        SymptomCheck.id == symptom_check_id, SymptomCheck.user_id == user_id
+    ).first():
+        raise HTTPException(status_code=404, detail="Symptom check not found.")
+
+    query = ExpertQuery(
+        user_id=user_id, scan_id=scan_id, symptom_check_id=symptom_check_id,
+        image_filename="", note=(note or "").strip() or None,
+    )
     db.add(query)
     db.flush()
 
@@ -162,6 +185,10 @@ def review_queue(status: str = Query("pending", pattern="^(pending|answered|all)
             {
                 **_farmer_view(query),
                 "scan": _scan_summary(query.scan),
+                "symptoms": _symptom_summary(
+                    db.query(SymptomCheck).filter(SymptomCheck.id == query.symptom_check_id).first()
+                    if query.symptom_check_id else None
+                ),
                 "farm": {
                     "district": profile.district if profile else None,
                     "state": profile.state if profile else None,

@@ -1,0 +1,186 @@
+{
+  "sources": {
+    "ipm": {
+      "title": "Integrated Pest Management Package for Cotton",
+      "publisher": "NCIPM / Directorate of Plant Protection, Quarantine & Storage / NIPHM, Govt. of India, 2014",
+      "url": "https://niphm.gov.in/IPMPackages/Cotton.pdf"
+    },
+    "mup": {
+      "title": "Major Uses of Pesticides (registered under the Insecticides Act, 1968)",
+      "publisher": "Central Insecticide Board & Registration Committee (CIB&RC), Govt. of India — list as on 30.09.2026",
+      "url": "https://ppqs.gov.in/divisions/cib-rc/major-uses-of-pesticides",
+      "files": {
+        "insecticide": "https://ppqs.gov.in/sites/default/files/MUP%20%28insecticide%29%20%2030.09.2026.pdf",
+        "bio_insecticide": "https://ppqs.gov.in/sites/default/files/MUP%20%28bio%20insecticide%29%2030.09.2026.pdf",
+        "fungicide": "https://ppqs.gov.in/sites/default/files/Fungicide%20MUP%20%20as%20on%2030.09.2026.pdf",
+        "bio_fungicide": "https://ppqs.gov.in/sites/default/files/3.%20bio%20fungicides%20MUP%20as%20on%2030.09.2026.pdf"
+      }
+    },
+    "banned": {
+      "title": "Pesticides banned, refused registration and restricted in use (updated 31.07.2026)",
+      "url": "https://ppqs.gov.in/sites/default/files/list_of_pesticides_which_are_banned_refused_registration_and_restricted_in_use.pdf"
+    }
+  },
+  "verification": "Every chemical option below was read from the cotton row of the official CIB&RC list (page given) and checked against the banned/restricted list on 24 Oct 2026. Treatments the 2014 IPM package names that are no longer allowed on cotton were left out: Triazophos (banned 2018) and streptocycline (registered today only for apple, beans and citrus). Synthetic pyrethroids are not offered for sucking pests, following the IPM package (p. 34). Not yet reviewed by an agronomist.",
+  "rules": {
+    "en": ["Use only when the problem is confirmed and above the action level — not as a routine spray.", "Use one product at a time; don't mix two pesticides in the tank.", "Don't repeat the same chemical in back-to-back sprays.", "Follow the label on the pack and wait the given number of days before picking.", "Wear a mask, gloves and full sleeves while spraying."],
+    "mr": ["समस्या निश्चित झाली आणि उपाय पातळीच्या वर असेल तेव्हाच वापरा — नेहमीची फवारणी म्हणून नव्हे.", "एका वेळी एकच उत्पादन वापरा; टाकीत दोन कीटकनाशके मिसळू नका.", "एकामागून एक फवारणीत तेच रसायन वापरू नका.", "पाकिटावरील लेबलप्रमाणे वापरा आणि वेचणीपूर्वी दिलेले दिवस थांबा.", "फवारणी करताना मास्क, हातमोजे आणि पूर्ण बाह्यांचे कपडे घाला."],
+    "hi": ["समस्या पक्की हो और कार्रवाई स्तर से ऊपर हो तभी इस्तेमाल करें — रूटीन छिड़काव के रूप में नहीं।", "एक बार में एक ही उत्पाद इस्तेमाल करें; टंकी में दो कीटनाशक न मिलाएँ।", "लगातार छिड़कावों में एक ही रसायन न दोहराएँ।", "पैकेट के लेबल के अनुसार इस्तेमाल करें और चुनाई से पहले बताए गए दिन रुकें।", "छिड़काव करते समय मास्क, दस्ताने और पूरी बाँह के कपड़े पहनें।"]
+  },
+  "conditions": {
+    "bacterial_blight": {
+      "ipm_pages": [34],
+      "ipm": {
+        "en": ["Don't sow too densely — keep good spacing.", "Remove and destroy badly infected leaves and crop residue; plough deep after harvest.", "Next season, treat the seed before sowing (options below) — the disease is carried on seed."],
+        "mr": ["फार दाट पेरणी करू नका — योग्य अंतर ठेवा.", "जास्त बाधित पाने आणि पिकाचे अवशेष नष्ट करा; काढणीनंतर खोल नांगरट करा.", "पुढील हंगामात पेरणीपूर्वी बीजप्रक्रिया करा (खालील पर्याय) — हा रोग बियाण्यातून येतो."],
+        "hi": ["बहुत घनी बुवाई न करें — सही दूरी रखें।", "ज़्यादा संक्रमित पत्तियाँ और फ़सल अवशेष नष्ट करें; कटाई के बाद गहरी जुताई करें।", "अगले सीज़न बुवाई से पहले बीज उपचार करें (नीचे विकल्प) — यह रोग बीज से आता है।"]
+      },
+      "note": {
+        "en": "No leaf spray is registered for bacterial blight on cotton in the current list — only seed treatments.",
+        "mr": "सध्याच्या यादीत कापसावरील जिवाणूजन्य करप्यासाठी पानांवर फवारणी नोंदणीकृत नाही — फक्त बीजप्रक्रिया.",
+        "hi": "मौजूदा सूची में कपास पर जीवाणु झुलसा के लिए पत्तियों पर छिड़काव पंजीकृत नहीं है — सिर्फ़ बीज उपचार।"
+      },
+      "options": [
+        {"product": "Pseudomonas fluorescens 0.5% WP", "type": "bio", "use": "seed", "registered_for": "Bacterial leaf blight", "dose": {"seed": "10 g per kg of seed"}, "waiting_days": null, "list": "bio_fungicide", "page": 7},
+        {"product": "Carboxin 37.5% + Thiram 37.5% WS", "type": "chemical", "use": "seed", "registered_for": "Root rot, bacterial blight", "dose": {"ai": "2.5 g per kg seed", "product": "3.5 g per kg seed", "water": "10 ml per kg seed (slurry)"}, "waiting_days": null, "list": "fungicide", "page": 58},
+        {"product": "Carboxin 75% WP", "type": "chemical", "use": "seed", "registered_for": "Angular leaf spot", "dose": {"ai": "1.5–1.875 g per kg seed", "product": "2–2.5 g per kg seed"}, "waiting_days": null, "list": "fungicide", "page": 7}
+      ]
+    },
+    "curl_virus": {
+      "ipm_pages": [35, 36],
+      "ipm": {
+        "en": ["No medicine cures the virus — control the whitefly that spreads it.", "Pull out and destroy badly affected plants early.", "Remove weeds around the field (they host the virus and whitefly).", "Next season, sow early and choose a tolerant variety for your area (ask your KVK)."],
+        "mr": ["कोणतेही औषध विषाणू बरा करत नाही — तो पसरवणाऱ्या पांढऱ्या माशीचे नियंत्रण करा.", "जास्त बाधित झाडे लवकर उपटून नष्ट करा.", "शेताभोवतीचे तण काढा (त्यांवर विषाणू व पांढरी माशी राहते).", "पुढील हंगामात लवकर पेरणी करा आणि तुमच्या भागासाठी सहनशील वाण निवडा (KVK ला विचारा)."],
+        "hi": ["कोई दवा विषाणु को ठीक नहीं करती — इसे फैलाने वाली सफ़ेद मक्खी को नियंत्रित करें।", "ज़्यादा प्रभावित पौधे जल्दी उखाड़कर नष्ट करें।", "खेत के आसपास खरपतवार हटाएँ (उन पर विषाणु और सफ़ेद मक्खी रहते हैं)।", "अगले सीज़न जल्दी बुवाई करें और अपने क्षेत्र के लिए सहनशील किस्म चुनें (KVK से पूछें)।"]
+      },
+      "note": {
+        "en": "The options below are registered against whitefly, which spreads the virus — they do not cure infected plants.",
+        "mr": "खालील पर्याय विषाणू पसरवणाऱ्या पांढऱ्या माशीविरुद्ध नोंदणीकृत आहेत — ते बाधित झाडे बरी करत नाहीत.",
+        "hi": "नीचे के विकल्प विषाणु फैलाने वाली सफ़ेद मक्खी के ख़िलाफ़ पंजीकृत हैं — ये संक्रमित पौधों को ठीक नहीं करते।"
+      },
+      "options_from": "whitefly_sooty_mould"
+    },
+    "grey_mildew": {
+      "ipm_pages": [36],
+      "ipm": {
+        "en": ["Remove badly affected lower leaves; keep the crop canopy open so air moves.", "After harvest, remove crop residue and plough deep to bury it.", "Rotate cotton with cereals; prefer tolerant varieties in problem areas."],
+        "mr": ["जास्त बाधित खालची पाने काढा; हवा खेळती राहील असे पीक मोकळे ठेवा.", "काढणीनंतर पिकाचे अवशेष काढा आणि खोल नांगरट करून गाडा.", "कापसानंतर तृणधान्य घ्या (फेरपालट); समस्या असलेल्या भागात सहनशील वाण वापरा."],
+        "hi": ["ज़्यादा प्रभावित नीचे की पत्तियाँ हटाएँ; फ़सल खुली रखें ताकि हवा चले।", "कटाई के बाद फ़सल अवशेष हटाएँ और गहरी जुताई कर दबाएँ।", "कपास के बाद अनाज फ़सल लें (फ़सल चक्र); समस्या वाले क्षेत्रों में सहनशील किस्में लें।"]
+      },
+      "options": [
+        {"product": "Kresoxim-methyl 44.3% SC", "type": "chemical", "use": "spray", "registered_for": "Leaf spot, grey mildew", "dose": {"ai": "250 g/ha", "product": "500 ml/ha", "water": "500 L/ha"}, "waiting_days": 26, "list": "fungicide", "page": 17},
+        {"product": "Mefentrifluconazole 200 g/l + Pyraclostrobin 200 g/l SC", "type": "chemical", "use": "spray", "registered_for": "Grey mildew", "dose": {"ai": "160–200 g/ha", "product": "400–500 ml/ha", "water": "500 L/ha"}, "waiting_days": 38, "list": "fungicide", "page": 73}
+      ]
+    },
+    "alternaria_leaf_spot": {
+      "ipm_pages": [34],
+      "ipm": {
+        "en": ["Don't sow too densely; wider spacing keeps humidity down.", "Remove and destroy spotted and fallen leaves; plough deep after harvest.", "Remove weeds that carry the disease."],
+        "mr": ["फार दाट पेरणी करू नका; जास्त अंतरामुळे आर्द्रता कमी राहते.", "ठिपके असलेली व गळलेली पाने नष्ट करा; काढणीनंतर खोल नांगरट करा.", "रोग वाहणारे तण काढा."],
+        "hi": ["बहुत घनी बुवाई न करें; ज़्यादा दूरी से नमी कम रहती है।", "धब्बे वाली और गिरी पत्तियाँ नष्ट करें; कटाई के बाद गहरी जुताई करें।", "रोग फैलाने वाले खरपतवार हटाएँ।"]
+      },
+      "options": [
+        {"product": "Pyraclostrobin 20% WG", "type": "chemical", "use": "spray", "registered_for": "Alternaria leaf blight", "dose": {"ai": "100 g/ha", "product": "500 g/ha", "water": "500 L/ha"}, "waiting_days": 14, "list": "fungicide", "page": 26},
+        {"product": "Fluxapyroxad 167 g/l + Pyraclostrobin 333 g/l SC", "type": "chemical", "use": "spray", "registered_for": "Alternaria leaf spot", "dose": {"ai": "150 g/ha", "product": "300 ml/ha", "water": "500 L/ha"}, "waiting_days": 27, "list": "fungicide", "page": 65}
+      ]
+    },
+    "fusarium_wilt": {
+      "ipm_pages": [35],
+      "ipm": {
+        "en": ["Avoid fields with a history of wilt; plough deep and leave the soil open to the summer sun.", "Rotate with non-host crops.", "Use calcium ammonium nitrate instead of urea or ammonium sulphate, and give enough potash.", "Grow wilt-resistant desi varieties in wilt-prone fields (ask your KVK)."],
+        "mr": ["मर रोगाचा इतिहास असलेली शेते टाळा; खोल नांगरट करून माती उन्हात तापू द्या.", "रोग न लागणाऱ्या पिकांसोबत फेरपालट करा.", "युरिया किंवा अमोनियम सल्फेटऐवजी कॅल्शियम अमोनियम नायट्रेट वापरा आणि पुरेसे पालाश द्या.", "मर-प्रवण शेतात मर-प्रतिकारक देशी वाण घ्या (KVK ला विचारा)."],
+        "hi": ["उकठा के इतिहास वाले खेत टालें; गहरी जुताई कर मिट्टी को धूप में तपने दें।", "रोग न लगने वाली फ़सलों से फ़सल चक्र अपनाएँ।", "यूरिया या अमोनियम सल्फेट की जगह कैल्शियम अमोनियम नाइट्रेट दें, और पर्याप्त पोटाश दें।", "उकठा-प्रवण खेतों में उकठा-रोधी देसी किस्में लगाएँ (KVK से पूछें)।"]
+      },
+      "note": {
+        "en": "Wilt cannot be cured once plants wilt. The options below are seed treatments for the next sowing.",
+        "mr": "झाडे मरू लागल्यावर मर बरा होत नाही. खालील पर्याय पुढील पेरणीसाठी बीजप्रक्रिया आहेत.",
+        "hi": "पौधे मुरझाने के बाद उकठा ठीक नहीं होता। नीचे के विकल्प अगली बुवाई के लिए बीज उपचार हैं।"
+      },
+      "options": [
+        {"product": "Ipconazole 2.35% + Metalaxyl 1.88% w/w ME", "type": "chemical", "use": "seed", "registered_for": "Root rot, Fusarium wilt & charcoal rot", "dose": null, "waiting_days": null, "list": "fungicide", "page": 68},
+        {"product": "Sedaxane 2.5% w/v + Fludioxonil 2.5% w/v + Thiamethoxam 26.25% w/v FS", "type": "chemical", "use": "seed", "registered_for": "Fungal wilt, root rot", "dose": null, "waiting_days": null, "list": "fungicide", "page": 84}
+      ]
+    },
+    "verticillium_wilt": {
+      "ipm_pages": [35],
+      "ipm": {
+        "en": ["Avoid fields with a history of wilt.", "Keep the field well drained and don't over-irrigate.", "Use acid-delinted seed next season."],
+        "mr": ["मर रोगाचा इतिहास असलेली शेते टाळा.", "शेतात पाण्याचा निचरा चांगला ठेवा आणि जास्त पाणी देऊ नका.", "पुढील हंगामात आम्ल-प्रक्रिया केलेले (डीलिंटेड) बियाणे वापरा."],
+        "hi": ["उकठा के इतिहास वाले खेत टालें।", "खेत में पानी की अच्छी निकासी रखें और ज़्यादा सिंचाई न करें।", "अगले सीज़न अम्ल-उपचारित (डीलिंटेड) बीज इस्तेमाल करें।"]
+      },
+      "note": {
+        "en": "No pesticide is registered for Verticillium wilt on cotton in the current list.",
+        "mr": "सध्याच्या यादीत कापसावरील व्हर्टिसिलियम मरसाठी कोणतेही कीटकनाशक नोंदणीकृत नाही.",
+        "hi": "मौजूदा सूची में कपास पर वर्टिसिलियम उकठा के लिए कोई कीटनाशक पंजीकृत नहीं है।"
+      },
+      "options": []
+    },
+    "root_rot": {
+      "ipm_pages": [35],
+      "ipm": {
+        "en": ["Avoid fields with a long history of root rot; plough deep and leave for summer sun.", "Remove or bury plant debris after harvest.", "Rotate crops; intercropping with moth bean reduces root rot.", "Treat the seed before the next sowing (options below)."],
+        "mr": ["मूळकुजीचा जुना इतिहास असलेली शेते टाळा; खोल नांगरट करून उन्हात तापू द्या.", "काढणीनंतर पिकाचे अवशेष काढा किंवा गाडा.", "फेरपालट करा; मटकीच्या आंतरपिकाने मूळकूज कमी होते.", "पुढील पेरणीपूर्वी बीजप्रक्रिया करा (खालील पर्याय)."],
+        "hi": ["जड़ गलन के लंबे इतिहास वाले खेत टालें; गहरी जुताई कर धूप में तपने दें।", "कटाई के बाद पौधों के अवशेष हटाएँ या दबाएँ।", "फ़सल चक्र अपनाएँ; मोठ की अंतरफ़सल से जड़ गलन घटती है।", "अगली बुवाई से पहले बीज उपचार करें (नीचे विकल्प)।"]
+      },
+      "options": [
+        {"product": "Carboxin 37.5% + Thiram 37.5% WS", "type": "chemical", "use": "seed", "registered_for": "Root rot, bacterial blight", "dose": {"ai": "2.5 g per kg seed", "product": "3.5 g per kg seed", "water": "10 ml per kg seed (slurry)"}, "waiting_days": null, "list": "fungicide", "page": 58},
+        {"product": "Tetraconazole 11.6% w/w (12.5% w/v) SL", "type": "chemical", "use": "seed", "registered_for": "Root rot (Rhizoctonia solani)", "dose": null, "waiting_days": null, "list": "fungicide", "page": 39},
+        {"product": "Ipconazole 2.35% + Metalaxyl 1.88% w/w ME", "type": "chemical", "use": "seed", "registered_for": "Root rot, Fusarium wilt & charcoal rot", "dose": null, "waiting_days": null, "list": "fungicide", "page": 68}
+      ]
+    },
+    "jassid_damage": {
+      "ipm_pages": [33, 34],
+      "ipm": {
+        "en": ["Count jassids on the Pest watch page — act only above 2 nymphs per leaf.", "Protect natural enemies (ladybird beetles, lacewings, spiders); avoid early broad-spectrum sprays.", "Don't use synthetic pyrethroids against jassids — they make sucking pests come back stronger."],
+        "mr": ["कीड पूर्वसूचना पानावर तुडतुडे मोजा — प्रति पान 2 पिल्लांपेक्षा जास्त असल्यासच उपाय करा.", "मित्र कीटकांचे (ढालकिडे, क्रायसोपा, कोळी) संरक्षण करा; सुरुवातीला सर्वव्यापी फवारण्या टाळा.", "तुडतुड्यांसाठी सिंथेटिक पायरेथ्रॉइड वापरू नका — त्याने रसशोषक कीड जास्त वाढते."],
+        "hi": ["कीट निगरानी पेज पर जैसिड गिनें — प्रति पत्ती 2 शिशुओं से ऊपर होने पर ही उपाय करें।", "मित्र कीटों (लेडीबर्ड, क्राइसोपा, मकड़ी) को बचाएँ; शुरुआत में व्यापक असर वाले छिड़काव टालें।", "जैसिड के लिए सिंथेटिक पाइरेथ्रॉइड न इस्तेमाल करें — इनसे रस चूसने वाले कीट और बढ़ते हैं।"]
+      },
+      "options": [
+        {"product": "Afidopyropen 50 g/L DC", "type": "chemical", "use": "spray", "registered_for": "Whitefly, jassids", "dose": {"ai": "50 g/ha", "product": "1000 ml/ha", "water": "500–750 L/ha"}, "waiting_days": 25, "list": "insecticide", "page": 3},
+        {"product": "Buprofezin 70% DF", "type": "chemical", "use": "spray", "registered_for": "Jassids, whitefly", "dose": {"ai": "250–300 g/ha", "product": "357–429 g/ha", "water": "500 L/ha"}, "waiting_days": 20, "list": "insecticide", "page": 10},
+        {"product": "Thiamethoxam 25% WG", "type": "chemical", "use": "spray", "registered_for": "Jassid, aphid, thrips", "dose": {"ai": "25 g/ha", "product": "100 g/ha", "water": "500–750 L/ha"}, "waiting_days": 21, "list": "insecticide", "page": 52}
+      ]
+    },
+    "whitefly_sooty_mould": {
+      "ipm_pages": [33, 34],
+      "ipm": {
+        "en": ["Count whitefly on the Pest watch page — act only above 8 adults per leaf.", "Put up yellow sticky traps.", "Prefer neem-based sprays first; spray the underside of the leaves well.", "Don't use synthetic pyrethroids when whitefly is present — they make it worse."],
+        "mr": ["कीड पूर्वसूचना पानावर पांढरी माशी मोजा — प्रति पान 8 प्रौढांपेक्षा जास्त असल्यासच उपाय करा.", "पिवळे चिकट सापळे लावा.", "आधी निंबोळीवर आधारित फवारणीला प्राधान्य द्या; पानांची खालची बाजू नीट भिजवा.", "पांढरी माशी असताना सिंथेटिक पायरेथ्रॉइड वापरू नका — त्याने ती वाढते."],
+        "hi": ["कीट निगरानी पेज पर सफ़ेद मक्खी गिनें — प्रति पत्ती 8 वयस्कों से ऊपर होने पर ही उपाय करें।", "पीले चिपचिपे ट्रैप लगाएँ।", "पहले नीम-आधारित छिड़काव को प्राथमिकता दें; पत्तियों की निचली सतह अच्छे से भिगोएँ।", "सफ़ेद मक्खी होने पर सिंथेटिक पाइरेथ्रॉइड न इस्तेमाल करें — इससे वह बढ़ती है।"]
+      },
+      "options": [
+        {"product": "Azadirachtin 0.15% EC (neem seed kernel based)", "type": "bio", "use": "spray", "registered_for": "Whitefly, bollworms", "dose": {"product": "2500–5000 ml/ha", "water": "500–1000 L/ha"}, "waiting_days": 5, "list": "bio_insecticide", "page": 2},
+        {"product": "Pyriproxyfen 10% EC", "type": "chemical", "use": "spray", "registered_for": "Whitefly", "dose": {"ai": "100 g/ha", "product": "1000 ml/ha", "water": "500 L/ha"}, "waiting_days": 31, "list": "insecticide", "page": 44},
+        {"product": "Spiromesifen 22.90% SC", "type": "chemical", "use": "spray", "registered_for": "Whitefly & mite", "dose": {"ai": "144 g/ha", "product": "600 ml/ha", "water": "500 L/ha"}, "waiting_days": 10, "list": "insecticide", "page": 48},
+        {"product": "Afidopyropen 50 g/L DC", "type": "chemical", "use": "spray", "registered_for": "Whitefly, jassids", "dose": {"ai": "50 g/ha", "product": "1000 ml/ha", "water": "500–750 L/ha"}, "waiting_days": 25, "list": "insecticide", "page": 3}
+      ]
+    },
+    "thrips_damage": {
+      "ipm_pages": [33, 34],
+      "ipm": {
+        "en": ["Keep weeds down around the field — thrips live on them off-season.", "Protect natural enemies such as predatory mites and flower bugs.", "Act only when damage is spreading; ask your KVK."],
+        "mr": ["शेताभोवतीचे तण कमी ठेवा — हंगाम नसताना फुलकिडे त्यांवर राहतात.", "भक्षक कोळी (माइट) आणि ढेकणांसारख्या मित्र कीटकांचे संरक्षण करा.", "नुकसान पसरत असेल तेव्हाच उपाय करा; KVK ला विचारा."],
+        "hi": ["खेत के आसपास खरपतवार कम रखें — बिना सीज़न में थ्रिप्स उन पर रहते हैं।", "शिकारी माइट और फूल-बग जैसे मित्र कीटों को बचाएँ।", "नुकसान फैल रहा हो तभी उपाय करें; KVK से पूछें।"]
+      },
+      "options": [
+        {"product": "Fipronil 18.87% w/w SC", "type": "chemical", "use": "spray", "registered_for": "Thrips", "dose": {"ai": "75 g/ha", "product": "375 ml/ha", "water": "375–500 L/ha"}, "waiting_days": 21, "list": "insecticide", "page": 30},
+        {"product": "Imidacloprid 17.80% SL", "type": "chemical", "use": "spray", "registered_for": "Aphid, whitefly, jassid, thrips", "dose": {"ai": "20–25 g/ha", "product": "100–125 ml/ha", "water": "500–700 L/ha"}, "waiting_days": 40, "list": "insecticide", "page": 36},
+        {"product": "Thiamethoxam 25% WG", "type": "chemical", "use": "spray", "registered_for": "Jassid, aphid, thrips", "dose": {"ai": "25 g/ha", "product": "100 g/ha", "water": "500–750 L/ha"}, "waiting_days": 21, "list": "insecticide", "page": 52}
+      ]
+    },
+    "leaf_reddening": {
+      "ipm_pages": [36],
+      "ipm": {
+        "en": ["Correct nitrogen in time: foliar urea 1–2% (or DAP 2%) during boll development.", "Spray magnesium sulphate 0.5–1% with 1% urea as soon as reddening starts, or apply MgSO4 20–25 kg/ha to the soil.", "Avoid waterlogging and give protective irrigation in dry spells.", "Check and manage jassids — heavy feeding also reddens leaves."],
+        "mr": ["नत्राची कमतरता वेळेवर भरून काढा: बोंडे भरताना युरिया 1–2% (किंवा डीएपी 2%) फवारा.", "लाल्या दिसताच 0.5–1% मॅग्नेशियम सल्फेट व 1% युरिया फवारा, किंवा जमिनीत 20–25 किलो/हेक्टर MgSO4 द्या.", "पाणी साचू देऊ नका आणि पावसाच्या खंडात संरक्षित पाणी द्या.", "तुडतुडे तपासा व नियंत्रित करा — त्यांच्यामुळेही पाने लाल होतात."],
+        "hi": ["नाइट्रोजन की कमी समय पर पूरी करें: टिंडे बनते समय यूरिया 1–2% (या डीएपी 2%) का छिड़काव।", "लाली दिखते ही 0.5–1% मैग्नीशियम सल्फेट और 1% यूरिया का छिड़काव करें, या मिट्टी में 20–25 किलो/हेक्टेयर MgSO4 दें।", "जलभराव न होने दें और सूखे में जीवनरक्षक सिंचाई करें।", "जैसिड जाँचें और नियंत्रित करें — इनसे भी पत्तियाँ लाल होती हैं।"]
+      },
+      "note": {
+        "en": "Leaf reddening is a nutrient and weather problem, not a disease — no pesticide is needed for it.",
+        "mr": "लाल्या ही अन्नद्रव्य व हवामानाची समस्या आहे, रोग नाही — त्यासाठी कीटकनाशकाची गरज नाही.",
+        "hi": "पत्ती लाली पोषक तत्व और मौसम की समस्या है, रोग नहीं — इसके लिए कीटनाशक की ज़रूरत नहीं।"
+      },
+      "options": []
+    }
+  }
+}

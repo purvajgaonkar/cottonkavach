@@ -1,0 +1,3616 @@
+{
+"source": {
+"title": "CIB&RC Major Uses of Pesticides (registered under the Insecticides Act, 1968)",
+"url": "https://ppqs.gov.in/divisions/cib-rc/major-uses-of-pesticides",
+"updated": "30.09.2026"
+},
+"vector_of": {
+"curl_virus": "whitefly_sooty_mould"
+},
+"conditions": {
+"jassid_damage": [
+{
+"product": "Acephate 75 % SP",
+"ingredients": [
+"Acephate"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassids 292 390 500 – 1000 15 Bollworms 584 780 500 – 1000 15",
+"dose": null,
+"page": 2,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 97 % DF",
+"ingredients": [
+"Acephate"
+],
+"category": "insecticide",
+"target": "Jassids & Boll",
+"text": "Cotton Jassids & Boll worm complex 436.50 – 582 450 – 600 500 48",
+"dose": null,
+"page": 2,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 95 % SG",
+"ingredients": [
+"Acephate"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids 750 790 500 18",
+"dose": {
+"ai_g_per_ha": "750",
+"product_per_ha": "790",
+"water_l_per_ha": "500",
+"waiting_days": "18"
+},
+"page": 2,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acetamiprid 20 % SP",
+"ingredients": [
+"Acetamiprid"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids, Jassids 10 50 500 – 600 15 Whiteflies 20 100 500 – 600 15",
+"dose": null,
+"page": 3,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acetamiprid 25% + Bifenthrin 25 % WG",
+"ingredients": [
+"Acetamiprid",
+"Bifenthrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassid, aphids, thrips, whiteflies, Pectinophora gossypiella, Helicoverpa armigera,  Earias vitella",
+"dose": null,
+"page": 3,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Afidopyropen 50 g/L DC",
+"ingredients": [
+"Afidopyropen"
+],
+"category": "insecticide",
+"target": "Whitefly, Jassids",
+"text": "Cotton Whitefly, Jassids 50 1000 500 – 750 25",
+"dose": {
+"ai_g_per_ha": "50",
+"product_per_ha": "1000",
+"water_l_per_ha": "500–750",
+"waiting_days": "25"
+},
+"page": 3,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Broflanilide 20% SC",
+"ingredients": [
+"Broflanilide"
+],
+"category": "insecticide",
+"target": "Thrips & Jassids",
+"text": "Cotton Thrips & Jassids 25 125 500 10",
+"dose": {
+"ai_g_per_ha": "25",
+"product_per_ha": "125",
+"water_l_per_ha": "500",
+"waiting_days": "10"
+},
+"page": 8,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Buprofezin 25 % SC",
+"ingredients": [
+"Buprofezin"
+],
+"category": "insecticide",
+"target": "Whitefly Aphids, Jassids",
+"text": "Cotton Whitefly Aphids, Jassids, Thrips 250.0 1000 500 – 750 20 Chilies Yellow Mite 75.0-150.0 300-600 500 – 750 05",
+"dose": null,
+"page": 10,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Buprofezin 70 % DF",
+"ingredients": [
+"Buprofezin"
+],
+"category": "insecticide",
+"target": "Jassids, Whitefly",
+"text": "Cotton Jassids, Whitefly 250 – 300 357 – 429 500 20",
+"dose": {
+"ai_g_per_ha": "250–300",
+"product_per_ha": "357–429",
+"water_l_per_ha": "500",
+"waiting_days": "20"
+},
+"page": 10,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Carbosulfan 25 % DS",
+"ingredients": [
+"Carbosulfan"
+],
+"category": "insecticide",
+"target": "Jassid, Aphids, Thrips",
+"text": "Cotton Jassid, Aphids, Thrips 15 gm/kg seed 60 gm/kg seed Not required -",
+"dose": null,
+"page": 11,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Clothianidin 50 % WDG",
+"ingredients": [
+"Clothianidin"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids 15 – 20 30 – 40 500 20 Whitefly 20 – 25 40 – 50 500 20 Cotton (Soil drench) Jassids, Aphids, Thrips, Whitefly 100 – 125 200 – 250 1000 76",
+"dose": {
+"ai_g_per_ha": "15–20",
+"product_per_ha": "30–40",
+"water_l_per_ha": "500",
+"waiting_days": "20"
+},
+"page": 17,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Cypermethrin 25 % EC",
+"ingredients": [
+"Cypermethrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Bollworms 40 – 70 160 – 280 400 – 800 - Jassids, Thrips 20 – 30 80 – 120 200 – 300 -",
+"dose": null,
+"page": 21,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 47.80 % SC",
+"ingredients": [
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whiteflies, Aphids, Thrips",
+"text": "Cotton Whiteflies, Aphids, Thrips, Jassids 250 500 500 41",
+"dose": null,
+"page": 23,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 50 % WP",
+"ingredients": [
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whiteflies, Aphids, Thrips",
+"text": "Cotton Whiteflies, Aphids, Thrips, Jassids 300 600 500 – 1000 21",
+"dose": null,
+"page": 23,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 50 % WP",
+"ingredients": [
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whiteflies, Aphids, Thrips",
+"text": "Cotton Whiteflies, Aphids, Thrips, Jassids 239 500 500 30",
+"dose": null,
+"page": 24,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Dimethoate 30 % EC",
+"ingredients": [
+"Dimethoate"
+],
+"category": "insecticide",
+"target": "Aphis, Jassids, Thrips",
+"text": "Cotton  Aphis, Jassids, Thrips  200 660 500 - 1000 24 Grey weevil  300 1000",
+"dose": {
+"ai_g_per_ha": "200",
+"product_per_ha": "660",
+"water_l_per_ha": "500-1000",
+"waiting_days": "24"
+},
+"page": 24,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "DIMPROPYRIDAZ 120 g/l SL",
+"ingredients": [
+"DIMPROPYRIDAZ"
+],
+"category": "insecticide",
+"target": "White fly",
+"text": "Cotton White fly 108 – 120 900 – 1000 500 31 Jassids, Aphids 84 700 500",
+"dose": null,
+"page": 25,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Dinotefuran 20 % SG",
+"ingredients": [
+"Dinotefuran"
+],
+"category": "insecticide",
+"target": "Whitefly, Jassids, Aphids &",
+"text": "Cotton Whitefly, Jassids, Aphids & Thrips 25 – 30 125 – 150 500 15",
+"dose": null,
+"page": 25,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Dinotefuran 70 % WG",
+"ingredients": [
+"Dinotefuran"
+],
+"category": "insecticide",
+"target": "Aphids, Whitefly, Leaf Hopper",
+"text": "Cotton Aphids, Whitefly, Leaf Hopper 61.2 87 500 17",
+"dose": {
+"ai_g_per_ha": "61.2",
+"product_per_ha": "87",
+"water_l_per_ha": "500",
+"waiting_days": "17"
+},
+"page": 25,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fenpyroximate 05 % EC",
+"ingredients": [
+"Fenpyroximate"
+],
+"category": "insecticide",
+"target": "Jassids, Mites",
+"text": "Cotton Jassids, Mites 37.50 750 500 15",
+"dose": {
+"ai_g_per_ha": "37.50",
+"product_per_ha": "750",
+"water_l_per_ha": "500",
+"waiting_days": "15"
+},
+"page": 28,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fenvalerate 20 % EC",
+"ingredients": [
+"Fenvalerate"
+],
+"category": "insecticide",
+"target": "Boll worm",
+"text": "Cotton Boll worm 75 -100 375 – 500 700 – 900 07 Aphids, Jassids, Thrips 25 -40 125 – 200 250 – 400 07",
+"dose": {
+"ai_g_per_ha": "75-100",
+"product_per_ha": "375–500",
+"water_l_per_ha": "700–900",
+"waiting_days": "07"
+},
+"page": 29,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 05 % SC",
+"ingredients": [
+"Fipronil"
+],
+"category": "insecticide",
+"target": "Aphid, Jassid, Thrips, White fly",
+"text": "Cotton Aphid, Jassid, Thrips, White fly   75 – 100 1500 –2000 500 06 Boll worms 100 2000 500 07",
+"dose": {
+"ai_g_per_ha": "75–100",
+"product_per_ha": "1500–2000",
+"water_l_per_ha": "500",
+"waiting_days": "06"
+},
+"page": 30,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Flonicamid 50 % WG",
+"ingredients": [
+"Flonicamid"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids, Thrips &",
+"text": "Cotton Aphids, Jassids, Thrips & Whiteflies 75 150 500 25",
+"dose": null,
+"page": 31,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fluvalinate 25 % EC",
+"ingredients": [
+"Fluvalinate"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids, Jassids, Red cotton bug 50 – 100 200 -400 500 –1000 07 Bollworm 50 – 100 200 -400 500 – 1000 07",
+"dose": null,
+"page": 34,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 70 % WG",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Jassids, Aphids, Thrips",
+"text": "Cotton Jassids, Aphids, Thrips 21 – 24.5 30 – 35 375 – 500    07",
+"dose": {
+"ai_g_per_ha": "21–24.5",
+"product_per_ha": "30–35",
+"water_l_per_ha": "375–500",
+"waiting_days": "07"
+},
+"page": 35,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 48 % FS (dosage per 100 kg of seeds)",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphids, Whitefly, Jassids, Thrips",
+"text": "Cotton Aphids, Whitefly, Jassids, Thrips 300 - 540 500 - 900 - NR",
+"dose": null,
+"page": 35,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 70 % WS",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphids, Whitefly, Jassids",
+"text": "Cotton Aphids, Whitefly, Jassids, Thrips 350 - 700 500 - 1000 - NR",
+"dose": null,
+"page": 35,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 30.50 % m/m SC",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids, Thrips",
+"text": "Cotton Aphid, Jassids, Thrips 21 - 26.25 60 - 75 500 - 750 26",
+"dose": {
+"ai_g_per_ha": "21-26.25",
+"product_per_ha": "60-75",
+"water_l_per_ha": "500-750",
+"waiting_days": "26"
+},
+"page": 36,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 17.80 % SL",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Whitefly, Jassid",
+"text": "Cotton Aphid, Whitefly, Jassid, Thrips 20 - 25 100 - 125 500 - 700 40",
+"dose": null,
+"page": 36,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 17.1 % w/w SL",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Whitefly, Jassids",
+"text": "Cotton Aphid, Whitefly, Jassids, Thrips 50 250 500 50",
+"dose": null,
+"page": 37,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Isocycloseram 9.2% W/W Dc (10% W/V) DC",
+"ingredients": [
+"Isocycloseram"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids 20 200 500 37 Thrips and Ball worm 60 600",
+"dose": null,
+"page": 38,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Lambda-cyhalothrin 02.50 % EC",
+"ingredients": [
+"Lambda-cyhalothrin"
+],
+"category": "insecticide",
+"target": "Bollworms, Jassids, Thrips",
+"text": "Cotton Bollworms, Jassids, Thrips 15 – 25 600 – 1000 400 – 600 21",
+"dose": {
+"ai_g_per_ha": "15–25",
+"product_per_ha": "600–1000",
+"water_l_per_ha": "400–600",
+"waiting_days": "21"
+},
+"page": 38,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Lambda-cyhalothrin 05 % EC",
+"ingredients": [
+"Lambda-cyhalothrin"
+],
+"category": "insecticide",
+"target": "Bollworms, Jassids, Thrips",
+"text": "Cotton Bollworms, Jassids, Thrips 15 – 25 300 – 500 400 – 600 21",
+"dose": {
+"ai_g_per_ha": "15–25",
+"product_per_ha": "300–500",
+"water_l_per_ha": "400–600",
+"waiting_days": "21"
+},
+"page": 38,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Monocrotophos 15 % SG",
+"ingredients": [
+"Monocrotophos"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids, Thrips",
+"text": "Cotton Aphids, Jassids, Thrips, Whiteflies 200 1333 500 – 1000 58",
+"dose": null,
+"page": 41,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Nitenpyram 25% w/w SP",
+"ingredients": [
+"Nitenpyram"
+],
+"category": "insecticide",
+"target": "Jassids and Whiteflies",
+"text": "Cotton Jassids and Whiteflies 80 320 500 92",
+"dose": {
+"ai_g_per_ha": "80",
+"product_per_ha": "320",
+"water_l_per_ha": "500",
+"waiting_days": "92"
+},
+"page": 41,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Oxydemeton-methyl 25 % EC",
+"ingredients": [
+"Oxydemeton-methyl"
+],
+"category": "insecticide",
+"target": "Aphid, Jassid (leaf",
+"text": "Cotton Aphid, Jassid (leaf hopper) 300 1200 500 – 1000 - Ground nut Aphid, Leaf minor 250 1000 500 – 1000 -",
+"dose": null,
+"page": 41,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Phosmet 50% WP",
+"ingredients": [
+"Phosmet"
+],
+"category": "insecticide",
+"target": "Jassid, Aphids, Whitefly &",
+"text": "Cotton Jassid, Aphids, Whitefly & Bollworms 600 1200 500 47",
+"dose": null,
+"page": 43,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Profenofos 50 % EC",
+"ingredients": [
+"Profenofos"
+],
+"category": "insecticide",
+"target": "Bollworm",
+"text": "Cotton Bollworm 750 – 1000  1500 – 2000 500 – 1000 15 Jassids, Aphids, Thrips, Whiteflies 500 1000 500 – 1000 15",
+"dose": {
+"ai_g_per_ha": "750–1000",
+"product_per_ha": "1500–2000",
+"water_l_per_ha": "500–1000",
+"waiting_days": "15"
+},
+"page": 43,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 10% EW",
+"ingredients": [
+"Pyriproxyfen"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Whitefly (Bemisia tabaci), Jassid (Amrasca biguttula) and thrips (Thrips tabaci) 100-125 1000-2500 500 38",
+"dose": null,
+"page": 44,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Quinalphos 01.50 % DP",
+"ingredients": [
+"Quinalphos"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids",
+"text": "Cotton Aphid, Jassids, Thrips 300 20000 From square formation onwards Bollworms 450 30000 From square formation onwards Ground nut Thrips, Jassids 350 23300 - 30 Red hairy caterpillar 375 25000 - 30",
+"dose": null,
+"page": 46,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Sulfoxaflor 21.8 % w/w SC",
+"ingredients": [
+"Sulfoxaflor"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassids (Amarasca bigutella), 75 313 500 Aphid (Aphis gossypi) 75 313 500 Whitefly",
+"dose": null,
+"page": 49,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Thiacloprid 21.70 % SC",
+"ingredients": [
+"Thiacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Thrips, Jassid",
+"text": "Cotton Aphid, Thrips, Jassid     24 – 30 100 – 125 500 52 Whitefly 120-144 500 – 600 500 52",
+"dose": {
+"ai_g_per_ha": "24–30",
+"product_per_ha": "100–125",
+"water_l_per_ha": "500",
+"waiting_days": "52"
+},
+"page": 49,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Shoofly 2.4 g a i/kg",
+"ingredients": [
+"Shoofly"
+],
+"category": "insecticide",
+"target": "Aphids Jassids White fly and",
+"text": "Cotton Aphids Jassids White fly and Thrips 2.4 - 3 g a i/kg seed 8-10 ml/kg seed 10-15 ml/kg seed",
+"dose": null,
+"page": 51,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Shoot fly 2.4 g ai/kg seed 8 ml/kg seed 10-12 ml/kg seed",
+"ingredients": [
+"Shoot fly"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids",
+"text": "Cotton Aphids, Jassids, Whitefly & Thrips 2.4 - 3g ai/kg seed 8-10 ml/kg seed 10-15 ml/kg seed",
+"dose": null,
+"page": 51,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Thiamethoxam 75 % w/w SG",
+"ingredients": [
+"Thiamethoxam"
+],
+"category": "insecticide",
+"target": "Jassids & Thrips",
+"text": "Cotton Jassids & Thrips 94 125 50 – 100 ml/plant 10 9",
+"dose": null,
+"page": 52,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Thiamethoxam 25 % WG",
+"ingredients": [
+"Thiamethoxam"
+],
+"category": "insecticide",
+"target": "Jassid, Aphid, Thrips",
+"text": "Cotton Jassid, Aphid, Thrips 25 100 500 – 750 21 Whitefly 50 200 500 – 750 21",
+"dose": {
+"ai_g_per_ha": "25",
+"product_per_ha": "100",
+"water_l_per_ha": "500–750",
+"waiting_days": "21"
+},
+"page": 52,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Tolfenpyrad 15 % EC",
+"ingredients": [
+"Tolfenpyrad"
+],
+"category": "insecticide",
+"target": "Aphids, Jassid s, Thrips",
+"text": "Cotton Aphids, Jassid s, Thrips, Whitefly 150 1000 500 26",
+"dose": null,
+"page": 53,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 50 % + Bifenthrin 10 % WDG",
+"ingredients": [
+"Acephate",
+"Bifenthrin"
+],
+"category": "insecticide",
+"target": "Leaf hopper",
+"text": "Cotton Leaf hopper, Thrips, Bollworms 400 + 80. 800 500 – 750  20",
+"dose": null,
+"page": 54,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 45 % + Cypermethrin 5 % DF",
+"ingredients": [
+"Acephate",
+"Cypermethrin"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids",
+"text": "Cotton Aphid, Jassids, Thrips & White fly. 425 850 500 – 600  22",
+"dose": null,
+"page": 54,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 50 % + Imidacloprid 01.80 % SP",
+"ingredients": [
+"Acephate",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids",
+"text": "Cotton Aphid, Jassids, Thrips, Whitefly, Bollworms 518 1000 500 40",
+"dose": null,
+"page": 55,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 50 % + Imidacloprid 5 % WG",
+"ingredients": [
+"Acephate",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids, Aphids, Thrips, White fly, Bollworms (Pectinophora gossypiella, Helicoverpa",
+"dose": null,
+"page": 55,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acetamiprid 01.10 % + Cypermethrin 05.50 % EC",
+"ingredients": [
+"Acetamiprid",
+"Cypermethrin"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids",
+"text": "Cotton Aphids, Jassids, Thrips, Bollworms 10 + 50 1000 400 – 1000 30",
+"dose": null,
+"page": 57,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Beta-cyfluthrin 08.49 % +  Imidacloprid 19.81 % w/w OD",
+"ingredients": [
+"Beta-cyfluthrin",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Jassid",
+"text": "Cotton Jassid Whitefly 18 + 42 200 500 21",
+"dose": null,
+"page": 58,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Bifenthrin 8% + Clothianidin 10% SC",
+"ingredients": [
+"Bifenthrin",
+"Clothianidin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Grey weevil, mealy bug, jassids, whitefly, aphids and thrips 80+100 1000 1000 73",
+"dose": null,
+"page": 58,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Bifenthrin 25% + Thiamethoxam 25% WG",
+"ingredients": [
+"Bifenthrin",
+"Thiamethoxam"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassids, Aphids, Thrips White fly, American Bollworm, Pink Bollworm, Spotted Bollworm.",
+"dose": null,
+"page": 59,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Buprofezin 15 % + Acephate 35 % w/w WP",
+"ingredients": [
+"Buprofezin",
+"Acephate"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids, Thrips & White fly 187.5 + 437.5 1250 500 48",
+"dose": null,
+"page": 59,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Buprofezin 20 % + Acephate 50 % w/w WP",
+"ingredients": [
+"Buprofezin",
+"Acephate"
+],
+"category": "insecticide",
+"target": "Thrips, Jassids",
+"text": "Cotton Thrips, Jassids, Mealy bug 250 + 625 1250 500 15",
+"dose": null,
+"page": 59,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Chlorpyrifos 50 % + Cypermethrin 05 % EC",
+"ingredients": [
+"Chlorpyrifos",
+"Cypermethrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphid, Jassids, Thrips,Whitefly, Spodoptera litura, Spotted bollworm, Pink bollworm, American bollworm 500 + 50 1000",
+"dose": null,
+"page": 65,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Clothianidin 3.5%+Pyriproxyfen 8% SE",
+"ingredients": [
+"Clothianidin",
+"Pyriproxyfen"
+],
+"category": "insecticide",
+"target": "Whitefly, Jassid",
+"text": "Cotton Whitefly, Jassid, Thrips and Aphids 44+100 – 52.5+120 1250-1500 500 60",
+"dose": null,
+"page": 66,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Cyantraniliprole 7.3% w/w + Diafenthiuron 36.4% w/w SC",
+"ingredients": [
+"Cyantraniliprole",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassids, Whitefly, Thrips, Aphids, Pink bollworm 300 (50 + 250) 625 500 29",
+"dose": null,
+"page": 66,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Cypermethrin 10 % + Indoxacarb 10 % w/w SC",
+"ingredients": [
+"Cypermethrin",
+"Indoxacarb"
+],
+"category": "insecticide",
+"target": "Jassids, Thrips",
+"text": "Cotton Jassids, Thrips, Bollworms 50 +50 500 400 – 1000 07",
+"dose": null,
+"page": 67,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Cypermethrin 3 % + Quinalphos 20 % EC",
+"ingredients": [
+"Cypermethrin",
+"Quinalphos"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton American bollworm, Spotted bollworm, Jassids - 1000 – 1250 500 – 600 15",
+"dose": null,
+"page": 67,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 47 % + Bifenthrin 9.4 % w/w SC",
+"ingredients": [
+"Diafenthiuron",
+"Bifenthrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips (Thrips tabaci), Leaf hopper (Amrasca devastans), Whitefly (Bemisia tabaci), Aphid (Aphis gossypii) 293.75 + 58.7 625 500 30",
+"dose": null,
+"page": 68,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 48 % + Dinotefuran 8% WG",
+"ingredients": [
+"Diafenthiuron",
+"Dinotefuran"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips (Thrips palmi), Jassids (Amrasca bigutulla bigutulla), Whiteflies (Bemisia tabaci), Mites (Tetranychus urticae) 300 + 50 625 500 43",
+"dose": null,
+"page": 68,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Dinotefuran 4 % + Acephate 50% w/w/ SG",
+"ingredients": [
+"Dinotefuran",
+"Acephate"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids, Jassids, Thrips & White flies. 22 + 275 880 500 10",
+"dose": null,
+"page": 69,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Emamectin Benzoate 1.1% + Diafenthiuron 30 % SC",
+"ingredients": [
+"Emamectin Benzoate",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids , Jassids, thrips, whitefly & Pink Bollworm 11 + 300 1000 500 38",
+"dose": null,
+"page": 70,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Emamectin Benzoate 1.5% + Profenofos 35% w/w WDG",
+"ingredients": [
+"Emamectin Benzoate",
+"Profenofos"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Whiteflies, Jassids, Thrips, Aphids and Pink Boll Worm 10.5 + 245 700 500 15",
+"dose": null,
+"page": 71,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 5% + Buprofezin 20% SC",
+"ingredients": [
+"Fipronil",
+"Buprofezin"
+],
+"category": "insecticide",
+"target": "Jassids, Thrips. Aphid",
+"text": "Cotton Jassids, Thrips. Aphid 50+200 1000 500 6",
+"dose": null,
+"page": 72,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 10% + Diafenthiuron 30% w/w WG",
+"ingredients": [
+"Fipronil",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassids (Amrasca bigutulla bigutulla), thrips (Thrips tabaci), Pink bollworm (Pectinophora gossipiella) 75 + 225 750 500 21",
+"dose": null,
+"page": 73,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "FIPRONIL 12.5% + LAMBDA-CYHALOTHRIN 5% ZC",
+"ingredients": [
+"FIPRONIL",
+"LAMBDA-CYHALOTHRIN"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips, Leaf hoppers, Aphids & Pink bollworm 50 + 20 400 500 35",
+"dose": null,
+"page": 73,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 04 % + Acetamiprid 04 % w/w SC",
+"ingredients": [
+"Fipronil",
+"Acetamiprid"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids",
+"text": "Cotton Aphid, Jassids, Whitefly 40 + 40 1000 500 30",
+"dose": null,
+"page": 75,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 15% + Imidacloprid 5% w/v SC",
+"ingredients": [
+"Fipronil",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids, Jassids, Thrips 75 + 25 500 500 6 Pink bollworm 90 + 30 600",
+"dose": null,
+"page": 75,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 40 % + Imidacloprid 40 % WG",
+"ingredients": [
+"Fipronil",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Jassids and Thrips",
+"text": "Cotton Jassids and Thrips 50 + 50 125 500 36",
+"dose": null,
+"page": 75,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 15% + Flonicamid 15% WDG",
+"ingredients": [
+"Fipronil",
+"Flonicamid"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphid, Jassid, thrips, whitefly, mealy bug and bollworm 60 + 60 400 500 33",
+"dose": null,
+"page": 76,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Flonicamid 11.7% + Diafenthiuron 36% WG",
+"ingredients": [
+"Flonicamid",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "White fly, Aphids",
+"text": "Cotton White fly, Aphids, Jassids 73.13+225 625 500 80",
+"dose": null,
+"page": 76,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Flonicamid 11.7% + Diafenthiuron 36% WG",
+"ingredients": [
+"Flonicamid",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids, Thrips",
+"text": "Cotton Aphids, Jassids, Thrips & White fly 75 + 30 375 500 35",
+"dose": null,
+"page": 76,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Indoxacarb 14.50 % + Acetamiprid 07.70 % w/w SC",
+"ingredients": [
+"Indoxacarb",
+"Acetamiprid"
+],
+"category": "insecticide",
+"target": "Jassids, Whitefly",
+"text": "Cotton Jassids, Whitefly, Bollworms 88.8 – 111 400 – 500 500 30",
+"dose": null,
+"page": 78,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Nitenpyram 15.0 % + Fipronil 20.0% w/w WP",
+"ingredients": [
+"Nitenpyram",
+"Fipronil"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips (Thrips tabaci) and Leaf hoppers (Amrasca biguttula biguttula) 140 400 500 70",
+"dose": null,
+"page": 79,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Profenofos 50% + Fenpropathrin 5% EC",
+"ingredients": [
+"Profenofos",
+"Fenpropathrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Pink Bollworm (Pectinophora gossipiella), Thrips (Thrips tabaci), Aphids (Aphis gossypii), Jassids (Amrasca biguttula) and Whitefly",
+"dose": null,
+"page": 82,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Profenofos 40% (w/w) + Lambda Cyhalothrin 1.5% (w/w) EC",
+"ingredients": [
+"Profenofos",
+"Lambda Cyhalothrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids, thrips, Leafhopper, Whitefly, Bollworm 400 + 15 1000 500-1000 15",
+"dose": null,
+"page": 82,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyrifluquinazon 6% + Buprofezin 30% SC",
+"ingredients": [
+"Pyrifluquinazon",
+"Buprofezin"
+],
+"category": "insecticide",
+"target": "Whiteflies and Jassids",
+"text": "Cotton Whiteflies and Jassids 60 + 300 1000 500 14",
+"dose": null,
+"page": 83,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 05 % + Diafenthiuron 25 % SE",
+"ingredients": [
+"Pyriproxyfen",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Whitefly (Bemisia tabaci), Thrips (Thrips tabaci), Jassid (Amrasca biguttula biguttula), Aphid (Aphis gossypi) 50 + 250-",
+"dose": null,
+"page": 84,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 8% + Dinotefuran 5% + Diafenthiuron 18% SC",
+"ingredients": [
+"Pyriproxyfen",
+"Dinotefuran",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whitefly, Jassids",
+"text": "Cotton Whitefly, Jassids, Thrips and Aphids 48 + 30 + 108 600 500 48",
+"dose": null,
+"page": 84,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Spiropidon 30% w/w + Acetamiprid 24% w/w WG",
+"ingredients": [
+"Spiropidon",
+"Acetamiprid"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Mealy bugs (Phenococcus solenopsis, Thrips (Thips tabaci), Jassids (Amrasca devastans), 108 (Spiropidion 60 + Acetamiprid 48) –",
+"dose": null,
+"page": 85,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Thiamethoxam 12.60 % + Lambda-cyhalothrin 09.50 % ZC",
+"ingredients": [
+"Thiamethoxam",
+"Lambda-cyhalothrin"
+],
+"category": "insecticide",
+"target": "Jassids, Aphids, Thrips",
+"text": "Cotton Jassids, Aphids, Thrips, Bollworms 44 200 500 26",
+"dose": null,
+"page": 86,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "TOLFENPYRAD 15% + BIFENTHRIN 7.5% SE",
+"ingredients": [
+"TOLFENPYRAD",
+"BIFENTHRIN"
+],
+"category": "insecticide",
+"target": "Leaf hoppers, Aphids",
+"text": "Cotton Leaf hoppers, Aphids, Thrips, Pink bollworm 112.50 + 56.25 750 500 54 Transplanted",
+"dose": null,
+"page": 87,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Sedaxane 2.2% w/w + Fludioxonil 2.2% w/w + Thiamethoxam 22.8%w/w FS",
+"ingredients": [
+"Sedaxane",
+"Fludioxonil",
+"Thiamethoxam"
+],
+"category": "fungicide",
+"target": "Aphid",
+"text": "Cotton Aphid, Jassids, Whitefly, 1.25 (Sedaxane- 0.1+ Fludioxonil- 0.1+ 4.0",
+"dose": null,
+"page": 84,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Azadirachtin 00.03% EC Min. Neem Oil Based",
+"ingredients": [
+"Azadirachtin"
+],
+"category": "bio_insecticide",
+"target": "Aphids, Jassids, Whitefly",
+"text": "Cotton Aphids, Jassids, Whitefly, Bollworms - 2500-5000 500-1000 07",
+"dose": null,
+"page": 3,
+"source_file": "mup_bio_insecticides.pdf"
+},
+{
+"product": "Azadirachtin 00.03% EC Min. Neem Oil Based",
+"ingredients": [
+"Azadirachtin"
+],
+"category": "bio_insecticide",
+"target": "Whitefly, Leaf hoppers",
+"text": "Cotton Whitefly, Leaf hoppers, Helicoverpa armigera , Aphids - 375.0 750 05",
+"dose": null,
+"page": 3,
+"source_file": "mup_bio_insecticides.pdf"
+}
+],
+"whitefly_sooty_mould": [
+{
+"product": "Acetamiprid 20 % SP",
+"ingredients": [
+"Acetamiprid"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids, Jassids 10 50 500 – 600 15 Whiteflies 20 100 500 – 600 15",
+"dose": null,
+"page": 3,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acetamiprid 25% + Bifenthrin 25 % WG",
+"ingredients": [
+"Acetamiprid",
+"Bifenthrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassid, aphids, thrips, whiteflies, Pectinophora gossypiella, Helicoverpa armigera,  Earias vitella",
+"dose": null,
+"page": 3,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Afidopyropen 50 g/L DC",
+"ingredients": [
+"Afidopyropen"
+],
+"category": "insecticide",
+"target": "Whitefly, Jassids",
+"text": "Cotton Whitefly, Jassids 50 1000 500 – 750 25",
+"dose": {
+"ai_g_per_ha": "50",
+"product_per_ha": "1000",
+"water_l_per_ha": "500–750",
+"waiting_days": "25"
+},
+"page": 3,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Bifenthrin 10 % EC",
+"ingredients": [
+"Bifenthrin"
+],
+"category": "insecticide",
+"target": "Bollworms, Whitefly",
+"text": "Cotton Bollworms, Whitefly 80 800 500 15",
+"dose": {
+"ai_g_per_ha": "80",
+"product_per_ha": "800",
+"water_l_per_ha": "500",
+"waiting_days": "15"
+},
+"page": 6,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Buprofezin 25 % SC",
+"ingredients": [
+"Buprofezin"
+],
+"category": "insecticide",
+"target": "Whitefly Aphids, Jassids",
+"text": "Cotton Whitefly Aphids, Jassids, Thrips 250.0 1000 500 – 750 20 Chilies Yellow Mite 75.0-150.0 300-600 500 – 750 05",
+"dose": null,
+"page": 10,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Buprofezin 70 % DF",
+"ingredients": [
+"Buprofezin"
+],
+"category": "insecticide",
+"target": "Jassids, Whitefly",
+"text": "Cotton Jassids, Whitefly 250 – 300 357 – 429 500 20",
+"dose": {
+"ai_g_per_ha": "250–300",
+"product_per_ha": "357–429",
+"water_l_per_ha": "500",
+"waiting_days": "20"
+},
+"page": 10,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Chlorpyrifos 20 % EC",
+"ingredients": [
+"Chlorpyrifos"
+],
+"category": "insecticide",
+"target": "Aphid, Bollworm, Whitefly",
+"text": "Cotton Aphid, Bollworm, Whitefly 250 1250 500 –1000 - Cut worm 750 3750 500 –1000 -",
+"dose": null,
+"page": 16,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Clothianidin 50 % WDG",
+"ingredients": [
+"Clothianidin"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids 15 – 20 30 – 40 500 20 Whitefly 20 – 25 40 – 50 500 20 Cotton (Soil drench) Jassids, Aphids, Thrips, Whitefly 100 – 125 200 – 250 1000 76",
+"dose": {
+"ai_g_per_ha": "15–20",
+"product_per_ha": "30–40",
+"water_l_per_ha": "500",
+"waiting_days": "20"
+},
+"page": 17,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Cyantraniliprole 10.26 % OD",
+"ingredients": [
+"Cyantraniliprole"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Whitefly- Bemisia tabaci Aphids- Aphis gossypii Thrips- Thrips tabaci Tobacco caterpillar- Spodoptera litura Bollworms- Helicoverpa armigera & Earias vitella 90 900 500 7",
+"dose": null,
+"page": 19,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 47.80 % SC",
+"ingredients": [
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whiteflies, Aphids, Thrips",
+"text": "Cotton Whiteflies, Aphids, Thrips, Jassids 250 500 500 41",
+"dose": null,
+"page": 23,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 50 % WP",
+"ingredients": [
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whiteflies, Aphids, Thrips",
+"text": "Cotton Whiteflies, Aphids, Thrips, Jassids 300 600 500 – 1000 21",
+"dose": null,
+"page": 23,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 50 % WP",
+"ingredients": [
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whiteflies, Aphids, Thrips",
+"text": "Cotton Whiteflies, Aphids, Thrips, Jassids 239 500 500 30",
+"dose": null,
+"page": 24,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "DIMPROPYRIDAZ 120 g/l SL",
+"ingredients": [
+"DIMPROPYRIDAZ"
+],
+"category": "insecticide",
+"target": "White fly",
+"text": "Cotton White fly 108 – 120 900 – 1000 500 31 Jassids, Aphids 84 700 500",
+"dose": null,
+"page": 25,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Dinotefuran 20 % SG",
+"ingredients": [
+"Dinotefuran"
+],
+"category": "insecticide",
+"target": "Whitefly, Jassids, Aphids &",
+"text": "Cotton Whitefly, Jassids, Aphids & Thrips 25 – 30 125 – 150 500 15",
+"dose": null,
+"page": 25,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Dinotefuran 70 % WG",
+"ingredients": [
+"Dinotefuran"
+],
+"category": "insecticide",
+"target": "Aphids, Whitefly, Leaf Hopper",
+"text": "Cotton Aphids, Whitefly, Leaf Hopper 61.2 87 500 17",
+"dose": {
+"ai_g_per_ha": "61.2",
+"product_per_ha": "87",
+"water_l_per_ha": "500",
+"waiting_days": "17"
+},
+"page": 25,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Ethion 50 % EC",
+"ingredients": [
+"Ethion"
+],
+"category": "insecticide",
+"target": "Whitefly",
+"text": "Cotton Whitefly 750–1000 1500 –2000 500 – 1000 - Bollworms    1000 2000 500 – 1000 25",
+"dose": null,
+"page": 26,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fenpropathrin 30 % EC",
+"ingredients": [
+"Fenpropathrin"
+],
+"category": "insecticide",
+"target": "Pink boll worm, Spotted boll",
+"text": "Cotton Pink boll worm, Spotted boll worm, American boll worm, White fly 75 - 100 250 – 340 750 – 1000 14",
+"dose": null,
+"page": 28,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 05 % SC",
+"ingredients": [
+"Fipronil"
+],
+"category": "insecticide",
+"target": "Aphid, Jassid, Thrips, White fly",
+"text": "Cotton Aphid, Jassid, Thrips, White fly   75 – 100 1500 –2000 500 06 Boll worms 100 2000 500 07",
+"dose": {
+"ai_g_per_ha": "75–100",
+"product_per_ha": "1500–2000",
+"water_l_per_ha": "500",
+"waiting_days": "06"
+},
+"page": 30,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Flonicamid 50 % WG",
+"ingredients": [
+"Flonicamid"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids, Thrips &",
+"text": "Cotton Aphids, Jassids, Thrips & Whiteflies 75 150 500 25",
+"dose": null,
+"page": 31,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 48 % FS (dosage per 100 kg of seeds)",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphids, Whitefly, Jassids, Thrips",
+"text": "Cotton Aphids, Whitefly, Jassids, Thrips 300 - 540 500 - 900 - NR",
+"dose": null,
+"page": 35,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 70 % WS",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphids, Whitefly, Jassids",
+"text": "Cotton Aphids, Whitefly, Jassids, Thrips 350 - 700 500 - 1000 - NR",
+"dose": null,
+"page": 35,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 17.80 % SL",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Whitefly, Jassid",
+"text": "Cotton Aphid, Whitefly, Jassid, Thrips 20 - 25 100 - 125 500 - 700 40",
+"dose": null,
+"page": 36,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 17.1 % w/w SL",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Whitefly, Jassids",
+"text": "Cotton Aphid, Whitefly, Jassids, Thrips 50 250 500 50",
+"dose": null,
+"page": 37,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Monocrotophos 15 % SG",
+"ingredients": [
+"Monocrotophos"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids, Thrips",
+"text": "Cotton Aphids, Jassids, Thrips, Whiteflies 200 1333 500 – 1000 58",
+"dose": null,
+"page": 41,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Nitenpyram 25% w/w SP",
+"ingredients": [
+"Nitenpyram"
+],
+"category": "insecticide",
+"target": "Jassids and Whiteflies",
+"text": "Cotton Jassids and Whiteflies 80 320 500 92",
+"dose": {
+"ai_g_per_ha": "80",
+"product_per_ha": "320",
+"water_l_per_ha": "500",
+"waiting_days": "92"
+},
+"page": 41,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Phosmet 50% WP",
+"ingredients": [
+"Phosmet"
+],
+"category": "insecticide",
+"target": "Jassid, Aphids, Whitefly &",
+"text": "Cotton Jassid, Aphids, Whitefly & Bollworms 600 1200 500 47",
+"dose": null,
+"page": 43,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Profenofos 50 % EC",
+"ingredients": [
+"Profenofos"
+],
+"category": "insecticide",
+"target": "Bollworm",
+"text": "Cotton Bollworm 750 – 1000  1500 – 2000 500 – 1000 15 Jassids, Aphids, Thrips, Whiteflies 500 1000 500 – 1000 15",
+"dose": {
+"ai_g_per_ha": "750–1000",
+"product_per_ha": "1500–2000",
+"water_l_per_ha": "500–1000",
+"waiting_days": "15"
+},
+"page": 43,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyrifluinazon 20% WG",
+"ingredients": [
+"Pyrifluinazon"
+],
+"category": "insecticide",
+"target": "White fly (Bemisia tabaci)",
+"text": "Cotton White fly (Bemisia tabaci) 100 375-500 500 30",
+"dose": {
+"ai_g_per_ha": "100",
+"product_per_ha": "375-500",
+"water_l_per_ha": "500",
+"waiting_days": "30"
+},
+"page": 44,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 10 % EC",
+"ingredients": [
+"Pyriproxyfen"
+],
+"category": "insecticide",
+"target": "Whitefly",
+"text": "Cotton Whitefly 100 1000 500 31 Cotton Whitefly 50-60 500-700 500 50",
+"dose": {
+"ai_g_per_ha": "100",
+"product_per_ha": "1000",
+"water_l_per_ha": "500",
+"waiting_days": "31"
+},
+"page": 44,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 10% EW",
+"ingredients": [
+"Pyriproxyfen"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Whitefly (Bemisia tabaci), Jassid (Amrasca biguttula) and thrips (Thrips tabaci) 100-125 1000-2500 500 38",
+"dose": null,
+"page": 44,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyridaben 20 % w/w WP",
+"ingredients": [
+"Pyridaben"
+],
+"category": "insecticide",
+"target": "White fly",
+"text": "Cotton White fly 100 500 500 28",
+"dose": {
+"ai_g_per_ha": "100",
+"product_per_ha": "500",
+"water_l_per_ha": "500",
+"waiting_days": "28"
+},
+"page": 44,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Spiromesifen 22.90 % SC",
+"ingredients": [
+"Spiromesifen"
+],
+"category": "insecticide",
+"target": "White fly & mite",
+"text": "Cotton White fly & mite 144 600 500 10",
+"dose": {
+"ai_g_per_ha": "144",
+"product_per_ha": "600",
+"water_l_per_ha": "500",
+"waiting_days": "10"
+},
+"page": 48,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Spirotetramat 15.31 % w/w OD",
+"ingredients": [
+"Spirotetramat"
+],
+"category": "insecticide",
+"target": "Aphids, Whiteflies and",
+"text": "Cotton Aphids, Whiteflies and Thrips 105 700 500 52",
+"dose": null,
+"page": 48,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Sulfoxaflor 21.8 % w/w SC",
+"ingredients": [
+"Sulfoxaflor"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassids (Amarasca bigutella), 75 313 500 Aphid (Aphis gossypi) 75 313 500 Whitefly",
+"dose": null,
+"page": 49,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Thiacloprid 21.70 % SC",
+"ingredients": [
+"Thiacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Thrips, Jassid",
+"text": "Cotton Aphid, Thrips, Jassid     24 – 30 100 – 125 500 52 Whitefly 120-144 500 – 600 500 52",
+"dose": {
+"ai_g_per_ha": "24–30",
+"product_per_ha": "100–125",
+"water_l_per_ha": "500",
+"waiting_days": "52"
+},
+"page": 49,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Shoofly 2.4 g a i/kg",
+"ingredients": [
+"Shoofly"
+],
+"category": "insecticide",
+"target": "Aphids Jassids White fly and",
+"text": "Cotton Aphids Jassids White fly and Thrips 2.4 - 3 g a i/kg seed 8-10 ml/kg seed 10-15 ml/kg seed",
+"dose": null,
+"page": 51,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Shoot fly 2.4 g ai/kg seed 8 ml/kg seed 10-12 ml/kg seed",
+"ingredients": [
+"Shoot fly"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids",
+"text": "Cotton Aphids, Jassids, Whitefly & Thrips 2.4 - 3g ai/kg seed 8-10 ml/kg seed 10-15 ml/kg seed",
+"dose": null,
+"page": 51,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Thiamethoxam 25 % WG",
+"ingredients": [
+"Thiamethoxam"
+],
+"category": "insecticide",
+"target": "Jassid, Aphid, Thrips",
+"text": "Cotton Jassid, Aphid, Thrips 25 100 500 – 750 21 Whitefly 50 200 500 – 750 21",
+"dose": {
+"ai_g_per_ha": "25",
+"product_per_ha": "100",
+"water_l_per_ha": "500–750",
+"waiting_days": "21"
+},
+"page": 52,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Tolfenpyrad 15 % EC",
+"ingredients": [
+"Tolfenpyrad"
+],
+"category": "insecticide",
+"target": "Aphids, Jassid s, Thrips",
+"text": "Cotton Aphids, Jassid s, Thrips, Whitefly 150 1000 500 26",
+"dose": null,
+"page": 53,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 45 % + Cypermethrin 5 % DF",
+"ingredients": [
+"Acephate",
+"Cypermethrin"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids",
+"text": "Cotton Aphid, Jassids, Thrips & White fly. 425 850 500 – 600  22",
+"dose": null,
+"page": 54,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 50 % + Imidacloprid 01.80 % SP",
+"ingredients": [
+"Acephate",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids",
+"text": "Cotton Aphid, Jassids, Thrips, Whitefly, Bollworms 518 1000 500 40",
+"dose": null,
+"page": 55,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 50 % + Imidacloprid 5 % WG",
+"ingredients": [
+"Acephate",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids, Aphids, Thrips, White fly, Bollworms (Pectinophora gossypiella, Helicoverpa",
+"dose": null,
+"page": 55,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Beta-cyfluthrin 08.49 % +  Imidacloprid 19.81 % w/w OD",
+"ingredients": [
+"Beta-cyfluthrin",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Jassid",
+"text": "Cotton Jassid Whitefly 18 + 42 200 500 21",
+"dose": null,
+"page": 58,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Bifenthrin 8% + Clothianidin 10% SC",
+"ingredients": [
+"Bifenthrin",
+"Clothianidin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Grey weevil, mealy bug, jassids, whitefly, aphids and thrips 80+100 1000 1000 73",
+"dose": null,
+"page": 58,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Bifenthrin 25% + Thiamethoxam 25% WG",
+"ingredients": [
+"Bifenthrin",
+"Thiamethoxam"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassids, Aphids, Thrips White fly, American Bollworm, Pink Bollworm, Spotted Bollworm.",
+"dose": null,
+"page": 59,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Buprofezin 15 % + Acephate 35 % w/w WP",
+"ingredients": [
+"Buprofezin",
+"Acephate"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids, Thrips & White fly 187.5 + 437.5 1250 500 48",
+"dose": null,
+"page": 59,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Chlorpyrifos 50 % + Cypermethrin 05 % EC",
+"ingredients": [
+"Chlorpyrifos",
+"Cypermethrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphid, Jassids, Thrips,Whitefly, Spodoptera litura, Spotted bollworm, Pink bollworm, American bollworm 500 + 50 1000",
+"dose": null,
+"page": 65,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Clothianidin 3.5%+Pyriproxyfen 8% SE",
+"ingredients": [
+"Clothianidin",
+"Pyriproxyfen"
+],
+"category": "insecticide",
+"target": "Whitefly, Jassid",
+"text": "Cotton Whitefly, Jassid, Thrips and Aphids 44+100 – 52.5+120 1250-1500 500 60",
+"dose": null,
+"page": 66,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Cyantraniliprole 7.3% w/w + Diafenthiuron 36.4% w/w SC",
+"ingredients": [
+"Cyantraniliprole",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassids, Whitefly, Thrips, Aphids, Pink bollworm 300 (50 + 250) 625 500 29",
+"dose": null,
+"page": 66,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 40.1 % + Acetamiprid 3.9 % w/w WP",
+"ingredients": [
+"Diafenthiuron",
+"Acetamiprid"
+],
+"category": "insecticide",
+"target": "Thrips, Mites and",
+"text": "Cotton Thrips, Mites and Whitefly (200.5 + 19.5 – 500 - 600 500 21",
+"dose": null,
+"page": 67,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 47 % + Bifenthrin 9.4 % w/w SC",
+"ingredients": [
+"Diafenthiuron",
+"Bifenthrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips (Thrips tabaci), Leaf hopper (Amrasca devastans), Whitefly (Bemisia tabaci), Aphid (Aphis gossypii) 293.75 + 58.7 625 500 30",
+"dose": null,
+"page": 68,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 48 % + Dinotefuran 8% WG",
+"ingredients": [
+"Diafenthiuron",
+"Dinotefuran"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips (Thrips palmi), Jassids (Amrasca bigutulla bigutulla), Whiteflies (Bemisia tabaci), Mites (Tetranychus urticae) 300 + 50 625 500 43",
+"dose": null,
+"page": 68,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 30 % + Pyriproxyfen 8% w/w SC",
+"ingredients": [
+"Diafenthiuron",
+"Pyriproxyfen"
+],
+"category": "insecticide",
+"target": "Whitefly",
+"text": "Cotton Whitefly 300+80 1000 500 35",
+"dose": null,
+"page": 68,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Emamectin Benzoate 1.1% + Diafenthiuron 30 % SC",
+"ingredients": [
+"Emamectin Benzoate",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids , Jassids, thrips, whitefly & Pink Bollworm 11 + 300 1000 500 38",
+"dose": null,
+"page": 70,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Emamectin Benzoate 1.5% + Profenofos 35% w/w WDG",
+"ingredients": [
+"Emamectin Benzoate",
+"Profenofos"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Whiteflies, Jassids, Thrips, Aphids and Pink Boll Worm 10.5 + 245 700 500 15",
+"dose": null,
+"page": 71,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fenazaquin 10% + Bifenthrin 4% EC",
+"ingredients": [
+"Fenazaquin",
+"Bifenthrin"
+],
+"category": "insecticide",
+"target": "Whitefly and Mites",
+"text": "Cotton Whitefly and Mites 125 + 50 1250 500 74",
+"dose": null,
+"page": 72,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 04 % + Acetamiprid 04 % w/w SC",
+"ingredients": [
+"Fipronil",
+"Acetamiprid"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids",
+"text": "Cotton Aphid, Jassids, Whitefly 40 + 40 1000 500 30",
+"dose": null,
+"page": 75,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 15% + Flonicamid 15% WDG",
+"ingredients": [
+"Fipronil",
+"Flonicamid"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphid, Jassid, thrips, whitefly, mealy bug and bollworm 60 + 60 400 500 33",
+"dose": null,
+"page": 76,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Flonicamid 11.7% + Diafenthiuron 36% WG",
+"ingredients": [
+"Flonicamid",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "White fly, Aphids",
+"text": "Cotton White fly, Aphids, Jassids 73.13+225 625 500 80",
+"dose": null,
+"page": 76,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Flonicamid 11.7% + Diafenthiuron 36% WG",
+"ingredients": [
+"Flonicamid",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids, Thrips",
+"text": "Cotton Aphids, Jassids, Thrips & White fly 75 + 30 375 500 35",
+"dose": null,
+"page": 76,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Indoxacarb 14.50 % + Acetamiprid 07.70 % w/w SC",
+"ingredients": [
+"Indoxacarb",
+"Acetamiprid"
+],
+"category": "insecticide",
+"target": "Jassids, Whitefly",
+"text": "Cotton Jassids, Whitefly, Bollworms 88.8 – 111 400 – 500 500 30",
+"dose": null,
+"page": 78,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Profenofos 50% + Fenpropathrin 5% EC",
+"ingredients": [
+"Profenofos",
+"Fenpropathrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Pink Bollworm (Pectinophora gossipiella), Thrips (Thrips tabaci), Aphids (Aphis gossypii), Jassids (Amrasca biguttula) and Whitefly",
+"dose": null,
+"page": 82,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Profenofos 40% (w/w) + Lambda Cyhalothrin 1.5% (w/w) EC",
+"ingredients": [
+"Profenofos",
+"Lambda Cyhalothrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids, thrips, Leafhopper, Whitefly, Bollworm 400 + 15 1000 500-1000 15",
+"dose": null,
+"page": 82,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyrifluquinazon 6% + Buprofezin 30% SC",
+"ingredients": [
+"Pyrifluquinazon",
+"Buprofezin"
+],
+"category": "insecticide",
+"target": "Whiteflies and Jassids",
+"text": "Cotton Whiteflies and Jassids 60 + 300 1000 500 14",
+"dose": null,
+"page": 83,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 05 % + Fenpropathrin 15 % EC",
+"ingredients": [
+"Pyriproxyfen",
+"Fenpropathrin"
+],
+"category": "insecticide",
+"target": "Bollworms",
+"text": "Cotton Bollworms 25 + 75- 37.5 + 112.5 500-750 500-750 14 Whitefly 60 + 60 600 500 19",
+"dose": null,
+"page": 84,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 05 % + Diafenthiuron 25 % SE",
+"ingredients": [
+"Pyriproxyfen",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Whitefly (Bemisia tabaci), Thrips (Thrips tabaci), Jassid (Amrasca biguttula biguttula), Aphid (Aphis gossypi) 50 + 250-",
+"dose": null,
+"page": 84,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 10 % + Bifenthrin10 % w/w EC",
+"ingredients": [
+"Pyriproxyfen",
+"Bifenthrin"
+],
+"category": "insecticide",
+"target": "Whitefly",
+"text": "Cotton Whitefly 60 + 60 600 500 19",
+"dose": null,
+"page": 84,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 8% + Dinotefuran 5% + Diafenthiuron 18% SC",
+"ingredients": [
+"Pyriproxyfen",
+"Dinotefuran",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whitefly, Jassids",
+"text": "Cotton Whitefly, Jassids, Thrips and Aphids 48 + 30 + 108 600 500 48",
+"dose": null,
+"page": 84,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Sedaxane 2.2% w/w + Fludioxonil 2.2% w/w + Thiamethoxam 22.8%w/w FS",
+"ingredients": [
+"Sedaxane",
+"Fludioxonil",
+"Thiamethoxam"
+],
+"category": "fungicide",
+"target": "Aphid",
+"text": "Cotton Aphid, Jassids, Whitefly, 1.25 (Sedaxane- 0.1+ Fludioxonil- 0.1+ 4.0",
+"dose": null,
+"page": 84,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Azadirachtin 0.15% EC w/w Min. Neem Seed Kernel Based",
+"ingredients": [
+"Azadirachtin"
+],
+"category": "bio_insecticide",
+"target": "White fly, Bollworms -",
+"text": "Cotton White fly, Bollworms - 2500-5000 500-1000 05",
+"dose": null,
+"page": 2,
+"source_file": "mup_bio_insecticides.pdf"
+},
+{
+"product": "Azadirachtin 00.03% EC Min. Neem Oil Based",
+"ingredients": [
+"Azadirachtin"
+],
+"category": "bio_insecticide",
+"target": "Aphids, Jassids, Whitefly",
+"text": "Cotton Aphids, Jassids, Whitefly, Bollworms - 2500-5000 500-1000 07",
+"dose": null,
+"page": 3,
+"source_file": "mup_bio_insecticides.pdf"
+},
+{
+"product": "Azadirachtin 00.03% EC Min. Neem Oil Based",
+"ingredients": [
+"Azadirachtin"
+],
+"category": "bio_insecticide",
+"target": "Whitefly, Leaf hoppers",
+"text": "Cotton Whitefly, Leaf hoppers, Helicoverpa armigera , Aphids - 375.0 750 05",
+"dose": null,
+"page": 3,
+"source_file": "mup_bio_insecticides.pdf"
+}
+],
+"thrips_damage": [
+{
+"product": "Acetamiprid 25% + Bifenthrin 25 % WG",
+"ingredients": [
+"Acetamiprid",
+"Bifenthrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassid, aphids, thrips, whiteflies, Pectinophora gossypiella, Helicoverpa armigera,  Earias vitella",
+"dose": null,
+"page": 3,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Broflanilide 20% SC",
+"ingredients": [
+"Broflanilide"
+],
+"category": "insecticide",
+"target": "Thrips & Jassids",
+"text": "Cotton Thrips & Jassids 25 125 500 10",
+"dose": {
+"ai_g_per_ha": "25",
+"product_per_ha": "125",
+"water_l_per_ha": "500",
+"waiting_days": "10"
+},
+"page": 8,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Buprofezin 25 % SC",
+"ingredients": [
+"Buprofezin"
+],
+"category": "insecticide",
+"target": "Whitefly Aphids, Jassids",
+"text": "Cotton Whitefly Aphids, Jassids, Thrips 250.0 1000 500 – 750 20 Chilies Yellow Mite 75.0-150.0 300-600 500 – 750 05",
+"dose": null,
+"page": 10,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Carbosulfan 25% EC",
+"ingredients": [
+"Carbosulfan"
+],
+"category": "insecticide",
+"target": "Aphid, Thrips",
+"text": "Cotton Aphid, Thrips 312.5 1250 500 70",
+"dose": {
+"ai_g_per_ha": "312.5",
+"product_per_ha": "1250",
+"water_l_per_ha": "500",
+"waiting_days": "70"
+},
+"page": 11,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Carbosulfan 25 % DS",
+"ingredients": [
+"Carbosulfan"
+],
+"category": "insecticide",
+"target": "Jassid, Aphids, Thrips",
+"text": "Cotton Jassid, Aphids, Thrips 15 gm/kg seed 60 gm/kg seed Not required -",
+"dose": null,
+"page": 11,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Chlorfenapyr 240 g/L SC",
+"ingredients": [
+"Chlorfenapyr"
+],
+"category": "insecticide",
+"target": "Spodoptera litura and",
+"text": "Cotton Spodoptera litura and Thrips 75-102 312.5-425 500 48",
+"dose": null,
+"page": 15,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Clothianidin 50 % WDG",
+"ingredients": [
+"Clothianidin"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids 15 – 20 30 – 40 500 20 Whitefly 20 – 25 40 – 50 500 20 Cotton (Soil drench) Jassids, Aphids, Thrips, Whitefly 100 – 125 200 – 250 1000 76",
+"dose": {
+"ai_g_per_ha": "15–20",
+"product_per_ha": "30–40",
+"water_l_per_ha": "500",
+"waiting_days": "20"
+},
+"page": 17,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Cyantraniliprole 10.26 % OD",
+"ingredients": [
+"Cyantraniliprole"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Whitefly- Bemisia tabaci Aphids- Aphis gossypii Thrips- Thrips tabaci Tobacco caterpillar- Spodoptera litura Bollworms- Helicoverpa armigera & Earias vitella 90 900 500 7",
+"dose": null,
+"page": 19,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Cypermethrin 25 % EC",
+"ingredients": [
+"Cypermethrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Bollworms 40 – 70 160 – 280 400 – 800 - Jassids, Thrips 20 – 30 80 – 120 200 – 300 -",
+"dose": null,
+"page": 21,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 47.80 % SC",
+"ingredients": [
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whiteflies, Aphids, Thrips",
+"text": "Cotton Whiteflies, Aphids, Thrips, Jassids 250 500 500 41",
+"dose": null,
+"page": 23,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 50 % WP",
+"ingredients": [
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whiteflies, Aphids, Thrips",
+"text": "Cotton Whiteflies, Aphids, Thrips, Jassids 300 600 500 – 1000 21",
+"dose": null,
+"page": 23,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 50 % WP",
+"ingredients": [
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whiteflies, Aphids, Thrips",
+"text": "Cotton Whiteflies, Aphids, Thrips, Jassids 239 500 500 30",
+"dose": null,
+"page": 24,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Dimethoate 30 % EC",
+"ingredients": [
+"Dimethoate"
+],
+"category": "insecticide",
+"target": "Aphis, Jassids, Thrips",
+"text": "Cotton  Aphis, Jassids, Thrips  200 660 500 - 1000 24 Grey weevil  300 1000",
+"dose": {
+"ai_g_per_ha": "200",
+"product_per_ha": "660",
+"water_l_per_ha": "500-1000",
+"waiting_days": "24"
+},
+"page": 24,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Dinotefuran 20 % SG",
+"ingredients": [
+"Dinotefuran"
+],
+"category": "insecticide",
+"target": "Whitefly, Jassids, Aphids &",
+"text": "Cotton Whitefly, Jassids, Aphids & Thrips 25 – 30 125 – 150 500 15",
+"dose": null,
+"page": 25,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fenvalerate 20 % EC",
+"ingredients": [
+"Fenvalerate"
+],
+"category": "insecticide",
+"target": "Boll worm",
+"text": "Cotton Boll worm 75 -100 375 – 500 700 – 900 07 Aphids, Jassids, Thrips 25 -40 125 – 200 250 – 400 07",
+"dose": {
+"ai_g_per_ha": "75-100",
+"product_per_ha": "375–500",
+"water_l_per_ha": "700–900",
+"waiting_days": "07"
+},
+"page": 29,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 05 % SC",
+"ingredients": [
+"Fipronil"
+],
+"category": "insecticide",
+"target": "Aphid, Jassid, Thrips, White fly",
+"text": "Cotton Aphid, Jassid, Thrips, White fly   75 – 100 1500 –2000 500 06 Boll worms 100 2000 500 07",
+"dose": {
+"ai_g_per_ha": "75–100",
+"product_per_ha": "1500–2000",
+"water_l_per_ha": "500",
+"waiting_days": "06"
+},
+"page": 30,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 18.87 % w/w SC",
+"ingredients": [
+"Fipronil"
+],
+"category": "insecticide",
+"target": "Thrips",
+"text": "Cotton Thrips 75 375 375 – 500 21",
+"dose": {
+"ai_g_per_ha": "75",
+"product_per_ha": "375",
+"water_l_per_ha": "375–500",
+"waiting_days": "21"
+},
+"page": 30,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 80 % WG",
+"ingredients": [
+"Fipronil"
+],
+"category": "insecticide",
+"target": "Thrips (Thrips tabaci)",
+"text": "Cotton Thrips (Thrips tabaci) 60 75 375-500 14",
+"dose": {
+"ai_g_per_ha": "60",
+"product_per_ha": "75",
+"water_l_per_ha": "375-500",
+"waiting_days": "14"
+},
+"page": 31,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Flonicamid 50 % WG",
+"ingredients": [
+"Flonicamid"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids, Thrips &",
+"text": "Cotton Aphids, Jassids, Thrips & Whiteflies 75 150 500 25",
+"dose": null,
+"page": 31,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 70 % WG",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Jassids, Aphids, Thrips",
+"text": "Cotton Jassids, Aphids, Thrips 21 – 24.5 30 – 35 375 – 500    07",
+"dose": {
+"ai_g_per_ha": "21–24.5",
+"product_per_ha": "30–35",
+"water_l_per_ha": "375–500",
+"waiting_days": "07"
+},
+"page": 35,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 48 % FS (dosage per 100 kg of seeds)",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphids, Whitefly, Jassids, Thrips",
+"text": "Cotton Aphids, Whitefly, Jassids, Thrips 300 - 540 500 - 900 - NR",
+"dose": null,
+"page": 35,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 70 % WS",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphids, Whitefly, Jassids",
+"text": "Cotton Aphids, Whitefly, Jassids, Thrips 350 - 700 500 - 1000 - NR",
+"dose": null,
+"page": 35,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 30.50 % m/m SC",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids, Thrips",
+"text": "Cotton Aphid, Jassids, Thrips 21 - 26.25 60 - 75 500 - 750 26",
+"dose": {
+"ai_g_per_ha": "21-26.25",
+"product_per_ha": "60-75",
+"water_l_per_ha": "500-750",
+"waiting_days": "26"
+},
+"page": 36,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 17.80 % SL",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Whitefly, Jassid",
+"text": "Cotton Aphid, Whitefly, Jassid, Thrips 20 - 25 100 - 125 500 - 700 40",
+"dose": null,
+"page": 36,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Imidacloprid 17.1 % w/w SL",
+"ingredients": [
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Whitefly, Jassids",
+"text": "Cotton Aphid, Whitefly, Jassids, Thrips 50 250 500 50",
+"dose": null,
+"page": 37,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Isocycloseram 9.2% W/W Dc (10% W/V) DC",
+"ingredients": [
+"Isocycloseram"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids 20 200 500 37 Thrips and Ball worm 60 600",
+"dose": null,
+"page": 38,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Lambda-cyhalothrin 02.50 % EC",
+"ingredients": [
+"Lambda-cyhalothrin"
+],
+"category": "insecticide",
+"target": "Bollworms, Jassids, Thrips",
+"text": "Cotton Bollworms, Jassids, Thrips 15 – 25 600 – 1000 400 – 600 21",
+"dose": {
+"ai_g_per_ha": "15–25",
+"product_per_ha": "600–1000",
+"water_l_per_ha": "400–600",
+"waiting_days": "21"
+},
+"page": 38,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Lambda-cyhalothrin 05 % EC",
+"ingredients": [
+"Lambda-cyhalothrin"
+],
+"category": "insecticide",
+"target": "Bollworms, Jassids, Thrips",
+"text": "Cotton Bollworms, Jassids, Thrips 15 – 25 300 – 500 400 – 600 21",
+"dose": {
+"ai_g_per_ha": "15–25",
+"product_per_ha": "300–500",
+"water_l_per_ha": "400–600",
+"waiting_days": "21"
+},
+"page": 38,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Monocrotophos 15 % SG",
+"ingredients": [
+"Monocrotophos"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids, Thrips",
+"text": "Cotton Aphids, Jassids, Thrips, Whiteflies 200 1333 500 – 1000 58",
+"dose": null,
+"page": 41,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Profenofos 50 % EC",
+"ingredients": [
+"Profenofos"
+],
+"category": "insecticide",
+"target": "Bollworm",
+"text": "Cotton Bollworm 750 – 1000  1500 – 2000 500 – 1000 15 Jassids, Aphids, Thrips, Whiteflies 500 1000 500 – 1000 15",
+"dose": {
+"ai_g_per_ha": "750–1000",
+"product_per_ha": "1500–2000",
+"water_l_per_ha": "500–1000",
+"waiting_days": "15"
+},
+"page": 43,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 10% EW",
+"ingredients": [
+"Pyriproxyfen"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Whitefly (Bemisia tabaci), Jassid (Amrasca biguttula) and thrips (Thrips tabaci) 100-125 1000-2500 500 38",
+"dose": null,
+"page": 44,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Quinalphos 01.50 % DP",
+"ingredients": [
+"Quinalphos"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids",
+"text": "Cotton Aphid, Jassids, Thrips 300 20000 From square formation onwards Bollworms 450 30000 From square formation onwards Ground nut Thrips, Jassids 350 23300 - 30 Red hairy caterpillar 375 25000 - 30",
+"dose": null,
+"page": 46,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Spinetoram 11.70 % SC",
+"ingredients": [
+"Spinetoram"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips 50 420 500 – 1000 30",
+"dose": null,
+"page": 46,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Spirotetramat 15.31 % w/w OD",
+"ingredients": [
+"Spirotetramat"
+],
+"category": "insecticide",
+"target": "Aphids, Whiteflies and",
+"text": "Cotton Aphids, Whiteflies and Thrips 105 700 500 52",
+"dose": null,
+"page": 48,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Thiacloprid 21.70 % SC",
+"ingredients": [
+"Thiacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Thrips, Jassid",
+"text": "Cotton Aphid, Thrips, Jassid     24 – 30 100 – 125 500 52 Whitefly 120-144 500 – 600 500 52",
+"dose": {
+"ai_g_per_ha": "24–30",
+"product_per_ha": "100–125",
+"water_l_per_ha": "500",
+"waiting_days": "52"
+},
+"page": 49,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Shoofly 2.4 g a i/kg",
+"ingredients": [
+"Shoofly"
+],
+"category": "insecticide",
+"target": "Aphids Jassids White fly and",
+"text": "Cotton Aphids Jassids White fly and Thrips 2.4 - 3 g a i/kg seed 8-10 ml/kg seed 10-15 ml/kg seed",
+"dose": null,
+"page": 51,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Shoot fly 2.4 g ai/kg seed 8 ml/kg seed 10-12 ml/kg seed",
+"ingredients": [
+"Shoot fly"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids",
+"text": "Cotton Aphids, Jassids, Whitefly & Thrips 2.4 - 3g ai/kg seed 8-10 ml/kg seed 10-15 ml/kg seed",
+"dose": null,
+"page": 51,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Thiamethoxam 75 % w/w SG",
+"ingredients": [
+"Thiamethoxam"
+],
+"category": "insecticide",
+"target": "Jassids & Thrips",
+"text": "Cotton Jassids & Thrips 94 125 50 – 100 ml/plant 10 9",
+"dose": null,
+"page": 52,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Thiamethoxam 25 % WG",
+"ingredients": [
+"Thiamethoxam"
+],
+"category": "insecticide",
+"target": "Jassid, Aphid, Thrips",
+"text": "Cotton Jassid, Aphid, Thrips 25 100 500 – 750 21 Whitefly 50 200 500 – 750 21",
+"dose": {
+"ai_g_per_ha": "25",
+"product_per_ha": "100",
+"water_l_per_ha": "500–750",
+"waiting_days": "21"
+},
+"page": 52,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Tolfenpyrad 15 % EC",
+"ingredients": [
+"Tolfenpyrad"
+],
+"category": "insecticide",
+"target": "Aphids, Jassid s, Thrips",
+"text": "Cotton Aphids, Jassid s, Thrips, Whitefly 150 1000 500 26",
+"dose": null,
+"page": 53,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 50 % + Bifenthrin 10 % WDG",
+"ingredients": [
+"Acephate",
+"Bifenthrin"
+],
+"category": "insecticide",
+"target": "Leaf hopper",
+"text": "Cotton Leaf hopper, Thrips, Bollworms 400 + 80. 800 500 – 750  20",
+"dose": null,
+"page": 54,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 45 % + Cypermethrin 5 % DF",
+"ingredients": [
+"Acephate",
+"Cypermethrin"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids",
+"text": "Cotton Aphid, Jassids, Thrips & White fly. 425 850 500 – 600  22",
+"dose": null,
+"page": 54,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 50 % + Imidacloprid 01.80 % SP",
+"ingredients": [
+"Acephate",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Aphid, Jassids",
+"text": "Cotton Aphid, Jassids, Thrips, Whitefly, Bollworms 518 1000 500 40",
+"dose": null,
+"page": 55,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acephate 50 % + Imidacloprid 5 % WG",
+"ingredients": [
+"Acephate",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids, Aphids, Thrips, White fly, Bollworms (Pectinophora gossypiella, Helicoverpa",
+"dose": null,
+"page": 55,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Acetamiprid 01.10 % + Cypermethrin 05.50 % EC",
+"ingredients": [
+"Acetamiprid",
+"Cypermethrin"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids",
+"text": "Cotton Aphids, Jassids, Thrips, Bollworms 10 + 50 1000 400 – 1000 30",
+"dose": null,
+"page": 57,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Bifenthrin 8% + Clothianidin 10% SC",
+"ingredients": [
+"Bifenthrin",
+"Clothianidin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Grey weevil, mealy bug, jassids, whitefly, aphids and thrips 80+100 1000 1000 73",
+"dose": null,
+"page": 58,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Bifenthrin 25% + Thiamethoxam 25% WG",
+"ingredients": [
+"Bifenthrin",
+"Thiamethoxam"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassids, Aphids, Thrips White fly, American Bollworm, Pink Bollworm, Spotted Bollworm.",
+"dose": null,
+"page": 59,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Buprofezin 15 % + Acephate 35 % w/w WP",
+"ingredients": [
+"Buprofezin",
+"Acephate"
+],
+"category": "insecticide",
+"target": "Jassids",
+"text": "Cotton Jassids, Thrips & White fly 187.5 + 437.5 1250 500 48",
+"dose": null,
+"page": 59,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Buprofezin 20 % + Acephate 50 % w/w WP",
+"ingredients": [
+"Buprofezin",
+"Acephate"
+],
+"category": "insecticide",
+"target": "Thrips, Jassids",
+"text": "Cotton Thrips, Jassids, Mealy bug 250 + 625 1250 500 15",
+"dose": null,
+"page": 59,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Buprofezin 22. 0% + Fipronil 3 % SC",
+"ingredients": [
+"Buprofezin",
+"Fipronil"
+],
+"category": "insecticide",
+"target": "Mealy bugs",
+"text": "Cotton Mealy bugs & Thrips 220+30 1000 500 17",
+"dose": null,
+"page": 60,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Chlorantraniliprole 12% + Fipronil 30% GR",
+"ingredients": [
+"Chlorantraniliprole",
+"Fipronil"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips (Thrips tabaci), Aphids (Aphis gosypii), American bollworm (Helicoverpa armigera), Pink",
+"dose": null,
+"page": 62,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Chlorpyrifos 50 % + Cypermethrin 05 % EC",
+"ingredients": [
+"Chlorpyrifos",
+"Cypermethrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphid, Jassids, Thrips,Whitefly, Spodoptera litura, Spotted bollworm, Pink bollworm, American bollworm 500 + 50 1000",
+"dose": null,
+"page": 65,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Clothianidin 3.5%+Pyriproxyfen 8% SE",
+"ingredients": [
+"Clothianidin",
+"Pyriproxyfen"
+],
+"category": "insecticide",
+"target": "Whitefly, Jassid",
+"text": "Cotton Whitefly, Jassid, Thrips and Aphids 44+100 – 52.5+120 1250-1500 500 60",
+"dose": null,
+"page": 66,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Cyantraniliprole 7.3% w/w + Diafenthiuron 36.4% w/w SC",
+"ingredients": [
+"Cyantraniliprole",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassids, Whitefly, Thrips, Aphids, Pink bollworm 300 (50 + 250) 625 500 29",
+"dose": null,
+"page": 66,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Cypermethrin 10 % + Indoxacarb 10 % w/w SC",
+"ingredients": [
+"Cypermethrin",
+"Indoxacarb"
+],
+"category": "insecticide",
+"target": "Jassids, Thrips",
+"text": "Cotton Jassids, Thrips, Bollworms 50 +50 500 400 – 1000 07",
+"dose": null,
+"page": 67,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 40.1 % + Acetamiprid 3.9 % w/w WP",
+"ingredients": [
+"Diafenthiuron",
+"Acetamiprid"
+],
+"category": "insecticide",
+"target": "Thrips, Mites and",
+"text": "Cotton Thrips, Mites and Whitefly (200.5 + 19.5 – 500 - 600 500 21",
+"dose": null,
+"page": 67,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 47 % + Bifenthrin 9.4 % w/w SC",
+"ingredients": [
+"Diafenthiuron",
+"Bifenthrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips (Thrips tabaci), Leaf hopper (Amrasca devastans), Whitefly (Bemisia tabaci), Aphid (Aphis gossypii) 293.75 + 58.7 625 500 30",
+"dose": null,
+"page": 68,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Diafenthiuron 48 % + Dinotefuran 8% WG",
+"ingredients": [
+"Diafenthiuron",
+"Dinotefuran"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips (Thrips palmi), Jassids (Amrasca bigutulla bigutulla), Whiteflies (Bemisia tabaci), Mites (Tetranychus urticae) 300 + 50 625 500 43",
+"dose": null,
+"page": 68,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Dinotefuran 4 % + Acephate 50% w/w/ SG",
+"ingredients": [
+"Dinotefuran",
+"Acephate"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids, Jassids, Thrips & White flies. 22 + 275 880 500 10",
+"dose": null,
+"page": 69,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Emamectin Benzoate 1.1% + Diafenthiuron 30 % SC",
+"ingredients": [
+"Emamectin Benzoate",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids , Jassids, thrips, whitefly & Pink Bollworm 11 + 300 1000 500 38",
+"dose": null,
+"page": 70,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Emamectin Benzoate 1.5% + Profenofos 35% w/w WDG",
+"ingredients": [
+"Emamectin Benzoate",
+"Profenofos"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Whiteflies, Jassids, Thrips, Aphids and Pink Boll Worm 10.5 + 245 700 500 15",
+"dose": null,
+"page": 71,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 5% + Buprofezin 20% SC",
+"ingredients": [
+"Fipronil",
+"Buprofezin"
+],
+"category": "insecticide",
+"target": "Jassids, Thrips. Aphid",
+"text": "Cotton Jassids, Thrips. Aphid 50+200 1000 500 6",
+"dose": null,
+"page": 72,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 10% + Diafenthiuron 30% w/w WG",
+"ingredients": [
+"Fipronil",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Jassids (Amrasca bigutulla bigutulla), thrips (Thrips tabaci), Pink bollworm (Pectinophora gossipiella) 75 + 225 750 500 21",
+"dose": null,
+"page": 73,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "FIPRONIL 12.5% + LAMBDA-CYHALOTHRIN 5% ZC",
+"ingredients": [
+"FIPRONIL",
+"LAMBDA-CYHALOTHRIN"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips, Leaf hoppers, Aphids & Pink bollworm 50 + 20 400 500 35",
+"dose": null,
+"page": 73,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 15% + Imidacloprid 5% w/v SC",
+"ingredients": [
+"Fipronil",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids, Jassids, Thrips 75 + 25 500 500 6 Pink bollworm 90 + 30 600",
+"dose": null,
+"page": 75,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 40 % + Imidacloprid 40 % WG",
+"ingredients": [
+"Fipronil",
+"Imidacloprid"
+],
+"category": "insecticide",
+"target": "Jassids and Thrips",
+"text": "Cotton Jassids and Thrips 50 + 50 125 500 36",
+"dose": null,
+"page": 75,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Fipronil 15% + Flonicamid 15% WDG",
+"ingredients": [
+"Fipronil",
+"Flonicamid"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphid, Jassid, thrips, whitefly, mealy bug and bollworm 60 + 60 400 500 33",
+"dose": null,
+"page": 76,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Flonicamid 11.7% + Diafenthiuron 36% WG",
+"ingredients": [
+"Flonicamid",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Aphids, Jassids, Thrips",
+"text": "Cotton Aphids, Jassids, Thrips & White fly 75 + 30 375 500 35",
+"dose": null,
+"page": 76,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Nitenpyram 15.0 % + Fipronil 20.0% w/w WP",
+"ingredients": [
+"Nitenpyram",
+"Fipronil"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Thrips (Thrips tabaci) and Leaf hoppers (Amrasca biguttula biguttula) 140 400 500 70",
+"dose": null,
+"page": 79,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Profenofos 50% + Fenpropathrin 5% EC",
+"ingredients": [
+"Profenofos",
+"Fenpropathrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Pink Bollworm (Pectinophora gossipiella), Thrips (Thrips tabaci), Aphids (Aphis gossypii), Jassids (Amrasca biguttula) and Whitefly",
+"dose": null,
+"page": 82,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Profenofos 40% (w/w) + Lambda Cyhalothrin 1.5% (w/w) EC",
+"ingredients": [
+"Profenofos",
+"Lambda Cyhalothrin"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Aphids, thrips, Leafhopper, Whitefly, Bollworm 400 + 15 1000 500-1000 15",
+"dose": null,
+"page": 82,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 05 % + Diafenthiuron 25 % SE",
+"ingredients": [
+"Pyriproxyfen",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Whitefly (Bemisia tabaci), Thrips (Thrips tabaci), Jassid (Amrasca biguttula biguttula), Aphid (Aphis gossypi) 50 + 250-",
+"dose": null,
+"page": 84,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Pyriproxyfen 8% + Dinotefuran 5% + Diafenthiuron 18% SC",
+"ingredients": [
+"Pyriproxyfen",
+"Dinotefuran",
+"Diafenthiuron"
+],
+"category": "insecticide",
+"target": "Whitefly, Jassids",
+"text": "Cotton Whitefly, Jassids, Thrips and Aphids 48 + 30 + 108 600 500 48",
+"dose": null,
+"page": 84,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Spiropidon 30% w/w + Acetamiprid 24% w/w WG",
+"ingredients": [
+"Spiropidon",
+"Acetamiprid"
+],
+"category": "insecticide",
+"target": "",
+"text": "Cotton Mealy bugs (Phenococcus solenopsis, Thrips (Thips tabaci), Jassids (Amrasca devastans), 108 (Spiropidion 60 + Acetamiprid 48) –",
+"dose": null,
+"page": 85,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "Thiamethoxam 12.60 % + Lambda-cyhalothrin 09.50 % ZC",
+"ingredients": [
+"Thiamethoxam",
+"Lambda-cyhalothrin"
+],
+"category": "insecticide",
+"target": "Jassids, Aphids, Thrips",
+"text": "Cotton Jassids, Aphids, Thrips, Bollworms 44 200 500 26",
+"dose": null,
+"page": 86,
+"source_file": "mup_insecticides.pdf"
+},
+{
+"product": "TOLFENPYRAD 15% + BIFENTHRIN 7.5% SE",
+"ingredients": [
+"TOLFENPYRAD",
+"BIFENTHRIN"
+],
+"category": "insecticide",
+"target": "Leaf hoppers, Aphids",
+"text": "Cotton Leaf hoppers, Aphids, Thrips, Pink bollworm 112.50 + 56.25 750 500 54 Transplanted",
+"dose": null,
+"page": 87,
+"source_file": "mup_insecticides.pdf"
+}
+],
+"bacterial_blight": [
+{
+"product": "Carboxin 75% WP",
+"ingredients": [
+"Carboxin"
+],
+"category": "fungicide",
+"target": "Angular Leaf spot",
+"text": "Cotton Angular Leaf spot 1.5 - 1.875 gm/ kg seed 2-2.5 gm/ kg seed N/A Only one time seed treatment",
+"dose": null,
+"page": 7,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Pyriofenone 18.0% w/v SC",
+"ingredients": [
+"Pyriofenone"
+],
+"category": "fungicide",
+"target": "Seedling blight",
+"text": "Cotton  Seedling blight, angular leaf spot or black arm disease Seed treatment: seed born infection can be",
+"dose": null,
+"page": 32,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Carboxin37.5%+ Thiram37.5%WS",
+"ingredients": [
+"Carboxin",
+"Thiram"
+],
+"category": "fungicide",
+"target": "Root rot",
+"text": "Cotton Root rot, Bacterial bight 2.5gm/Kg seed 3.5gm/Kg seed 10 ml/kg (To make slurry)",
+"dose": null,
+"page": 58,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "fluorescens 0.5% WP",
+"ingredients": [
+"fluorescens"
+],
+"category": "bio_fungicide",
+"target": "Bacterial Leaf blight -",
+"text": "Cotton Bacterial Leaf blight - 10 g/kg of seeds Seed treatment- Mix required quantity of the seeds with the required quantity of Pseudomonas fluorescens WP and",
+"dose": null,
+"page": 7,
+"source_file": "mup_bio_fungicides.pdf"
+}
+],
+"grey_mildew": [
+{
+"product": "Kresoxim-methyl 44.3% SC",
+"ingredients": [
+"Kresoxim-methyl"
+],
+"category": "fungicide",
+"target": "Leaf spot, Grey",
+"text": "Cotton Leaf spot, Grey mildew 250 500 500 26",
+"dose": null,
+"page": 17,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Metiram 70%WG",
+"ingredients": [
+"Metiram"
+],
+"category": "fungicide",
+"target": "",
+"text": "Cotton Alternaria leaf spot, Grey Mildew 875-1050 1250-1500 500 27",
+"dose": null,
+"page": 21,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Thiophanate Methyl 70%WP",
+"ingredients": [
+"Thiophanate Methyl"
+],
+"category": "fungicide",
+"target": "",
+"text": "Cotton Alternaria Leaf spot and Grey Mildew 525-700 750- 1000",
+"dose": null,
+"page": 40,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Azoxystrobin 18.2% w/w + Cyproconazole 7.3% w/w SC",
+"ingredients": [
+"Azoxystrobin",
+"Cyproconazole"
+],
+"category": "fungicide",
+"target": "",
+"text": "Cotton Leaf spots, Grey Mildew 0.28 % w/w 1 % 500 68",
+"dose": null,
+"page": 46,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Azoxystrobin 18.2% + Difenoconazole 11.4% w/w SC",
+"ingredients": [
+"Azoxystrobin",
+"Difenoconazole"
+],
+"category": "fungicide",
+"target": "Leaf spot and Grey",
+"text": "Cotton Leaf spot and Grey mildew 0.03% or 0.3 g/l 0.1% or 1 ml / Litre water 500 12",
+"dose": null,
+"page": 47,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Propiconazole 13.9% w/w + Difenconazole 13.9 % w/w EC",
+"ingredients": [
+"Propiconazole",
+"Difenconazole"
+],
+"category": "fungicide",
+"target": "Leaf spots, Grey",
+"text": "Cotton Leaf spots, Grey Mildew 105 350 500 35",
+"dose": null,
+"page": 53,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Carbendazim 12%+ Mancozeb 63% WP",
+"ingredients": [
+"Carbendazim",
+"Mancozeb"
+],
+"category": "fungicide",
+"target": "Alternaria leaf spot",
+"text": "Cotton Alternaria leaf spot & Grey mildew 180+945 1500 500 71",
+"dose": null,
+"page": 55,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Mefentrifluconazole 200g/l + Pyraclostrobin 200g/l SC",
+"ingredients": [
+"Mefentrifluconazole",
+"Pyraclostrobin"
+],
+"category": "fungicide",
+"target": "Grey Mildew",
+"text": "Cotton Grey Mildew 160-200  400-500 ml 500  38",
+"dose": {
+"ai_g_per_ha": "160-200",
+"product_per_ha": "400-500",
+"water_l_per_ha": "500",
+"waiting_days": "38"
+},
+"page": 73,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Picoxystrobin 7.05% + Propiconazole 11.71% SC",
+"ingredients": [
+"Picoxystrobin",
+"Propiconazole"
+],
+"category": "fungicide",
+"target": "Alternaria leaf spot",
+"text": "Cotton Alternaria leaf spot (Alternaria sp.) Grey mildew (Ramularia areola) 200 1000 500 61",
+"dose": null,
+"page": 79,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Pydiflumetofen 13.6%w/w + Propiconazole 11.4% w/w SE",
+"ingredients": [
+"Pydiflumetofen",
+"Propiconazole"
+],
+"category": "fungicide",
+"target": "Leaf spot, Boll Rot",
+"text": "Cotton Leaf spot, Boll Rot complex, Grey mildew 165 (90+75) 600 500 30",
+"dose": null,
+"page": 81,
+"source_file": "mup_fungicides.pdf"
+}
+],
+"alternaria_leaf_spot": [
+{
+"product": "Metiram 70%WG",
+"ingredients": [
+"Metiram"
+],
+"category": "fungicide",
+"target": "",
+"text": "Cotton Alternaria leaf spot, Grey Mildew 875-1050 1250-1500 500 27",
+"dose": null,
+"page": 21,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Propiconazole 25% EC",
+"ingredients": [
+"Propiconazole"
+],
+"category": "fungicide",
+"target": "Alternaria leaf",
+"text": "Cotton Alternaria leaf spot 125gm 500gm 500 23",
+"dose": null,
+"page": 25,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Propineb 70%WP",
+"ingredients": [
+"Propineb"
+],
+"category": "fungicide",
+"target": "Alternaria leaf",
+"text": "Cotton Alternaria leaf spot 875-1050 1250-1500 500Ltr./ha 27",
+"dose": null,
+"page": 26,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Pyraclostrobin 20% WG",
+"ingredients": [
+"Pyraclostrobin"
+],
+"category": "fungicide",
+"target": "Alternaria Leaf",
+"text": "Cotton Alternaria Leaf blight 100 500 500 14",
+"dose": null,
+"page": 26,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Thiophanate Methyl 70%WP",
+"ingredients": [
+"Thiophanate Methyl"
+],
+"category": "fungicide",
+"target": "",
+"text": "Cotton Alternaria Leaf spot and Grey Mildew 525-700 750- 1000",
+"dose": null,
+"page": 40,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Carbendazim 12%+ Mancozeb 63% WP",
+"ingredients": [
+"Carbendazim",
+"Mancozeb"
+],
+"category": "fungicide",
+"target": "Alternaria leaf spot",
+"text": "Cotton Alternaria leaf spot & Grey mildew 180+945 1500 500 71",
+"dose": null,
+"page": 55,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Fluxapyroxad 167 g/l + Pyraclostrobin 333 g/l SC",
+"ingredients": [
+"Fluxapyroxad",
+"Pyraclostrobin"
+],
+"category": "fungicide",
+"target": "Alternaria leaf",
+"text": "Cotton Alternaria leaf 150 300 500 27",
+"dose": {
+"ai_g_per_ha": "150",
+"product_per_ha": "300",
+"water_l_per_ha": "500",
+"waiting_days": "27"
+},
+"page": 65,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Metiram 55% + Pyraclostrobin 5% WG",
+"ingredients": [
+"Metiram",
+"Pyraclostrobin"
+],
+"category": "fungicide",
+"target": "Alternaria leaf spot",
+"text": "Cotton Alternaria leaf spot 900-1050 1500-1750 500 45",
+"dose": {
+"ai_g_per_ha": "900-1050",
+"product_per_ha": "1500-1750",
+"water_l_per_ha": "500",
+"waiting_days": "45"
+},
+"page": 75,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Picoxystrobin 7.05% + Propiconazole 11.71% SC",
+"ingredients": [
+"Picoxystrobin",
+"Propiconazole"
+],
+"category": "fungicide",
+"target": "Alternaria leaf spot",
+"text": "Cotton Alternaria leaf spot (Alternaria sp.) Grey mildew (Ramularia areola) 200 1000 500 61",
+"dose": null,
+"page": 79,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Tebuconazole 50% + Trifloxystrobin 25% WG",
+"ingredients": [
+"Tebuconazole",
+"Trifloxystrobin"
+],
+"category": "fungicide",
+"target": "Alternaria leaf spot",
+"text": "Cotton Alternaria leaf spot 150+75 300 500 28",
+"dose": null,
+"page": 87,
+"source_file": "mup_fungicides.pdf"
+}
+],
+"root_rot": [
+{
+"product": "Tetraconazole 11.6% w/w (12.5% w/v) SL",
+"ingredients": [
+"Tetraconazole"
+],
+"category": "fungicide",
+"target": "Root rot",
+"text": "Cotton Root rot (Rhizoctonia solani) 15 120 Sufficient to coat the seed uniformly NA (Seed dresser)",
+"dose": null,
+"page": 39,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Carboxin37.5%+ Thiram37.5%WS",
+"ingredients": [
+"Carboxin",
+"Thiram"
+],
+"category": "fungicide",
+"target": "Root rot",
+"text": "Cotton Root rot, Bacterial bight 2.5gm/Kg seed 3.5gm/Kg seed 10 ml/kg (To make slurry)",
+"dose": null,
+"page": 58,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Ipconazole 2.35% + Metalaxyl 1.88% w/w ME",
+"ingredients": [
+"Ipconazole",
+"Metalaxyl"
+],
+"category": "fungicide",
+"target": "Root rot, Fusarium",
+"text": "Cotton Root rot, Fusarium wilt & Charcoal rot 0.5 + 0.4 20.0 NA This is used as seed treatm",
+"dose": null,
+"page": 68,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Sedaxane 2.5% w/v + Fludioxonil 2.5% w/v + Thiamethoxam 26.25% w/v FS",
+"ingredients": [
+"Sedaxane",
+"Fludioxonil",
+"Thiamethoxam"
+],
+"category": "fungicide",
+"target": "Fungal wilt",
+"text": "Cotton Fungal wilt, Root rot 1.25 (0.1 + 0.1 + 1.05) 4.0 10 -",
+"dose": null,
+"page": 84,
+"source_file": "mup_fungicides.pdf"
+}
+],
+"fusarium_wilt": [
+{
+"product": "Ipconazole 2.35% + Metalaxyl 1.88% w/w ME",
+"ingredients": [
+"Ipconazole",
+"Metalaxyl"
+],
+"category": "fungicide",
+"target": "Root rot, Fusarium",
+"text": "Cotton Root rot, Fusarium wilt & Charcoal rot 0.5 + 0.4 20.0 NA This is used as seed treatm",
+"dose": null,
+"page": 68,
+"source_file": "mup_fungicides.pdf"
+},
+{
+"product": "Sedaxane 2.5% w/v + Fludioxonil 2.5% w/v + Thiamethoxam 26.25% w/v FS",
+"ingredients": [
+"Sedaxane",
+"Fludioxonil",
+"Thiamethoxam"
+],
+"category": "fungicide",
+"target": "Fungal wilt",
+"text": "Cotton Fungal wilt, Root rot 1.25 (0.1 + 0.1 + 1.05) 4.0 10 -",
+"dose": null,
+"page": 84,
+"source_file": "mup_fungicides.pdf"
+}
+]
+}
+}

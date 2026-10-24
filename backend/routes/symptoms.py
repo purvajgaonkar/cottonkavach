@@ -7,8 +7,8 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from database.db import get_db
-from models.models import Scan, SymptomCheck, User
-from services import symptom_check, symptom_extract
+from models.models import ExpertQuery, Scan, SymptomCheck, User
+from services import second_opinion, symptom_check, symptom_extract
 
 router = APIRouter(prefix="/api/symptoms", tags=["symptoms"])
 
@@ -38,8 +38,11 @@ def check(user_id: str, payload: CheckIn, db: Session = Depends(get_db)):
     """One step of a symptom check: the ranking so far and the next question."""
     if not db.query(User).filter(User.id == user_id).first():
         raise HTTPException(status_code=404, detail="Farmer not found. Verify OTP first.")
-    if payload.scan_id and not db.query(Scan).filter(Scan.id == payload.scan_id, Scan.user_id == user_id).first():
-        raise HTTPException(status_code=404, detail="Scan not found.")
+    scan = None
+    if payload.scan_id:
+        scan = db.query(Scan).filter(Scan.id == payload.scan_id, Scan.user_id == user_id).first()
+        if not scan:
+            raise HTTPException(status_code=404, detail="Scan not found.")
 
     found, method = ({}, "none")
     if payload.extract and payload.description:
@@ -65,6 +68,20 @@ def check(user_id: str, payload: CheckIn, db: Session = Depends(get_db)):
     row.top_condition = top["condition"] if top else None
     row.top_level = top["level"] if top else None
     row.done = result["done"]
+
+    combined = None
+    if scan is not None and result["done"]:
+        combined = second_opinion.combine(
+            {"prediction": scan.prediction, "confidence": scan.confidence or 0.0, "top": json.loads(scan.top_json or "[]")},
+            result,
+        )
+        row.verdict = combined["verdict"]
+        row.combined_json = json.dumps(combined, ensure_ascii=False)
+        db.flush()
+        # Already sent to a KVK expert from the scan result: let the expert see the description too.
+        query = db.query(ExpertQuery).filter(ExpertQuery.scan_id == scan.id, ExpertQuery.symptom_check_id.is_(None)).first()
+        if query:
+            query.symptom_check_id = row.id
     db.commit()
 
     features = symptom_check.table()["features"]
@@ -72,4 +89,7 @@ def check(user_id: str, payload: CheckIn, db: Session = Depends(get_db)):
         {"feature": f, "answer": a, "text": features[f]["fact"].get(payload.lang) or features[f]["fact"]["en"]}
         for f, a in found.items()
     ]
-    return {"check_id": row.id, "found": found, "heard": heard, "extracted_by": row.extracted_by, "answers": answers, **result}
+    return {
+        "check_id": row.id, "found": found, "heard": heard, "extracted_by": row.extracted_by,
+        "answers": answers, "combined": combined, **result,
+    }

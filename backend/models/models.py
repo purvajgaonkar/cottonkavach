@@ -193,6 +193,8 @@ class ExpertQuery(Base):
     id = Column(String, primary_key=True, default=gen_id)
     user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
     scan_id = Column(String, ForeignKey("scans.id"), nullable=False, index=True)
+    # The farmer's symptom description for the same problem, if they gave one.
+    symptom_check_id = Column(String, ForeignKey("symptom_checks.id"), nullable=True)
     image_filename = Column(String, nullable=False)
     note = Column(String, nullable=True)
     status = Column(String, nullable=False, default="pending")  # pending | answered
@@ -441,6 +443,9 @@ class SymptomCheck(Base):
     top_condition = Column(String, nullable=True)
     top_level = Column(String, nullable=True)
     done = Column(Boolean, default=False)
+    # Photo + description together (services/second_opinion.py), when the check came from a scan.
+    verdict = Column(String, nullable=True)
+    combined_json = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
 

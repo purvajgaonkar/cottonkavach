@@ -204,6 +204,20 @@ function QueryCard({ code, query, onAnswered }) {
           ))}
         </ul>
 
+        {query.symptoms && (
+          <div className="mt-3 rounded-xl bg-shield-100 p-3 text-sm text-shield-900">
+            <p className="font-bold">Farmer&apos;s description ({query.symptoms.language})</p>
+            {query.symptoms.description && <p className="mt-1 italic">“{query.symptoms.description}”</p>}
+            <p className="mt-1 text-xs">
+              Symptom check: {query.symptoms.likely.map((l) => `${l.condition.replaceAll("_", " ")} (${l.level})`).join(", ") || "no clear match"}
+              {query.symptoms.verdict && ` · photo vs description: ${query.symptoms.verdict.replace("_", " ")}`}
+            </p>
+            <p className="mt-1 text-xs text-shield-800/80">
+              Answers: {Object.entries(query.symptoms.answers).map(([k, v]) => `${k.replaceAll("_", " ")}: ${v}`).join("; ") || "—"}
+            </p>
+          </div>
+        )}
+
         {query.note && (
           <p className="mt-3 rounded-xl bg-cotton-100 p-3 text-sm text-shield-900">
             <span className="font-bold">Farmer&apos;s note: </span>

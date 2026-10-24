@@ -150,9 +150,10 @@ export const api = {
     if (!res.ok) throw new Error(`Delete failed: ${res.status}`);
   },
 
-  askExpert: async (userId, scanId, blob, note) => {
+  askExpert: async (userId, scanId, blob, note, symptomCheckId) => {
     const form = new FormData();
     form.append("scan_id", scanId);
+    if (symptomCheckId) form.append("symptom_check_id", symptomCheckId);
     form.append("image", blob, "leaf.jpg");
     if (note) form.append("note", note);
     const res = await authFetch(`${API_BASE}/api/expert/farmer/${userId}/queries`, { method: "POST", body: form });
@@ -189,6 +190,12 @@ export const api = {
   sellingOverview: (userId) => request(`/api/harvest/${userId}/selling`),
 
   storageCheck: (payload) => request("/api/harvest/storage-check", { method: "POST", body: JSON.stringify(payload) }),
+
+  cureAdvice: (userId, condition, lang, checkId) => {
+    const params = new URLSearchParams({ lang });
+    if (checkId) params.set("check_id", checkId);
+    return request(`/api/cures/${userId}/${condition}?${params}`);
+  },
 
   symptomGroups: (lang) => request(`/api/symptoms/groups?lang=${lang}`),
 

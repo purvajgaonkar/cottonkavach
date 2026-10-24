@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from database.db import Base, engine
 from database.migrate import add_missing_columns
 from models import models  # noqa: F401 -- ensures models are registered before create_all
-from routes import auth, bulletin, calendar, claims, community, complaints, diary, expert, farmer, harvest, labels, notifications, outbreaks, pests, symptoms, sahayak, scan, schemes, weather
+from routes import auth, bulletin, calendar, cures, claims, community, complaints, diary, expert, farmer, harvest, labels, notifications, outbreaks, pests, symptoms, sahayak, scan, schemes, weather
 from services import disease_detection, sessions
 from market.routes import alerts, news, prices
 
@@ -103,6 +103,7 @@ app.include_router(bulletin.router, dependencies=OWNER_ONLY)
 app.include_router(outbreaks.router, dependencies=OWNER_ONLY)
 app.include_router(labels.router, dependencies=OWNER_ONLY)
 app.include_router(symptoms.router, dependencies=OWNER_ONLY)
+app.include_router(cures.router, dependencies=OWNER_ONLY)
 
 
 @app.get("/")
