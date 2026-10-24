@@ -15,6 +15,7 @@ Kinds:
   claim_deadline   a crop-damage report not yet reported, under 24 h left
   expert_answer    a KVK expert answered a scan (last 14 days)
   community_reply  another farmer answered your post (last 7 days)
+  outbreak_nearby  another farm in your district counted a pest above the action level
   bulletin         this week's voice bulletin is ready
 """
 import datetime
@@ -147,6 +148,15 @@ def _community_replies(db: Session, user_id: str, now: datetime.datetime) -> lis
     ]
 
 
+def _outbreaks(db: Session, user_id: str, profile: FarmerProfile | None, today: date) -> list[dict]:
+    from services.outbreaks import nearby_outbreaks
+
+    return [
+        _item(f"outbreak:{pest}:{today.isocalendar()[1]}", "outbreak_nearby", "/outbreaks", today, "🗺", pest=pest, district=profile.district)
+        for pest in nearby_outbreaks(db, user_id, profile)
+    ]
+
+
 def _bulletin(profile: FarmerProfile | None, today: date) -> list[dict]:
     if not profile:
         return []
@@ -169,6 +179,7 @@ def for_farmer(db: Session, user_id: str) -> list[dict]:
     items = (
         _claims(db, user_id, now)
         + _pests(db, user_id, profile)
+        + _outbreaks(db, user_id, profile, today)
         + _weather(profile, stage)
         + _price_alerts(db, user_id)
         + _tasks(db, user_id, today)

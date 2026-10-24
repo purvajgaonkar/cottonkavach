@@ -129,6 +129,13 @@ export const FEATURES = [
     ],
   },
   {
+    id: "outbreaks",
+    path: "/outbreaks",
+    icon: "🗺",
+    regional: true,
+    keywords: ["pest map", "outbreak", "map", "nakasha", "nearby pests", "कीड नकाशा", "नकाशा", "प्रादुर्भाव", "कीट नक्शा", "नक्शा", "प्रकोप"],
+  },
+  {
     id: "bulletin",
     path: "/bulletin",
     icon: "📻",

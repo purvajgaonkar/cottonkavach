@@ -20,6 +20,7 @@ const TILES = [
   { key: "schemes", to: "/schemes", icon: "🏛", label: "dashboard.actions.schemes", image: "farmers-field.webp", tone: "from-cotton-200/95 to-cotton-100/80", text: "text-shield-950" },
   { key: "calendar", to: "/calendar", icon: "📅", label: "dashboard.actions.calendar", image: "farmer-picking.webp", tone: "from-shield-700/95 to-turmeric-600/60", text: "text-cotton-50" },
   { key: "community", to: "/community", icon: "👥", label: "dashboard.actions.community", image: "farmers-melghat.webp", tone: "from-soil-500/95 to-shield-800/70", text: "text-cotton-50" },
+  { key: "outbreaks", to: "/outbreaks", icon: "🗺", label: "dashboard.actions.outbreaks", image: "cotton-bloom.webp", tone: "from-alert-500/85 to-soil-700/80", text: "text-cotton-50", regional: true },
   { key: "yield", to: "/yield", icon: "📊", label: "dashboard.actions.yield", image: "cotton-open-boll.webp", tone: "from-turmeric-600/95 to-shield-800/70", text: "text-cotton-50" },
   { key: "sell", to: "/sell", icon: "🏪", label: "dashboard.actions.sell", image: "cotton-boll.webp", tone: "from-shield-950/90 to-turmeric-600/60", text: "text-cotton-50" },
   { key: "help", to: "/help", icon: "🆘", label: "dashboard.actions.help", tone: "from-alert-500/90 to-soil-700/90", text: "text-cotton-50" },

@@ -186,6 +186,8 @@ export const api = {
 
   storageCheck: (payload) => request("/api/harvest/storage-check", { method: "POST", body: JSON.stringify(payload) }),
 
+  getOutbreaks: (userId) => request(`/api/outbreaks/${userId}`),
+
   getBulletin: (userId) => request(`/api/bulletin/${userId}`),
 
   notifications: (userId) => request(`/api/notifications/${userId}`),

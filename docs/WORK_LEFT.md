@@ -87,7 +87,7 @@ These are what the project is graded on. Kapas Sahayak and its evaluation script
 
 ## 4. USPs not built yet
 
-- [ ] Village outbreak map from anonymised scan results (Maharashtra).
+- [x] Pest outbreak map from farmers' trap/field counts, district totals only (24 Oct 2026). Disease-scan results are not mapped yet.
 - [ ] Offline disease detection on the phone (compressed model; compare accuracy with the full model).
 - [ ] Seed and pesticide label check (flags unregistered products and illegal HTBt seed).
 - [ ] Brand-neutral shopping list (active ingredient and quantity, no brands).

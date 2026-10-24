@@ -25,6 +25,7 @@ import { SAHAYAK_MESSAGES } from "./sahayak";
 import { HARVEST_MESSAGES } from "./harvest";
 import { NOTIFICATION_MESSAGES } from "./notifications";
 import { BULLETIN_MESSAGES } from "./bulletin";
+import { OUTBREAK_MESSAGES } from "./outbreaks";
 
 // Profile state choices. Cotton is grown mainly in the first eleven; the rest
 // are listed so any Indian farmer can sign up.
@@ -92,6 +93,7 @@ export const MESSAGES = {
     ...HARVEST_MESSAGES.en,
     ...NOTIFICATION_MESSAGES.en,
     ...BULLETIN_MESSAGES.en,
+    ...OUTBREAK_MESSAGES.en,
 
     "common.backToDashboard": "← Dashboard",
     "common.language": "Language",
@@ -210,6 +212,7 @@ export const MESSAGES = {
     ...HARVEST_MESSAGES.mr,
     ...NOTIFICATION_MESSAGES.mr,
     ...BULLETIN_MESSAGES.mr,
+    ...OUTBREAK_MESSAGES.mr,
 
     "common.backToDashboard": "← मुख्य पान",
     "common.language": "भाषा",
@@ -328,6 +331,7 @@ export const MESSAGES = {
     ...HARVEST_MESSAGES.hi,
     ...NOTIFICATION_MESSAGES.hi,
     ...BULLETIN_MESSAGES.hi,
+    ...OUTBREAK_MESSAGES.hi,
 
     "common.backToDashboard": "← डैशबोर्ड",
     "common.language": "भाषा",

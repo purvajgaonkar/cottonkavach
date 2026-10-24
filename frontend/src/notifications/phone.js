@@ -27,6 +27,8 @@ export function notificationText(item, { t, rupees, date }) {
       return t("notif.price_alert", { market: p.market, price: rupees(p.price) });
     case "task_overdue":
       return t("notif.task_overdue", { title: p.title, date: date(p.date) });
+    case "outbreak_nearby":
+      return t("notif.outbreak_nearby", { pest: t(`pest.${p.pest}`), district: p.district });
     case "pest_high":
       return t("notif.pest_high", { pest: t(`pest.${p.pest}`) });
     case "expert_answer":
