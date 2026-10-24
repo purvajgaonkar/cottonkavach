@@ -118,3 +118,21 @@ class CombinedApiTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExpertExportTests(unittest.TestCase):
+    def test_export_includes_the_description_and_verdict(self):
+        setup = CombinedApiTests()
+        setup.setUp()
+        check = setup._finish({"leaf_curl_up": "yes", "leaf_outgrowth": "yes", "vein_thickening": "yes"}, description="पाने वर गुंडाळली")
+        client.post(f"/api/expert/farmer/{setup.user}/queries", data={"scan_id": setup.scan_id, "symptom_check_id": check["check_id"]},
+                    files={"image": ("leaf.jpg", b"\xff\xd8\xff fake jpeg", "image/jpeg")})
+        with mock.patch.dict(os.environ, {"EXPERT_ACCESS_CODE": "exp"}):
+            queue = client.get("/api/expert/review/queries", headers={"X-Expert-Code": "exp"}).json()
+            qid = next(q["id"] for q in queue if q["scan_id"] == setup.scan_id)
+            client.post(f"/api/expert/review/queries/{qid}/answer", headers={"X-Expert-Code": "exp"},
+                        json={"label": "curl_virus", "reply": "Leaf curl. Control whitefly.", "expert_name": "KVK Akola"})
+            csv_text = client.get("/api/expert/review/export.csv", params={"code": "exp"}).text
+        self.assertIn("farmer_description", csv_text.splitlines()[0])
+        row = next(line for line in csv_text.splitlines() if "पाने वर गुंडाळली" in line)
+        self.assertIn("agree", row)

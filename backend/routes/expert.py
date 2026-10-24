@@ -78,6 +78,14 @@ def _symptom_summary(check: SymptomCheck | None) -> dict | None:
     }
 
 
+def _symptom_columns(db: Session, check_id: str | None) -> list:
+    """Export columns for the farmer's symptom check (empty if they did not describe the problem)."""
+    check = db.query(SymptomCheck).filter(SymptomCheck.id == check_id).first() if check_id else None
+    if check is None:
+        return ["", "", "", "", ""]
+    return [check.description or "", check.lang, check.top_condition or "", check.top_level or "", check.verdict or ""]
+
+
 def _farmer_view(query: ExpertQuery) -> dict:
     return {
         "id": query.id,
@@ -236,6 +244,7 @@ def export_labelled_cases(db: Session = Depends(get_db)):
         "model1", "model1_prediction", "model1_confidence",
         "model2", "model2_prediction", "model2_confidence",
         "final_prediction", "expert_label", "expert_disease", "expert_name",
+        "farmer_description", "description_language", "symptom_check_top", "symptom_check_level", "photo_vs_description",
     ])
     answered = (
         db.query(ExpertQuery)
@@ -247,7 +256,7 @@ def export_labelled_cases(db: Session = Depends(get_db)):
         scan = query.scan
         profile = db.query(FarmerProfile).filter(FarmerProfile.user_id == query.user_id).first()
         writer.writerow([
-            query.id, query.image_filename, query.answered_at.isoformat(),
+            query.id, query.image_filename, query.answered_at.isoformat() if query.answered_at else "",
             profile.district if profile else "", profile.state if profile else "",
             scan.model_version, scan.prediction, scan.confidence,
             " | ".join(f"{t['label']} {t['probability']:.2f}" for t in json.loads(scan.top_json)) if scan.top_json else "",
@@ -255,6 +264,7 @@ def export_labelled_cases(db: Session = Depends(get_db)):
             scan.model1_name, scan.model1_prediction, scan.model1_confidence,
             scan.model2_name, scan.model2_prediction, scan.model2_confidence,
             scan.prediction, query.expert_label, query.expert_disease or "", query.expert_name,
+            *_symptom_columns(db, query.symptom_check_id),
         ])
 
     out.seek(0)
