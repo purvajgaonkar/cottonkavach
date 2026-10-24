@@ -175,6 +175,15 @@ export const api = {
   expertImageUrl: (code, queryId) =>
     `${API_BASE}/api/expert/review/queries/${queryId}/image?code=${encodeURIComponent(code)}`,
 
+  sahayakStatus: () => request("/api/sahayak/status"),
+
+  sahayakMessages: (userId) => request(`/api/sahayak/${userId}/messages`),
+
+  sahayakAsk: (userId, question, lang) =>
+    request(`/api/sahayak/${userId}/ask`, { method: "POST", body: JSON.stringify({ question, lang }) }),
+
+  sahayakClear: (userId) => request(`/api/sahayak/${userId}/messages`, { method: "DELETE" }),
+
   expertExportUrl: (code) => `${API_BASE}/api/expert/review/export.csv?code=${encodeURIComponent(code)}`,
 
   addPestObservation: (userId, observation) =>

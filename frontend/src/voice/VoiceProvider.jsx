@@ -29,6 +29,7 @@ export function featureLabel(t, id) {
     calendar: "dashboard.actions.calendar",
     community: "dashboard.actions.community",
     help: "dashboard.actions.help",
+    assistant: "voice.feature.assistant",
     history: "history.title",
     profile: "common.editProfile",
     more: "more.title",
@@ -93,6 +94,17 @@ function VoicePanel({ onClose }) {
   const act = useCallback(
     (heard) => {
       const command = matchCommand(heard);
+      // Not a page name but a real question: Kapas Sahayak answers it.
+      const question = (Array.isArray(heard) ? heard[0] : heard)?.trim() ?? "";
+      if (!command && question.split(/\s+/).length >= 3) {
+        setPhase("done");
+        setMessage(`🌱 ${t("voice.askingAssistant")}`);
+        setTimeout(() => {
+          navigate("/assistant", { state: { ask: question } });
+          onClose();
+        }, 700);
+        return;
+      }
       if (!command) {
         setPhase("notUnderstood");
         setMessage(t("voice.notUnderstood"));

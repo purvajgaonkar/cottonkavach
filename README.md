@@ -36,6 +36,7 @@ Module numbers refer to the project plan.
 | 📅 | **Farm calendar** — day-to-day tasks with time and repeats, crop-stage dates from the sowing date, diary entries, suggested tasks for the current stage; today's count on the dashboard | India | 3, 13 |
 | 👥 | **Farmer community** — questions, updates and photos, *near me* (district) / state / all India, answers, "useful" marks; reported posts hide after 3 reports | India | new |
 | 🆘 | **Helplines & complaints** — 17 helplines, each linked to its official source (emergency, pesticide poisoning, Tele MANAS, KCC, PMFBY, PM-Kisan, consumer, cyber fraud, Maharashtra agri-complaint WhatsApp …) with tap-to-call/WhatsApp; complaints spoken by voice become a written complaint (EN/MR/HI) with GPS- and time-stamped photo proof, shared to the right office in one tap, then tracked with the token number | India; MH channels for MH | new |
+| 🌱 | **Kapas Sahayak** — cotton assistant: ask by voice or text in Marathi, Hindi or English; it searches official guidance (Govt. of India IPM package for cotton + the app's own guidance) and calls the app's modules as tools (farm profile and crop stage, weather and spray times, pest risk, mandi prices, schemes, farm accounts), answers in simple words with numbered sources, reads answers aloud, never names a pesticide, and sends unsure answers to the KVK / Kisan Call Centre. Questions the voice button doesn't recognise as a page go to it. | India (pest risk: Maharashtra) | New, 12, 15 |
 | 🌐 | **Three languages** — every screen in English, मराठी, हिंदी; voice dictation in all three (Chrome on Android) | India | 12 |
 
 **Region rule** (project decision): disease detection, pest warnings and
@@ -45,7 +46,9 @@ thresholds were trained and validated. It lives in one place:
 
 ### Not built yet
 
-- **Kapas Sahayak** — the Marathi RAG assistant (research core; planned on the Claude API).
+- **Kapas Sahayak evaluation** — the assistant and the evaluation script are built
+  (see below); the 200–300 real farmer questions with agronomist-checked answers,
+  and the expert scoring, are still to do.
 - **Treatment recommendations** (module 4) — waiting for the multi-class disease model.
 - Yield prediction (7), boll health (8), warehouses (10), post-harvest hand-off (16).
 - USPs: village outbreak map, offline detection, label check, shopping list, WhatsApp bulletin.
@@ -63,10 +66,12 @@ frontend/  React + Vite + Tailwind — talks to the backend over REST only
    ▼
 backend/   FastAPI
    ├── routes/          auth, farmer, scan, weather, diary, pests, schemes, claims, expert,
-   │                    calendar, community, complaints
+   │                    calendar, community, complaints, sahayak
    ├── market/          mandi prices: Agmarknet client, sync job, prices + alerts + news routes
    ├── services/        disease_detection (models), crop_stage, regions, weather,
-   │                    pest_risk, schemes
+   │                    pest_risk, schemes, sahayak/ (assistant: agent, tools, search, Gemini)
+   ├── knowledge/       Kapas Sahayak's sources, search index and evaluation questions
+   ├── tests/           automated tests (python -m unittest discover tests)
    ├── models/          SQLAlchemy tables + Pydantic schemas
    └── database/        SQLite (set DATABASE_URL for Postgres); migrate.py adds new columns
 ```
@@ -85,6 +90,8 @@ backend/   FastAPI
 | Weather | [Open-Meteo](https://open-meteo.com) | Free, no key. Stand-in for IMD/Meghdoot and MahaVedh, whose APIs need whitelisting. |
 | Disease models | Trained separately (`resnet50_best.pth`, `resnet101_best.pth` in the project root) | Binary: healthy / unhealthy. |
 | Pest thresholds | ICAR-CICR / NIPHM cotton IPM package | Pink bollworm 8 moths/trap/night, whitefly 8/leaf, jassid 2/leaf. |
+| Assistant guidance | [IPM Package for Cotton](https://niphm.gov.in/IPMPackages/Cotton.pdf) (NCIPM / DPPQ&S / NIPHM, 2014) and the app's own guidance text in EN/MR/HI | Pesticide product and dose tables are left out of the index on purpose. |
+| Assistant answers | [Google Gemini API](https://aistudio.google.com) (`GEMINI_MODEL`, default `gemini-2.5-flash`) | Free tier is enough for a demo. Without a key the assistant shows the best matching guidance instead. |
 | Cotton news | [Google News](https://news.google.com) search RSS | No key. Terms allow personal, non-commercial use only — fine for the research prototype; use a licensed feed or publishers' own RSS before launch. Cached 1 h. |
 | data.gov.in | Optional alternative price source | Blocked on some networks; `python -m market.jobs.sync_mandi`. |
 
@@ -154,6 +161,35 @@ what is on (`GET /api/auth/config`).
   demo farmer. Off by default; set `DEMO_LOGIN_ENABLED=true` only for local
   testing.
 
+### Kapas Sahayak (cotton assistant)
+
+1. Get a free key at <https://aistudio.google.com/apikey> and set
+   `GEMINI_API_KEY=` in `backend/.env`, then restart the backend. Without a key
+   the assistant still works in *search mode* (it shows the matching guidance).
+2. Open **Ask Kapas Sahayak** on the dashboard, or say a question to the 🎤 button.
+
+**Adding guidance documents** (e.g. PDKV Akola / VNMKV Parbhani cotton advisories in Marathi):
+put the PDF or text file in `backend/knowledge/sources/`, describe it in
+`sources.json`, then rebuild the index:
+
+```bash
+cd frontend && node scripts/export-guidance.mjs   # only if the app's guidance text changed
+cd backend  && python -m services.sahayak.build   # needs: pip install pypdf
+```
+
+**Evaluation** (project plan: plain LLM vs. RAG vs. Kapas Sahayak). Questions are
+in `backend/knowledge/eval/questions.csv` (30 starter questions in MR/HI/EN —
+replace or extend them with real farmer questions and agronomist-checked answers):
+
+```bash
+cd backend
+python -m scripts.eval_sahayak --user <farmer id>      # all systems; search only without a key
+```
+
+It writes `knowledge/eval/results_<date>.csv` with each answer, its sources and
+automatic scores (expected source used, cited, right language, pesticide named),
+plus empty columns for the agronomist's correctness / faithfulness / fluency scores.
+
 ### KVK expert review
 
 Open <http://localhost:5173/expert> and enter `EXPERT_ACCESS_CODE` from
@@ -185,6 +221,7 @@ Full, interactive reference at `/docs`.
 | Community | `GET/POST /api/community/posts`, `GET/DELETE …/{pid}`, `POST …/{pid}/replies`, `…/like`, `…/report`, `GET …/{pid}/image` |
 | Schemes | `GET /api/schemes/{id}` |
 | Claims | `GET/POST /api/claims/{id}`, `GET/PATCH …/{cid}`, `POST …/{cid}/photos` |
+| Kapas Sahayak | `GET /api/sahayak/status`; `GET/DELETE /api/sahayak/{id}/messages`; `POST /api/sahayak/{id}/ask` |
 
 ---
 

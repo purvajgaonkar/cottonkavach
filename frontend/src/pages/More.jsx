@@ -10,7 +10,6 @@ import PageHero from "../components/PageHero";
 const FUTURE_MODULES = [
   { icon: "🌱", key: "advice" },
   { icon: "📈", key: "yield" },
-  { icon: "🎙", key: "assistant" },
 ];
 
 export default function More() {

@@ -111,6 +111,15 @@ export const FEATURES = [
     ],
   },
   {
+    id: "assistant",
+    path: "/assistant",
+    icon: "🌱",
+    keywords: [
+      "assistant", "sahayak", "ask question", "chat", "kapas sahayak", "cotton assistant",
+      "सहायक", "कापूस सहायक", "प्रश्न विचार", "विचारायचे", "कपास सहायक", "सवाल पूछ", "सवाल", "असिस्टंट", "असिस्टेंट",
+    ],
+  },
+  {
     id: "history",
     path: "/history",
     icon: "🕘",

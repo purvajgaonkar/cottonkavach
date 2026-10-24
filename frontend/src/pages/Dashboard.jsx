@@ -216,6 +216,19 @@ export default function Dashboard() {
           </span>
         </button>
 
+        {/* Kapas Sahayak */}
+        <Link
+          to="/assistant"
+          className="mt-3 flex items-center gap-4 rounded-xl2 bg-shield-900 p-4 text-cotton-50 shadow-soft transition active:scale-[0.99]"
+        >
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-cotton-50/15 text-2xl">🌱</span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-lg font-semibold">{t("sahayak.dashTitle")}</span>
+            <span className="block text-sm text-cotton-50/80">{t("sahayak.dashBody")}</span>
+          </span>
+          <span className="shrink-0 text-xl">→</span>
+        </Link>
+
         {/* Feature tiles */}
         <h2 className="mt-8 font-display text-xl font-semibold text-shield-950">{t("dash.features")}</h2>
         <div className="stagger mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">

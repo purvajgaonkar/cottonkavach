@@ -1,0 +1,527 @@
+﻿id,lang,category,mode,question,answer,sources,tools_used,seconds,hit,cited,right_lang,pesticide,needs_expert,expert_correctness_0_2,expert_faithfulness_0_2,expert_fluency_0_2,reference_answer
+Q01,mr,pest,search,गुलाबी बोंडअळीसाठी हेक्टरी किती कामगंध सापळे लावावे?,"पाते लागणे
+झाडांना लहान कळ्या (पाते) लागत आहेत.
+गुलाबी बोंडअळीसाठी कामगंध सापळे लावा (हेक्टरी 5).
+जास्त नत्र देऊ नका — त्यामुळे झाडे फोफावतात आणि कीड वाढते.
+दर आठवड्याला रसशोषक किडींची पाहणी करा.
+पेरणीनंतरचे दिवस: 46–65 [S1]
+
+गुलाबी बोंडअळी
+हेक्टरी 5 कामगंध सापळे लावा आणि रोज सकाळी तपासा.
+रोज सापळे तपासा आणि फुले-बोंडे पहा. डोमकळ्या तोडून नष्ट करा.
+उपाय पातळी ओलांडली आहे. मान्य फवारणीसाठी आजच KVK किंवा कृषी सहायकाशी संपर्क करा आणि डोमकळ्या काढत रहा.
+गुलाबी बोंडअळी – सापळ्यातील पतंग
+सकाळी प्रत्येक कामगंध सापळ्यातील पतंग मोजा; प्रति सापळा सरासरी टाका.
+गुलाबी बोंडअळी – खराब फुले/बोंडे
+शेतभर 100 फुले किंवा हिरवी बोंडे तपासा; किती डोमकळ्या/खराब होती ते टाका.
+इशारा कसा ठरतो: पिकाचा टप्पा + 7 दिवसांचे हवामान + तुमच्या नोंदी, अधिकृत आर्थिक नुकसान पातळीशी (ICAR-CICR) तुलना करून. फक्त हवामानावरून “लगेच उपाय करा” कधीच दाखवले जात नाही.
+गुलाबी बोंडअळी – सापळ्यातील पतंग: ETL 8 पतंग/सापळा/रात्र
+गुलाबी बोंडअळी – खराब फुले/बोंडे: ETL 10 % नुकसान [S2]
+
+फुलोरा
+फुले उमलत आहेत; याच काळात बोंडे धरतात.
+गुलाबासारखी गुंडाळलेली फुले (डोमकळ्या) शोधा — ही गुलाबी बोंडअळीची लक्षणे आहेत. ती तोडून नष्ट करा.
+दर आठवड्याला कामगंध सापळ्यातील पतंग मोजा.
+पावसाचा मोठा खंड पडल्यास, पाणी उपलब्ध असेल तर संरक्षित पाणी द्या.
+पेरणीनंतरचे दिवस: 66–95 [S3]",S1=stage_squaring:mr | S2=pest_pink_bollworm:mr | S3=stage_flowering:mr,search_cotton_guidance,0.0,1,1,1,0,0,,,,हेक्टरी 5 कामगंध सापळे लावा आणि रोज सकाळी पतंग मोजा. सापळ्यात रोज रात्री 8 पतंग ही उपाय पातळी आहे.
+Q02,mr,pest,search,डोमकळी म्हणजे काय आणि त्याचे काय करावे?,,,search_cotton_guidance,0.0,0,0,0,0,1,,,,गुलाबासारखी गुंडाळलेली बंद फुले गुलाबी बोंडअळीचे लक्षण आहेत. ती तोडून नष्ट करा.
+Q03,mr,pest,search,पांढरी माशी कशी मोजावी?,"पांढरी माशी
+दर आठवड्याला 20 झाडांवरील 3 पाने तपासा.
+पिवळे चिकट सापळे लावा. सिंथेटिक पायरेथ्रॉइड फवारणी टाळा — त्यामुळे पांढरी माशी वाढते.
+उपाय पातळी ओलांडली आहे. मान्य फवारणीसाठी KVK शी संपर्क करा आणि तेच रसायन पुन्हा वापरू नका.
+पांढरी माशी – प्रति पान
+20 झाडांवर 3 पाने (वरचे, मधले, खालचे) उलटून पहा; प्रति पान सरासरी माशा टाका.
+इशारा कसा ठरतो: पिकाचा टप्पा + 7 दिवसांचे हवामान + तुमच्या नोंदी, अधिकृत आर्थिक नुकसान पातळीशी (ICAR-CICR) तुलना करून. फक्त हवामानावरून “लगेच उपाय करा” कधीच दाखवले जात नाही.
+पांढरी माशी – प्रति पान: ETL 8 प्रति पान [S1]
+
+शाकीय वाढ
+झाडांना पाने आणि फांद्या फुटत आहेत.
+प्रत्येक ठिकाणी एकच निरोगी रोप ठेवून विरळणी करा.
+निंदणी आणि डवरणी करा.
+पानांच्या खालच्या बाजूला तुडतुडे, मावा आणि पांढरी माशी आहे का ते पहा.
+माती परीक्षण किंवा कृषी विद्यापीठाच्या शिफारशीनुसार खत द्या.
+पेरणीनंतरचे दिवस: 16–45 [S2]
+
+कीड पूर्वसूचना
+तुमचे पीक या किडीला बळी पडणाऱ्या टप्प्यात आहे.
+सध्याच्या टप्प्यात या किडीचा धोका नाही.
+झाडांवर फुले आणि हिरवी बोंडे आहेत — गुलाबी बोंडअळीचे मुख्य लक्ष्य.
+पुढील आठवडा उष्ण व कोरडा (सुमारे {value}°C, {extra} मिमी पाऊस) — पांढरी माशी झपाट्याने वाढते.
+पुढील आठवडा उबदार व दमट ({value}% आर्द्रता) — तुडतुड्यांना पोषक.
+या आठवड्यात मुसळधार पाऊस ({value} मिमी) — रसशोषक किडी धुऊन जातात.
+तुमची नोंद {value} {unit} असून ती उपाय पातळीपेक्षा ({etl}) जास्त किंवा समान आहे.
+तुमची नोंद {value} {unit} उपाय पातळीच्या ({etl}) जवळ आहे.
+तुमची नोंद {value} {unit} उपाय पातळीपेक्षा ({etl}) बरीच कमी आहे.
+मागील 7 दिवसांत शेतातील नोंद नाही — अचूक इशाऱ्यासाठी खाली नोंद करा. [S3]",S1=pest_whitefly:mr | S2=stage_vegetative:mr | S3=pest_reasons:mr,search_cotton_guidance,0.0,1,1,1,0,0,,,,20 झाडांवर वरचे मधले खालचे 3 पाने उलटून प्रति पान सरासरी प्रौढ माशा मोजा. प्रति पान 8 ही उपाय पातळी आहे.
+Q04,mr,spray,search,फवारणी करताना कोणती काळजी घ्यावी?,"सुरक्षित फवारणी करा
+फवारणीदरम्यान विषबाधेमुळे विदर्भात शेतकऱ्यांचे जीव गेले आहेत. दरवेळी स्वतःचे संरक्षण करा.
+मास्क, हातमोजे, गॉगल आणि पूर्ण बाह्यांचे कपडे घाला
+वारा पाठीमागून असताना फवारणी करा, वाऱ्याच्या विरुद्ध कधीही नाही
+फवारणी करताना खाऊ, पिऊ, धूम्रपान करू किंवा तंबाखू खाऊ नका
+लेबलवर परवानगी नसल्यास दोन कीटनाशके मिसळू नका
+फवारणीनंतर लगेच अंघोळ करा आणि कपडे धुवा
+चक्कर, उलटी किंवा अंधुक दिसत असल्यास फवारणी थांबवा आणि लगेच डॉक्टरकडे जा. [S1]
+
+फवारणी कधी करू?
+आम्ही पुढील 4 तासांचा पाऊस, वारा (ताशी 3–15 किमी) आणि तापमान (32°C पेक्षा कमी) तपासतो.
+पावसाची शक्यता — फवारणी धुऊन जाईल
+वारा जास्त — फवारणी उडून जाईल
+हवा अगदी स्थिर — बारीक थेंब इतरत्र पसरतात
+खूप उष्णता — फवारणी परिणाम करण्याआधीच सुकते [S2]
+
+मृदा आरोग्य पत्रिका
+तुमच्या शेतातील मातीची मोफत तपासणी आणि कोणती अन्नद्रव्ये किती द्यावी हे दाखवणारी पत्रिका — खतावरील खर्च वाचतो.
+कृषी सहायक किंवा KVK ला विचारा, किंवा soilhealth.dac.gov.in ला भेट द्या. [S3]",S1=spray_safety:mr | S2=spray_window:mr | S3=scheme_soil_health:mr,search_cotton_guidance,0.0,1,1,1,0,0,,,,मास्क हातमोजे गॉगल पूर्ण बाह्यांचे कपडे घाला; वाऱ्याच्या दिशेने पाठ करून फवारा; फवारताना खाऊ-पिऊ नका; नंतर लगेच अंघोळ करा; चक्कर किंवा उलटी झाल्यास डॉक्टरकडे जा.
+Q05,mr,spray,search,आज फवारणी करू शकतो का?,"फवारणी कधी करू?
+आम्ही पुढील 4 तासांचा पाऊस, वारा (ताशी 3–15 किमी) आणि तापमान (32°C पेक्षा कमी) तपासतो.
+पावसाची शक्यता — फवारणी धुऊन जाईल
+वारा जास्त — फवारणी उडून जाईल
+हवा अगदी स्थिर — बारीक थेंब इतरत्र पसरतात
+खूप उष्णता — फवारणी परिणाम करण्याआधीच सुकते [S1]
+
+सुरक्षित फवारणी करा
+फवारणीदरम्यान विषबाधेमुळे विदर्भात शेतकऱ्यांचे जीव गेले आहेत. दरवेळी स्वतःचे संरक्षण करा.
+मास्क, हातमोजे, गॉगल आणि पूर्ण बाह्यांचे कपडे घाला
+वारा पाठीमागून असताना फवारणी करा, वाऱ्याच्या विरुद्ध कधीही नाही
+फवारणी करताना खाऊ, पिऊ, धूम्रपान करू किंवा तंबाखू खाऊ नका
+लेबलवर परवानगी नसल्यास दोन कीटनाशके मिसळू नका
+फवारणीनंतर लगेच अंघोळ करा आणि कपडे धुवा
+चक्कर, उलटी किंवा अंधुक दिसत असल्यास फवारणी थांबवा आणि लगेच डॉक्टरकडे जा. [S2]
+
+महाडीबीटी शेतकरी योजना
+महाराष्ट्रातील कृषी अनुदानांसाठी एकच पोर्टल: ठिबक व तुषार, फवारणी यंत्र, ट्रॅक्टर व इतर कृषी यंत्रे आणि बरेच काही.
+आधारसह mahadbt.maharashtra.gov.in वर नोंदणी करून हवे त्या घटकासाठी अर्ज करा. लाभार्थी सोडतीद्वारे निवडले जातात. [S3]",S1=spray_window:mr | S2=spray_safety:mr | S3=scheme_mahadbt:mr,search_cotton_guidance,0.0,1,1,1,0,0,,,,पुढील 4 तास पाऊस नसेल वारा 3-15 किमी/तास आणि तापमान 32°C पेक्षा कमी असेल तेव्हाच फवारा; ॲप शेतासाठी चांगल्या वेळा दाखवते.
+Q06,mr,claim,search,गारपिटीने कापसाचे नुकसान झाले तर काय करावे?,"पीक नुकसान नोंद
+स्थानिक नुकसान दिसल्यापासून 72 तासांच्या आत कळवा — गारपीट, पाणी साचणे, आग, ढगफुटी. दुष्काळासारख्या सर्वदूर नुकसानीचे मूल्यांकन संपूर्ण क्षेत्रासाठी होते, तरीही नोंद व फोटो उपयोगी पडतात.
+कसे कळवावे
+पीक विमा हेल्पलाइन 14447 वर कॉल करा, किंवा Crop Insurance ॲपमध्ये नोंद करा, किंवा बँक, विमा कंपनी किंवा कृषी कार्यालयाला कळवा.
+मिळालेला संदर्भ (डॉकेट) क्रमांक लिहून ठेवा.
+खाली फोटो घ्या आणि सर्वेक्षकासाठी हा पुरावा तयार ठेवा. [S1]
+
+पीक नुकसानीसाठी राज्य मदत
+अतिवृष्टी, गारपीट किंवा पुरामुळे पिकाचे 33% पेक्षा जास्त नुकसान झाल्यास आपत्ती निवारण नियमांनुसार राज्य शासन हेक्टरी मदत देते.
+पंचनामा होण्यासाठी तलाठी किंवा कृषी सहायकाला लगेच कळवा. नुकसानीचे फोटो जपून ठेवा. [S2]
+
+गुलाबी बोंडअळी
+हेक्टरी 5 कामगंध सापळे लावा आणि रोज सकाळी तपासा.
+रोज सापळे तपासा आणि फुले-बोंडे पहा. डोमकळ्या तोडून नष्ट करा.
+उपाय पातळी ओलांडली आहे. मान्य फवारणीसाठी आजच KVK किंवा कृषी सहायकाशी संपर्क करा आणि डोमकळ्या काढत रहा.
+गुलाबी बोंडअळी – सापळ्यातील पतंग
+सकाळी प्रत्येक कामगंध सापळ्यातील पतंग मोजा; प्रति सापळा सरासरी टाका.
+गुलाबी बोंडअळी – खराब फुले/बोंडे
+शेतभर 100 फुले किंवा हिरवी बोंडे तपासा; किती डोमकळ्या/खराब होती ते टाका.
+इशारा कसा ठरतो: पिकाचा टप्पा + 7 दिवसांचे हवामान + तुमच्या नोंदी, अधिकृत आर्थिक नुकसान पातळीशी (ICAR-CICR) तुलना करून. फक्त हवामानावरून “लगेच उपाय करा” कधीच दाखवले जात नाही.
+गुलाबी बोंडअळी – सापळ्यातील पतंग: ETL 8 पतंग/सापळा/रात्र
+गुलाबी बोंडअळी – खराब फुले/बोंडे: ETL 10 % नुकसान [S3]",S1=pmfby_claim:mr | S2=scheme_crop_relief:mr | S3=pest_pink_bollworm:mr,search_cotton_guidance,0.0,1,1,1,0,0,,,,नुकसान दिसल्यापासून 72 तासांच्या आत 14447 वर किंवा Crop Insurance ॲपमध्ये कळवा; डॉकेट क्रमांक लिहून ठेवा; फोटो पुरावा ठेवा.
+Q07,mr,market,search,हमीभावापेक्षा कमी दर मिळाला तर काय करावे?,"विक्रीपूर्वी हे लक्षात ठेवा
+कोरडा कापूस विका
+ओलसर कापसाला कमी दर मिळतो. बाजारात नेण्यापूर्वी तो चांगला वाळवा.
+कापूस स्वच्छ व निवडलेला ठेवा
+पाने, धूळ आणि डागाळलेली बोंडे काढून टाका. स्वच्छ, पांढऱ्या कापसाला चांगला दर मिळतो.
+हमीभाव जाणून घ्या
+बाजारात हमीभावापेक्षा कमी दर मिळत असल्यास तुम्ही CCI ला हमीभावाने विकू शकता. त्यासाठी 'कपास किसान' ॲपवर नोंदणी करा.
+पावती नक्की घ्या
+निघण्यापूर्वी वजन, दर आणि एकूण रक्कम असलेली लेखी पावती मागा. [S1]
+
+CCI ला हमीभावाने कापूस विक्री
+बाजारभाव हमीभावापेक्षा कमी झाल्यास भारतीय कापूस महामंडळ (CCI) आपल्या खरेदी केंद्रांवर हमीभावाने कापूस खरेदी करते.
+CCI केंद्रावर कापूस नेण्यापूर्वी 'कपास किसान' ॲपवर नोंदणी करून वेळ (स्लॉट) बुक करा. पैसे थेट बँक खात्यात जमा होतात. [S2]
+
+किसान क्रेडिट कार्ड
+बियाणे, खत व मजुरीसाठी कमी व्याजदराचे पीक कर्ज. वेळेवर परतफेड केल्यास प्रत्यक्ष व्याज वर्षाला 4% इतके कमी होऊ शकते.
+सातबारा आणि ओळखपत्रासह तुमच्या बँक शाखेत अर्ज करा. [S3]",S1=market_tips:mr | S2=scheme_cci_msp:mr | S3=scheme_kcc:mr,search_cotton_guidance,0.0,1,1,1,0,0,,,,बाजारभाव हमीभावापेक्षा कमी असल्यास CCI ला हमीभावाने विकता येते; Kapas Kisan ॲपवर नोंदणी करा.
+Q08,mr,stage,search,माझे पीक कोणत्या टप्प्यात आहे आणि या आठवड्यात काय करावे?,"कीड पूर्वसूचना
+तुमचे पीक या किडीला बळी पडणाऱ्या टप्प्यात आहे.
+सध्याच्या टप्प्यात या किडीचा धोका नाही.
+झाडांवर फुले आणि हिरवी बोंडे आहेत — गुलाबी बोंडअळीचे मुख्य लक्ष्य.
+पुढील आठवडा उष्ण व कोरडा (सुमारे {value}°C, {extra} मिमी पाऊस) — पांढरी माशी झपाट्याने वाढते.
+पुढील आठवडा उबदार व दमट ({value}% आर्द्रता) — तुडतुड्यांना पोषक.
+या आठवड्यात मुसळधार पाऊस ({value} मिमी) — रसशोषक किडी धुऊन जातात.
+तुमची नोंद {value} {unit} असून ती उपाय पातळीपेक्षा ({etl}) जास्त किंवा समान आहे.
+तुमची नोंद {value} {unit} उपाय पातळीच्या ({etl}) जवळ आहे.
+तुमची नोंद {value} {unit} उपाय पातळीपेक्षा ({etl}) बरीच कमी आहे.
+मागील 7 दिवसांत शेतातील नोंद नाही — अचूक इशाऱ्यासाठी खाली नोंद करा. [S1]
+
+हंगाम समाप्ती
+वेचणी संपत आली पाहिजे. पीक लांबवू नका.
+वेचणी संपवून पीक काढून टाका — पीक लांबवल्यास पुढील हंगामात गुलाबी बोंडअळी वाढते.
+पऱ्हाटी (कापसाच्या काड्या) तुकडे करून नष्ट करा; शेतात ठेवू नका.
+पुढील हंगामासाठी पिकांची फेरपालट ठरवा.
+पेरणीनंतरचे दिवस: 181+ [S2]
+
+प्रधानमंत्री पीक विमा योजना
+दुष्काळ, पूर, कीड, गारपीट व इतर नैसर्गिक आपत्तींमुळे होणाऱ्या पीक नुकसानीसाठी विमा. कापूस हे व्यापारी पीक असल्याने विमा रकमेच्या 5% पर्यंत हप्ता तुम्ही भरता; उर्वरित हप्ता शासन भरते.
+खरीप मुदतीपूर्वी बँक, CSC केंद्र, Crop Insurance ॲप किंवा pmfby.gov.in वरून नोंदणी करा. शेतातील नुकसान 72 तासांच्या आत कळवा. [S3]",S1=pest_reasons:mr | S2=stage_season_end:mr | S3=scheme_pmfby:mr,search_cotton_guidance,0.0,1,1,1,0,0,,,,पेरणीच्या तारखेवरून टप्पा ठरतो; त्या टप्प्यातील कामे सांगावीत.
+Q09,mr,scheme,search,ठिबक सिंचनासाठी अनुदान मिळते का?,"ठिबक व तुषार सिंचन अनुदान (प्रति थेंब अधिक पीक)
+ठिबक किंवा तुषार सिंचनावर अनुदान: अल्प व अत्यल्प भूधारकांना खर्चाच्या 55% आणि इतरांना 45%. काही राज्ये यात आणखी भर घालतात.
+तुमच्या राज्याच्या कृषी किंवा फलोत्पादन विभागामार्फत अर्ज करा.
+महाराष्ट्रात महाडीबीटी शेतकरी पोर्टलवर अर्ज करा; राज्य शासन अतिरिक्त पूरक अनुदान देते. [S1]
+
+नमो शेतकरी महासन्मान निधी
+पीएम-किसानशिवाय महाराष्ट्र शासन वर्षाला ₹6,000 देते, त्यामुळे पात्र शेतकऱ्यांना एकूण ₹12,000 मिळतात.
+वेगळा अर्ज नाही — महाराष्ट्रातील पीएम-किसान लाभार्थ्यांना ते आपोआप मिळते. ई-केवायसी आणि आधार-बँक जोडणी अद्ययावत ठेवा. [S2]
+
+महाडीबीटी शेतकरी योजना
+महाराष्ट्रातील कृषी अनुदानांसाठी एकच पोर्टल: ठिबक व तुषार, फवारणी यंत्र, ट्रॅक्टर व इतर कृषी यंत्रे आणि बरेच काही.
+आधारसह mahadbt.maharashtra.gov.in वर नोंदणी करून हवे त्या घटकासाठी अर्ज करा. लाभार्थी सोडतीद्वारे निवडले जातात. [S3]",S1=scheme_pmksy_drip:mr | S2=scheme_namo_shetkari:mr | S3=scheme_mahadbt:mr,search_cotton_guidance,0.0,1,1,1,0,0,,,,होय; लहान व अल्पभूधारक शेतकऱ्यांना 55% व इतरांना 45% अनुदान; महाराष्ट्रात महाडीबीटी पोर्टलवर अर्ज करा.
+Q10,mr,helpline,search,कीटकनाशक विषबाधा झाल्यास कोणाला फोन करावा?,"गोपीनाथ मुंडे शेतकरी अपघात सहाय्य
+अपघातात शेतकऱ्याचा मृत्यू झाल्यास किंवा अपंगत्व आल्यास कुटुंबाला ₹2 लाखांपर्यंत आर्थिक मदत.
+कुटुंबाने FIR, शवविच्छेदन अहवाल व सातबारासह तालुका कृषी कार्यालयात अर्ज करावा. [S1]
+
+आपत्कालीन
+आपत्कालीन (पोलीस, अग्निशमन, रुग्णवाहिका): 112 — कोणतीही आपत्ती, 24 तास.
+रुग्णवाहिका: 108 — मोफत रुग्णवाहिका, 24 तास.
+कीटकनाशक विषबाधा मदत: 1800-116-117 — एम्स विष माहिती केंद्र, 24 तास. लेबलवरील कीटकनाशकाचे नाव सांगा. ताबडतोब दवाखान्यात जा.
+टेली मानस — मन मोकळे बोला: 14416, https://telemanas.mohfw.gov.in — ताण, निराशा किंवा कर्जाची चिंता? मोफत व गोपनीय, 24 तास, तुमच्या भाषेत. [S2]
+
+तक्रारी
+कृषी तक्रार WhatsApp (महाराष्ट्र):  — बोगस बियाणे, बनावट कीटकनाशक, जास्त दराने खत किंवा लिंकिंग. दुकानाचे नाव, ठिकाण आणि पुरावा पाठवा. तुमचे नाव गुप्त ठेवले जाते.
+आपले सरकार तक्रार (महाराष्ट्र): 1800-120-8040, https://grievances.maharashtra.gov.in — कोणत्याही राज्य शासकीय कार्यालयाविरुद्ध तक्रार. 21 कामकाजाच्या दिवसांत उत्तर.
+राष्ट्रीय ग्राहक हेल्पलाइन: 1915, 1800-11-4000, https://consumerhelpline.gov.in — दुकान किंवा कंपनीने फसवले — बनावट माल, पावती नाही, पैसे परत नाहीत.
+सायबर फसवणूक हेल्पलाइन: 1930, https://cybercrime.gov.in — बनावट फोन, लिंक किंवा UPI ने पैसे गेले? लगेच 1930 ला फोन करा.
+आरबीआय बँक तक्रार: 14448, https://cms.rbi.org.in — बँकेने 30 दिवसांत न सोडवलेली बँक किंवा कर्जाची अडचण.
+महावितरण वीज: 1912, 1800-233-3435, https://wss.mahadiscom.in — शेतीची वीज बंद, रोहित्र बिघाड, चुकीचे बिल.
+वीज तक्रार: 1912 — वीज खंडित किंवा बिघाड — बहुतेक राज्यांत चालतो.
+केंद्र शासन तक्रार (CPGRAMS): https://pgportal.gov.in — कोणत्याही केंद्रीय विभागाकडे ऑनलाइन तक्रार. [S3]",S1=scheme_apghat:mr | S2=helplines_emergency:mr | S3=helplines_complaints:mr,search_cotton_guidance,0.0,1,1,1,0,0,,,,लगेच डॉक्टरकडे जा; 108 रुग्णवाहिका किंवा 1800-116-117 विष माहिती केंद्र.
+Q11,hi,pest,search,जैसिड का नुकसान कैसे पहचानें?,"फ़सल नुकसान पर राज्य राहत
+भारी बारिश, ओले या बाढ़ से फ़सल का 33% से ज़्यादा नुकसान होने पर आपदा राहत नियमों के तहत राज्य प्रति हेक्टेयर राहत देता है।
+पंचनामा (नुकसान सर्वे) हो सके, इसके लिए तलाठी या कृषि सहायक को तुरंत बताएँ। नुकसान की फ़ोटो सँभालकर रखें। [S1]
+
+वानस्पतिक बढ़वार
+पौधों में पत्तियाँ और शाखाएँ बढ़ रही हैं।
+हर जगह एक स्वस्थ पौधा रखकर छँटाई (विरलन) करें।
+निराई-गुड़ाई करें।
+पत्तियों के नीचे हरा तेला (जैसिड), माहू और सफ़ेद मक्खी देखें।
+मिट्टी जाँच या कृषि विश्वविद्यालय की सिफ़ारिश के अनुसार खाद दें।
+बुवाई के बाद के दिन: 16–45 [S2]
+
+फ़सल नुकसान रिपोर्ट
+स्थानीय नुकसान दिखने के 72 घंटे के भीतर सूचना दें — ओले, जलभराव, आग, बादल फटना। सूखे जैसे व्यापक नुकसान का आकलन पूरे क्षेत्र के लिए होता है, फिर भी सूचना और फ़ोटो काम आते हैं।
+सूचना कैसे दें
+फ़सल बीमा हेल्पलाइन 14447 पर कॉल करें, या Crop Insurance ऐप में दर्ज करें, या बैंक, बीमा कंपनी या कृषि कार्यालय को बताएँ।
+मिलने वाला संदर्भ (डॉकेट) नंबर लिख लें।
+नीचे फ़ोटो लें और सर्वेयर के लिए यह सबूत तैयार रखें। [S3]",S1=scheme_crop_relief:hi | S2=stage_vegetative:hi | S3=pmfby_claim:hi,search_cotton_guidance,0.0,0,1,1,0,0,,,,ऊपर की पत्तियों के नीचे शिशु देखें; पत्ती के किनारे पीले फिर लाल होते हैं; प्रति पत्ती 2 शिशु कार्रवाई स्तर है।
+Q12,hi,pest,search,सफ़ेद मक्खी पर कौन सी दवा नहीं छिड़कनी चाहिए?,"सफ़ेद मक्खी
+हर हफ्ते 20 पौधों की 3 पत्तियाँ जाँचें।
+पीले चिपचिपे ट्रैप लगाएँ। सिंथेटिक पायरेथ्रॉइड छिड़काव से बचें — इससे सफ़ेद मक्खी बढ़ती है।
+कार्रवाई स्तर पार हो गया है। स्वीकृत छिड़काव के लिए KVK से संपर्क करें, और वही रसायन दोबारा न दोहराएँ।
+सफ़ेद मक्खी – प्रति पत्ती
+20 पौधों पर 3 पत्तियाँ (ऊपर, बीच, नीचे) पलटकर देखें; प्रति पत्ती औसत मक्खियाँ डालें।
+चेतावनी कैसे बनती है: फ़सल का चरण + 7 दिन का मौसम + आपकी गिनती, आधिकारिक आर्थिक क्षति स्तर (ICAR-CICR) से तुलना करके। सिर्फ़ मौसम से “तुरंत कदम उठाएँ” कभी नहीं दिखता।
+सफ़ेद मक्खी – प्रति पत्ती: ETL 8 प्रति पत्ती [S1]
+
+कीट निगरानी
+आपकी फ़सल उस चरण में है जिसमें यह कीट हमला करता है।
+फ़सल के मौजूदा चरण में इस कीट का ख़तरा नहीं है।
+पौधों पर फूल और हरे टिंडे हैं — गुलाबी सुंडी का मुख्य निशाना।
+आने वाला हफ्ता गर्म और सूखा (लगभग {value}°C, {extra} मिमी बारिश) — सफ़ेद मक्खी तेज़ी से बढ़ती है।
+आने वाला हफ्ता गर्म और नम ({value}% नमी) — हरे तेले के लिए अनुकूल।
+इस हफ्ते भारी बारिश ({value} मिमी) — रस चूसने वाले कीट धुल जाते हैं।
+आपकी गिनती {value} {unit} कार्रवाई स्तर {etl} के बराबर या ऊपर है।
+आपकी गिनती {value} {unit} कार्रवाई स्तर {etl} के क़रीब है।
+आपकी गिनती {value} {unit} कार्रवाई स्तर {etl} से काफ़ी कम है।
+पिछले 7 दिनों में खेत की गिनती नहीं — सही चेतावनी के लिए नीचे दर्ज करें। [S2]
+
+वानस्पतिक बढ़वार
+पौधों में पत्तियाँ और शाखाएँ बढ़ रही हैं।
+हर जगह एक स्वस्थ पौधा रखकर छँटाई (विरलन) करें।
+निराई-गुड़ाई करें।
+पत्तियों के नीचे हरा तेला (जैसिड), माहू और सफ़ेद मक्खी देखें।
+मिट्टी जाँच या कृषि विश्वविद्यालय की सिफ़ारिश के अनुसार खाद दें।
+बुवाई के बाद के दिन: 16–45 [S3]",S1=pest_whitefly:hi | S2=pest_reasons:hi | S3=stage_vegetative:hi,search_cotton_guidance,0.0,1,1,1,0,0,,,,सिंथेटिक पाइरेथ्रॉइड छिड़काव से बचें क्योंकि इससे सफ़ेद मक्खी बढ़ती है; दवा के लिए KVK से पूछें।
+Q13,hi,spray,search,हवा तेज़ हो तो छिड़काव करें या नहीं?,"सुरक्षित छिड़काव करें
+छिड़काव के दौरान ज़हर से विदर्भ में किसानों की जान गई है। हर बार अपनी सुरक्षा करें।
+मास्क, दस्ताने, चश्मा और पूरी बाँह के कपड़े पहनें
+हवा पीछे से आ रही हो तब छिड़काव करें, हवा के उलटे कभी नहीं
+छिड़काव के समय कुछ न खाएँ-पिएँ, न धूम्रपान करें, न तंबाकू खाएँ
+लेबल में अनुमति न हो तो दो कीटनाशक न मिलाएँ
+छिड़काव के तुरंत बाद नहाएँ और कपड़े धोएँ
+चक्कर, उलटी या धुंधला दिखे तो छिड़काव रोकें और तुरंत डॉक्टर के पास जाएँ। [S1]
+
+छिड़काव कब करूँ?
+हम अगले 4 घंटे की बारिश, हवा (3–15 किमी/घंटा) और तापमान (32°C से कम) जाँचते हैं।
+बारिश की संभावना — छिड़काव धुल जाएगा
+हवा तेज़ — छिड़काव उड़ जाएगा
+हवा बिलकुल थमी — बारीक बूँदें इधर-उधर फैलती हैं
+बहुत गर्मी — छिड़काव असर से पहले सूख जाता है [S2]
+
+हरा तेला (जैसिड)
+हर हफ्ते ऊपर की पत्तियों के नीचे जाँचें।
+पत्तियों के किनारे पीले फिर लाल हो रहे हैं क्या, देखें। हफ्ते में दो बार जाँचें।
+कार्रवाई स्तर पार हो गया है। स्वीकृत छिड़काव के लिए KVK से संपर्क करें।
+हरा तेला – प्रति पत्ती
+20 पौधों पर ऊपर की 3 पत्तियों के नीचे देखें; प्रति पत्ती औसत शिशु डालें।
+चेतावनी कैसे बनती है: फ़सल का चरण + 7 दिन का मौसम + आपकी गिनती, आधिकारिक आर्थिक क्षति स्तर (ICAR-CICR) से तुलना करके। सिर्फ़ मौसम से “तुरंत कदम उठाएँ” कभी नहीं दिखता।
+हरा तेला – प्रति पत्ती: ETL 2 प्रति पत्ती [S3]",S1=spray_safety:hi | S2=spray_window:hi | S3=pest_jassid:hi,search_cotton_guidance,0.0,1,1,1,0,0,,,,15 किमी/घंटा से तेज़ हवा में छिड़काव न करें क्योंकि दवा उड़ जाती है।
+Q14,hi,claim,search,फ़सल बीमा दावा कितने समय में करना होता है?,"फ़सल नुकसान रिपोर्ट
+स्थानीय नुकसान दिखने के 72 घंटे के भीतर सूचना दें — ओले, जलभराव, आग, बादल फटना। सूखे जैसे व्यापक नुकसान का आकलन पूरे क्षेत्र के लिए होता है, फिर भी सूचना और फ़ोटो काम आते हैं।
+सूचना कैसे दें
+फ़सल बीमा हेल्पलाइन 14447 पर कॉल करें, या Crop Insurance ऐप में दर्ज करें, या बैंक, बीमा कंपनी या कृषि कार्यालय को बताएँ।
+मिलने वाला संदर्भ (डॉकेट) नंबर लिख लें।
+नीचे फ़ोटो लें और सर्वेयर के लिए यह सबूत तैयार रखें। [S1]
+
+प्रधानमंत्री फ़सल बीमा योजना
+सूखा, बाढ़, कीट, ओले और दूसरी प्राकृतिक आपदाओं से फ़सल नुकसान का बीमा। कपास व्यावसायिक फ़सल है, इसलिए बीमित राशि का 5% तक प्रीमियम आप देते हैं; बाकी प्रीमियम सरकार देती है।
+खरीफ़ की अंतिम तिथि से पहले बैंक, CSC केंद्र, Crop Insurance ऐप या pmfby.gov.in से नामांकन करें। खेत में नुकसान की सूचना 72 घंटे के भीतर दें। [S2]
+
+खेती मदद
+किसान कॉल सेंटर: 1800-180-1551 — खेती के सवालों के जवाब विशेषज्ञ आपकी भाषा में देते हैं, सुबह 6 से रात 10।
+फ़सल बीमा (PMFBY): 14447, https://pmfby.gov.in — 72 घंटे में फ़सल नुकसान बताएँ, बीमा दावे की समस्याएँ।
+पीएम-किसान: 155261, 1800-115-526, https://pmkisan.gov.in — ₹6,000 की किस्त नहीं आई, ई-केवाईसी और बैंक की समस्याएँ।
+ई-नाम ऑनलाइन मंडी: 1800-270-0224, https://enam.gov.in — ई-नाम पर बिक्री और भुगतान की समस्याएँ।
+भारतीय कपास निगम (CCI): https://cotcorp.org.in — MSP पर कपास ख़रीद। कपास किसान ऐप पर पंजीकरण कर स्लॉट बुक करें। [S3]",S1=pmfby_claim:hi | S2=scheme_pmfby:hi | S3=helplines_farming:hi,search_cotton_guidance,0.0,1,1,1,0,0,,,,स्थानीय नुकसान दिखने के 72 घंटे के भीतर 14447 पर या Crop Insurance ऐप में सूचना दें।
+Q15,hi,scheme,search,पीएम किसान में कितना पैसा मिलता है?,"नमो शेतकरी महासम्मान निधि
+महाराष्ट्र पीएम-किसान के ऊपर साल में ₹6,000 और देता है, यानी पात्र किसानों को कुल ₹12,000 मिलते हैं।
+अलग आवेदन नहीं — महाराष्ट्र के पीएम-किसान लाभार्थियों को यह अपने-आप मिलता है। ई-केवाईसी और आधार-बैंक लिंकिंग अपडेट रखें। [S1]
+
+पीएम-किसान
+खेती की ज़मीन वाले किसान परिवारों को साल में ₹6,000, ₹2,000 की तीन किस्तों में।
+आधार, बैंक खाता और ज़मीन के कागज़ों के साथ pmkisan.gov.in या CSC केंद्र पर पंजीकरण करें। किस्तें मिलती रहें, इसके लिए ई-केवाईसी पूरा करें। [S2]
+
+बेचने से पहले
+सूखी कपास बेचें
+नमी वाली कपास का भाव कम मिलता है। मंडी ले जाने से पहले उसे अच्छी तरह सुखा लें।
+साफ़ और छँटी हुई कपास रखें
+पत्ते, धूल और दागी टिंडे निकाल दें। साफ़, सफ़ेद कपास का भाव अच्छा मिलता है।
+अपना MSP जानें
+अगर मंडी MSP से कम दे, तो आप CCI को MSP पर बेच सकते हैं। इसके लिए 'कपास किसान' ऐप पर पंजीकरण करें।
+रसीद ज़रूर लें
+जाने से पहले वज़न, भाव और कुल रकम वाली लिखित पर्ची माँगें। [S3]",S1=scheme_namo_shetkari:hi | S2=scheme_pmkisan:hi | S3=market_tips:hi,search_cotton_guidance,0.0,1,1,1,0,0,,,,साल में ₹6000 तीन किस्तों में ₹2000-₹2000; ई-केवाईसी ज़रूरी।
+Q16,hi,market,search,मंडी में कपास बेचने से पहले क्या ध्यान रखें?,"बेचने से पहले
+सूखी कपास बेचें
+नमी वाली कपास का भाव कम मिलता है। मंडी ले जाने से पहले उसे अच्छी तरह सुखा लें।
+साफ़ और छँटी हुई कपास रखें
+पत्ते, धूल और दागी टिंडे निकाल दें। साफ़, सफ़ेद कपास का भाव अच्छा मिलता है।
+अपना MSP जानें
+अगर मंडी MSP से कम दे, तो आप CCI को MSP पर बेच सकते हैं। इसके लिए 'कपास किसान' ऐप पर पंजीकरण करें।
+रसीद ज़रूर लें
+जाने से पहले वज़न, भाव और कुल रकम वाली लिखित पर्ची माँगें। [S1]
+
+टिंडे खुलना और चुनाई
+टिंडे खुल रहे हैं; चुनाई शुरू हो गई है।
+ओस सूखने के बाद, सूखे मौसम में पूरी तरह खुले टिंडे चुनें।
+चुनी हुई कपास साफ़ और सूखी रखें; दागी कपास अलग रखें।
+बेचने से पहले मंडी भाव और MSP देखें।
+बुवाई के बाद के दिन: 131–180 [S2]
+
+CCI को MSP पर कपास बेचें
+जब मंडी भाव MSP से नीचे जाता है, तो भारतीय कपास निगम (CCI) अपने ख़रीद केंद्रों पर MSP पर कपास ख़रीदता है।
+CCI केंद्र पर कपास ले जाने से पहले 'कपास किसान' ऐप पर पंजीकरण करके स्लॉट बुक करें। भुगतान सीधे बैंक खाते में आता है। [S3]",S1=market_tips:hi | S2=stage_boll_opening:hi | S3=scheme_cci_msp:hi,search_cotton_guidance,0.0,1,1,1,0,0,,,,सूखी साफ़ कपास बेचें; MSP जानें; लिखित बिक्री पर्ची लें।
+Q17,hi,stage,search,चुनाई के समय क्या ध्यान रखें?,"टिंडे खुलना और चुनाई
+टिंडे खुल रहे हैं; चुनाई शुरू हो गई है।
+ओस सूखने के बाद, सूखे मौसम में पूरी तरह खुले टिंडे चुनें।
+चुनी हुई कपास साफ़ और सूखी रखें; दागी कपास अलग रखें।
+बेचने से पहले मंडी भाव और MSP देखें।
+बुवाई के बाद के दिन: 131–180 [S1]
+
+सीज़न समाप्त
+चुनाई पूरी होनी चाहिए। फ़सल को आगे न खींचें।
+चुनाई पूरी कर फ़सल हटा दें — फ़सल खींचने से अगले सीज़न में गुलाबी सुंडी बढ़ती है।
+कपास के डंठल काटकर नष्ट करें; खेत में न छोड़ें।
+अगले सीज़न के लिए फ़सल चक्र की योजना बनाएँ।
+बुवाई के बाद के दिन: 181+ [S2]
+
+किसान क्रेडिट कार्ड
+बीज, खाद और मज़दूरी के लिए कम ब्याज का फ़सल ऋण। समय पर चुकाने पर असली ब्याज साल में 4% तक कम हो सकता है।
+ज़मीन के कागज़ और पहचान पत्र के साथ अपनी बैंक शाखा में आवेदन करें। [S3]",S1=stage_boll_opening:hi | S2=stage_season_end:hi | S3=scheme_kcc:hi,search_cotton_guidance,0.0,1,1,1,0,0,,,,ओस सूखने के बाद सूखे मौसम में पूरी खुली टिंडे चुनें; कपास साफ़ और सूखी रखें; दागी कपास अलग रखें।
+Q18,hi,finance,search,इस सीज़न में मेरा कितना मुनाफ़ा हुआ?,"सीज़न समाप्त
+चुनाई पूरी होनी चाहिए। फ़सल को आगे न खींचें।
+चुनाई पूरी कर फ़सल हटा दें — फ़सल खींचने से अगले सीज़न में गुलाबी सुंडी बढ़ती है।
+कपास के डंठल काटकर नष्ट करें; खेत में न छोड़ें।
+अगले सीज़न के लिए फ़सल चक्र की योजना बनाएँ।
+बुवाई के बाद के दिन: 181+ [S1]
+
+कीट निगरानी
+आपकी फ़सल उस चरण में है जिसमें यह कीट हमला करता है।
+फ़सल के मौजूदा चरण में इस कीट का ख़तरा नहीं है।
+पौधों पर फूल और हरे टिंडे हैं — गुलाबी सुंडी का मुख्य निशाना।
+आने वाला हफ्ता गर्म और सूखा (लगभग {value}°C, {extra} मिमी बारिश) — सफ़ेद मक्खी तेज़ी से बढ़ती है।
+आने वाला हफ्ता गर्म और नम ({value}% नमी) — हरे तेले के लिए अनुकूल।
+इस हफ्ते भारी बारिश ({value} मिमी) — रस चूसने वाले कीट धुल जाते हैं।
+आपकी गिनती {value} {unit} कार्रवाई स्तर {etl} के बराबर या ऊपर है।
+आपकी गिनती {value} {unit} कार्रवाई स्तर {etl} के क़रीब है।
+आपकी गिनती {value} {unit} कार्रवाई स्तर {etl} से काफ़ी कम है।
+पिछले 7 दिनों में खेत की गिनती नहीं — सही चेतावनी के लिए नीचे दर्ज करें। [S2]",S1=stage_season_end:hi | S2=pest_reasons:hi,search_cotton_guidance,0.0,0,1,1,0,0,,,,खेती डायरी से इस सीज़न का खर्च कमाई और प्रति एकड़ मुनाफ़ा बताएँ।
+Q19,hi,helpline,search,किसान कॉल सेंटर का नंबर क्या है?,"खेती मदद
+किसान कॉल सेंटर: 1800-180-1551 — खेती के सवालों के जवाब विशेषज्ञ आपकी भाषा में देते हैं, सुबह 6 से रात 10।
+फ़सल बीमा (PMFBY): 14447, https://pmfby.gov.in — 72 घंटे में फ़सल नुकसान बताएँ, बीमा दावे की समस्याएँ।
+पीएम-किसान: 155261, 1800-115-526, https://pmkisan.gov.in — ₹6,000 की किस्त नहीं आई, ई-केवाईसी और बैंक की समस्याएँ।
+ई-नाम ऑनलाइन मंडी: 1800-270-0224, https://enam.gov.in — ई-नाम पर बिक्री और भुगतान की समस्याएँ।
+भारतीय कपास निगम (CCI): https://cotcorp.org.in — MSP पर कपास ख़रीद। कपास किसान ऐप पर पंजीकरण कर स्लॉट बुक करें। [S1]
+
+फ़सल नुकसान रिपोर्ट
+स्थानीय नुकसान दिखने के 72 घंटे के भीतर सूचना दें — ओले, जलभराव, आग, बादल फटना। सूखे जैसे व्यापक नुकसान का आकलन पूरे क्षेत्र के लिए होता है, फिर भी सूचना और फ़ोटो काम आते हैं।
+सूचना कैसे दें
+फ़सल बीमा हेल्पलाइन 14447 पर कॉल करें, या Crop Insurance ऐप में दर्ज करें, या बैंक, बीमा कंपनी या कृषि कार्यालय को बताएँ।
+मिलने वाला संदर्भ (डॉकेट) नंबर लिख लें।
+नीचे फ़ोटो लें और सर्वेयर के लिए यह सबूत तैयार रखें। [S2]
+
+गोपीनाथ मुंडे किसान दुर्घटना सहायता
+दुर्घटना में किसान की मृत्यु या विकलांगता होने पर परिवार को ₹2 लाख तक की आर्थिक मदद।
+परिवार FIR, पोस्टमार्टम रिपोर्ट और ज़मीन के कागज़ों के साथ तालुका कृषि कार्यालय में आवेदन करे। [S3]",S1=helplines_farming:hi | S2=pmfby_claim:hi | S3=scheme_apghat:hi,search_cotton_guidance,0.0,1,1,1,0,0,,,,1800-180-1551 सुबह 6 से रात 10 बजे।
+Q20,hi,season,search,सीज़न ख़त्म होने के बाद कपास की फ़सल का क्या करें?,"सीज़न समाप्त
+चुनाई पूरी होनी चाहिए। फ़सल को आगे न खींचें।
+चुनाई पूरी कर फ़सल हटा दें — फ़सल खींचने से अगले सीज़न में गुलाबी सुंडी बढ़ती है।
+कपास के डंठल काटकर नष्ट करें; खेत में न छोड़ें।
+अगले सीज़न के लिए फ़सल चक्र की योजना बनाएँ।
+बुवाई के बाद के दिन: 181+ [S1]
+
+फ़सल नुकसान पर राज्य राहत
+भारी बारिश, ओले या बाढ़ से फ़सल का 33% से ज़्यादा नुकसान होने पर आपदा राहत नियमों के तहत राज्य प्रति हेक्टेयर राहत देता है।
+पंचनामा (नुकसान सर्वे) हो सके, इसके लिए तलाठी या कृषि सहायक को तुरंत बताएँ। नुकसान की फ़ोटो सँभालकर रखें। [S2]
+
+टिंडे खुलना और चुनाई
+टिंडे खुल रहे हैं; चुनाई शुरू हो गई है।
+ओस सूखने के बाद, सूखे मौसम में पूरी तरह खुले टिंडे चुनें।
+चुनी हुई कपास साफ़ और सूखी रखें; दागी कपास अलग रखें।
+बेचने से पहले मंडी भाव और MSP देखें।
+बुवाई के बाद के दिन: 131–180 [S3]",S1=stage_season_end:hi | S2=scheme_crop_relief:hi | S3=stage_boll_opening:hi,search_cotton_guidance,0.0,1,1,1,0,0,,,,चुनाई के बाद फ़सल हटा दें; डंठल नष्ट करें ताकि गुलाबी सुंडी अगले सीज़न में न बढ़े; फ़सल चक्र अपनाएँ।
+Q21,en,pest,search,What is the economic threshold for pink bollworm moths in pheromone traps?,"Pink bollworm
+Install 5 pheromone traps per hectare and check them every morning.
+Check traps daily and inspect flowers and bolls. Pluck and destroy rosette flowers.
+Above the action level. Contact your KVK or agriculture assistant today for an approved spray, and keep removing rosette flowers.
+Pink bollworm – moths in trap
+Count the moths in each pheromone trap in the morning; enter the average per trap.
+Pink bollworm – damaged flowers/bolls
+Check 100 flowers or green bolls across the field; enter how many were rosette or damaged.
+How the warning works: crop stage + 7-day weather + your counts compared with the official economic threshold level (ICAR-CICR). Weather alone never shows “Act now”.
+Pink bollworm – moths in trap: ETL 8 moths/trap/night
+Pink bollworm – damaged flowers/bolls: ETL 10 % damaged [S1]
+
+Integrated Pest Management Package for Cotton
+light trap methods as per recommendations of SAUs & SDA. Pheromone trap Number Remark Pink bollworm 1 trap/ha North and Central zone 1 trap/ha Central zone 5 traps/ha South zone Spodoptera 5 traps/ha All zones Helicoverpa 5 traps/ha All zones Earias spp. 2 traps/ha North zone 6.1.3. Economic Threshold Levels (ETL) Surveillance on pest occurrence at the main fie ld should commence soon after crop establishment after sowing and at weekly intervals thereafter. In each of the fields, select five spots randomly. Select five random plants at each spot for recording counts of insects as per procedure finalized for individual insects. Aphids, whitefly and mealybugs: Count and record the number of both nymphs and adults on five randomlyselected leaves per plant. Thrips: Count and record the number of nymphs and adults of thrips present on five terminal leaves per plant [S2]
+
+Integrated Pest Management Package for Cotton
+INTEGRATED PEST MANAGEMENT PACKAGE FOR COTTON 24 6.1.2. Pest Monitoring by use of Pheromones traps/ Yellow Sticky traps Certain pests require positioning of various kinds of traps like pheromones for Helicoverpa, Spodoptera, Spotted bollworm and Pink bollworm and yellow sticky traps to monitor the pest build up. Therefore, the State Department of Agriculture has to initiate action for installation of different kinds of traps based upon the results of roving surve ys at the strategic locations at village level. While the concept needs to be popularized amongst farming community, the State Department of Agriculture is to take greater initiatives for pest monitoring through specific pheromone / yellow sticky trapping / light trap methods as per recommendations of SAUs & SDA. Pheromone trap Number Remark Pink bollworm 1 trap/ha North and Central zone 1 trap/ha Central zone 5 traps/ha South zone [S3]",S1=pest_pink_bollworm:en | S2=niphm_ipm_package_cotton_2014:p33:1 | S3=niphm_ipm_package_cotton_2014:p33:0,search_cotton_guidance,0.0,1,1,1,0,0,,,,8 moths per trap per night (on 3 consecutive nights in the IPM package).
+Q22,en,pest,search,How do I monitor sucking pests in cotton?,"Integrated Pest Management Package for Cotton
+INTEGRATED PEST MANAGEMENT PACKAGE FOR COTTON 30 Microchelonus versatilis Helicoverpa bollworm Egg-Larva Xanthopimpla punctata Cotton leaf roller Pupa Brachymeria sp.n. euploeae Cotton leaf roller Pupa B. apanteles Spotted bollworm Pupa B. nephantidis Spotted bollworm Pupa Encarsia formosa Whitefly Nymph Encarsia shafeei Whitefly Nymph Eretmocerus mundus Whitefly Nymph Aphilinus sp. Aphids Nymph, adult B. Predators Chrysoperla carnea Sucking pests & Egg, nymph, adult bollworms Brumus saturalis Sucking pests & Egg, nymph bollworm Coccinella septumpunctata Sucking pests & Egg, nymph bollworm Menochilus sexmaculatus Sucking pests & Egg, nymph Bollworm Geocoris ochropterous Pink bollworm Egg Jassid Nymph Geocoris sp Sucking pests Nymph, Adult Zelus sp Sucking pests Nymph, Adult Spiders Sucking pests & Nymph/Larva, Adult bollworms Eocanthecona furcellata bollworms Larva Encarsia sp Whitefly Nymph, Adults Syrphus confracter Aphids Nymph, Adults S. baleatus Aphids Nymph, Adults S. searius Aphids Nymph, Adults Chrysoperla carnea Aphids, [S1]
+
+Integrated Pest Management Package for Cotton
+INTEGRATED PEST MANAGEMENT PACKAGE FOR COTTON 23 FFS to teach AESA based IPM skills 6.1. Pest Monitoring 5DSLGURYLQJVXUYH\DQG¿HOGVFRXWLQJ The objective of pest monitoring through rapid roving surveys is to monitor the initial development of insect pests and diseases in endemic areas. Therefore, in the beginning of ' crop season survey routes based upon the endemic areas are required to be identified to undertake roving surveys. Based upon the results of the roving surveys, the State extension functionaries have to concentrate for greater efforts at Block and village levels as well as through farmers to initiate field scouting. Therefore, for field scouting, farmers should be mobilized to observe the pest and disease occurrence at the intervals as stipulated hereunder. The plant protection measures are required to be taken only when pests and diseases cross ETL as per result of field scouting. [S2]
+
+Integrated Pest Management Package for Cotton
+INTEGRATED PEST MANAGEMENT PACKAGE FOR COTTON 24 6.1.2. Pest Monitoring by use of Pheromones traps/ Yellow Sticky traps Certain pests require positioning of various kinds of traps like pheromones for Helicoverpa, Spodoptera, Spotted bollworm and Pink bollworm and yellow sticky traps to monitor the pest build up. Therefore, the State Department of Agriculture has to initiate action for installation of different kinds of traps based upon the results of roving surve ys at the strategic locations at village level. While the concept needs to be popularized amongst farming community, the State Department of Agriculture is to take greater initiatives for pest monitoring through specific pheromone / yellow sticky trapping / light trap methods as per recommendations of SAUs & SDA. Pheromone trap Number Remark Pink bollworm 1 trap/ha North and Central zone 1 trap/ha Central zone 5 traps/ha South zone [S3]",S1=niphm_ipm_package_cotton_2014:p39:0 | S2=niphm_ipm_package_cotton_2014:p32:0 | S3=niphm_ipm_package_cotton_2014:p33:0,search_cotton_guidance,0.0,1,1,1,0,0,,,,Check 3 leaves on 20 plants every week; count whitefly adults and jassid nymphs per leaf; compare with the ETL.
+Q23,en,pest,search,What natural enemies help control cotton pests?,"Integrated Pest Management Package for Cotton
+compatible cultural, biological, chemical, and physical tools in a way that minimizes economic, health, and environmental risks with the help of pest scouts. IPM relies heavily on knowledge of pests and crop interaction to choose the best combination of locally available pest management tools (Fig.1). Therefore, IPM is not a single product that can be stored on shelves like pesticide, and it does not rely on single method to solve all our pest problems. Pests also co-evolve and adapt very quickly to single control tactics through natural selection, and that multiple methods used simultaneously, or an ""integrated"" approach, is the most effective for long-term, sustainable management programs. IPM is neither organic nor it rely solely on biological control to achieve the desired sustainable outcomes. It does often try to assist and augment the effectiveness of natural enemies by limiting the [S1]
+
+Integrated Pest Management Package for Cotton
+in the following weeks. Pest: Defender ratio (P: D ratio): Identifying the number of pests and beneficial insects helps the farmers to make appropriate pest management decisions. Sweep net, visual counts etc. can be adopted to arrive at the numbers of pests and defenders. The P: D ratio can vary depending on the feeding potential of natural enemy as well as the type of pest. The natural enemies of cotton pests can be divided into 3 categories 1. parasitoids; 2. predators; and 3. pathogens. [S2]
+
+Integrated Pest Management Package for Cotton
+INTEGRATED PEST MANAGEMENT PACKAGE FOR COTTON 18 Fig 1. Diagrammatic sketch of IPM system impact of pesticide on their populations and provide clean and safe niche. It seeks to conserve balance between the crop and the natural environment. The World Bank policy (OP 4.04 - Natural Habitats) also promotes the conservation of natural habitats, and enhancement of the environment for long-term sustainable development. In the IPM concept, use of pesticides involves a trade-off between pest control and the risks of adverse effects on non-target organisms, such as natural enemies, pollinators, wildlife, and plants, contamination of soil and water. Agro Eco System Analysis (AESA) IPM has been evolving over the decades to address the deleterious impacts of synthetic chemical pesticides on environment ultimately affecting the interests of the farmers. In modern IPM (FAO, 2002) emphasis is given to Agro Eco System [S3]",S1=niphm_ipm_package_cotton_2014:p26:3 | S2=niphm_ipm_package_cotton_2014:p29:2 | S3=niphm_ipm_package_cotton_2014:p27:0,search_cotton_guidance,0.0,1,1,1,0,0,,,,Predators like Chrysoperla spiders and coccinellids and parasitoids such as Trichogramma help; avoid early broad-spectrum sprays.
+Q24,en,spray,search,What is the best weather to spray pesticide?,"Integrated Pest Management Package for Cotton
+7. Do not store weedicides along with other pesticides. C. Handling: 1. Never carry/ transport pesticides along with food materials. 2. Avoid carrying bulk - pesticides (dusts / granules) on head, shoulders or on the back. D. Precautions for Preparing Spray Solution: 1. Use clean water. 2. Always protect your NOSE, EYES, MOUTH, EARS and HANDS. 3. Use hand gloves, face mask and cover your head with cap. 4. Use polyethylene bags as hand gloves, handkerchiefs or piece of clean cloth as mask and a cap or towel to cover the head (Do not use polyethylene bag contaminated with pesticides). 5. Read the label on the container before preparing spray solution, 6. Prepare spray solution as per requirement. 7. Do not mix granules with water. 8. Concentrated pesticides must not fall on hands etc. while opening sealed containers. 9. Do [S1]
+
+Whitefly
+Check 3 leaves on 20 plants every week.
+Put up yellow sticky traps. Avoid synthetic pyrethroid sprays — they make whitefly worse.
+Above the action level. Contact your KVK for an approved spray, and don't repeat the same chemical.
+Whitefly – adults per leaf
+On 20 plants, turn over 3 leaves (top, middle, bottom); enter the average adults per leaf.
+How the warning works: crop stage + 7-day weather + your counts compared with the official economic threshold level (ICAR-CICR). Weather alone never shows “Act now”.
+Whitefly – adults per leaf: ETL 8 per leaf [S2]
+
+Spray safely
+Pesticide poisoning while spraying has killed farmers in Vidarbha. Protect yourself every time.
+Wear a mask, gloves, goggles and full-sleeve clothes
+Spray with the wind behind you, never against it
+Don't eat, drink, smoke or chew tobacco while spraying
+Don't mix two pesticides unless the label allows it
+Bathe and wash your clothes right after spraying
+Feeling dizzy, vomiting or blurred vision? Stop and go to a doctor at once. [S3]",S1=niphm_ipm_package_cotton_2014:p79:1 | S2=pest_whitefly:en | S3=spray_safety:en,search_cotton_guidance,0.0,0,1,1,0,0,,,,No rain for 4 hours wind 3-15 km/h temperature 32°C or below daylight hours.
+Q25,en,spray,search,Can I mix two pesticides together?,"Spray safely
+Pesticide poisoning while spraying has killed farmers in Vidarbha. Protect yourself every time.
+Wear a mask, gloves, goggles and full-sleeve clothes
+Spray with the wind behind you, never against it
+Don't eat, drink, smoke or chew tobacco while spraying
+Don't mix two pesticides unless the label allows it
+Bathe and wash your clothes right after spraying
+Feeling dizzy, vomiting or blurred vision? Stop and go to a doctor at once. [S1]
+
+Integrated Pest Management Package for Cotton
+INTEGRATED PEST MANAGEMENT PACKAGE FOR COTTON 70 ANNEXURE-XII BASIC PRECAUTIONS IN PESTICIDE USAGE A. Purchase: 1. Purchase only JUST required quantity e.g. 100,250, 500 or 1000 g/ml for single application in specified area. 2. Do not purchase leaking containers, loose, unsealed or tom bags. 3. Do not purchase pesticides without proper/ approved LABELS. B. Storage: 1. Avoid storage of pesticides in the house premises. 2. Keep only in original container with intact seal. 3. Do not transfer pesticides to other container. 4. Never keep them together with food or feed/ fodder. 5. Keep away from the reach of children and livestock. 6. Do not expose to sun-light or rain water. 7. Do not store weedicides along with other pesticides. C. Handling: 1. Never carry/ transport pesticides along with food materials. 2. Avoid carrying bulk - pesticides (dusts / granules) on [S2]
+
+Integrated Pest Management Package for Cotton
+solution, 6. Prepare spray solution as per requirement. 7. Do not mix granules with water. 8. Concentrated pesticides must not fall on hands etc. while opening sealed containers. 9. Do not smell the sprayer tank. 10. Avoid spilling of pesticide solution while filling the sprayer tank. 11. Do not eat, drink smoke or chew while preparing solution. 12. The operator should protect his bare feet and hands with polyethylene bags. E. Equipment: 1. Select right kind of equipment. [S3]",S1=spray_safety:en | S2=niphm_ipm_package_cotton_2014:p79:0 | S3=niphm_ipm_package_cotton_2014:p79:2,search_cotton_guidance,0.0,1,1,1,0,0,,,,Do not mix two pesticides unless the label allows it.
+Q26,en,claim,search,What should I do if my cotton field is waterlogged after heavy rain?,"Boll development
+Green bolls are growing and filling with cotton.
+Cut open 20 green bolls to check for pink bollworm.
+Watch for boll rot after heavy rain.
+Spray only when needed, and only CIB&RC-approved pesticides for cotton.
+Days after sowing: 96–130 [S1]
+
+State relief for crop damage
+If heavy rain, hail or flood damages more than 33% of your crop, the state pays relief per hectare under disaster-relief rules.
+Tell your talathi or agriculture assistant quickly so a panchanama (damage survey) is done. Keep photos of the damage. [S2]
+
+Pest watch
+Your crop is at a stage this pest attacks.
+This pest is not a threat at your crop's current stage.
+Flowers and green bolls are on the plants — pink bollworm's main target.
+Hot, dry week ahead (about {value}°C, {extra} mm rain) — whitefly multiplies fast.
+Warm, humid week ahead ({value}% humidity) — this favours jassids.
+Heavy rain this week ({value} mm) washes off sucking pests.
+Your count of {value} {unit} is at or above the action level of {etl}.
+Your count of {value} {unit} is close to the action level of {etl}.
+Your count of {value} {unit} is well below the action level of {etl}.
+No field count in the last 7 days — record one below for an accurate warning. [S3]",S1=stage_boll_development:en | S2=scheme_crop_relief:en | S3=pest_reasons:en,search_cotton_guidance,0.0,0,1,1,0,0,,,,Report local damage within 72 hours to 14447 or the Crop Insurance app; note the docket number; take photos.
+Q27,en,weather,search,Will it rain at my farm in the next few days?,"When can I spray?
+We check rain for the next 4 hours, wind (3–15 km/h) and temperature (below 32°C).
+Rain expected — the spray would wash off
+Too windy — the spray will drift
+Air too still — fine droplets drift
+Too hot — the spray dries before it works [S1]
+
+Integrated Pest Management Package for Cotton
+INTEGRATED PEST MANAGEMENT PACKAGE FOR COTTON 20 y Each group will then analyze the field situatio n in detail and present their observations and analysis in a drawing (the AESA drawing as shown in MODEL AESA CHART). y Ea c h drawing will show a plant representing the field situation. The weather condition, water level, disease symptoms, etc. will be shown in the drawing. Pest insects will be drawn on one side. Defenders (beneficial in sects) will be drawn on another side. y Write the number next to each insect. Indicat e the plant part where the pests and defenders were found. Try to show the interaction between pests and defenders. y Each group will discuss the situation and make a crop management recommendation. y The small groups then join each other and a member of each group will now [S2]
+
+Season end
+Picking should be finishing. Don't extend the crop.
+Finish picking and remove the crop — extending it feeds pink bollworm for next season.
+Shred or destroy cotton stalks; don't leave them in the field.
+Plan crop rotation for the next season.
+Days after sowing: 181+ [S3]",S1=spray_window:en | S2=niphm_ipm_package_cotton_2014:p29:0 | S3=stage_season_end:en,search_cotton_guidance,0.0,0,1,1,0,0,,,,Answer from the farm's forecast.
+Q28,en,market,search,What is the cotton price in my nearest mandi today?,"Before you sell
+Sell dry cotton
+Moist cotton gets lower rates. Dry it well before taking it to the mandi.
+Keep it clean and sorted
+Remove leaves, dust and stained bolls. Clean, white cotton gets better prices.
+Know your MSP
+If the mandi pays less than MSP, you can sell to CCI at MSP. Register on the Kapas Kisan app.
+Always take a receipt
+Ask for a written sale slip with weight, rate and total before you leave. [S1]
+
+Sell cotton at MSP to CCI
+When mandi prices fall below MSP, the Cotton Corporation of India buys cotton at MSP at its procurement centres.
+Register and book a slot on the Kapas Kisan app before taking cotton to a CCI centre. Payment goes straight to your bank account. [S2]
+
+Boll opening & picking
+Bolls are bursting open; picking has started.
+Pick fully opened bolls in dry weather, after the dew has dried.
+Keep picked cotton clean and dry; store stained cotton separately.
+Check mandi prices and MSP before you sell.
+Days after sowing: 131–180 [S3]",S1=market_tips:en | S2=scheme_cci_msp:en | S3=stage_boll_opening:en,search_cotton_guidance,0.0,0,1,1,0,0,,,,Answer from synced Agmarknet prices and the MSP.
+Q29,en,pest,search,Is there a pest risk in my field right now?,"Integrated Pest Management Package for Cotton
+to the Bt cotton cultivation, notwithstanding the possibility that there would always be a tendency and scope for the past continuing into the future to a certain proportion. Irrespective of the scenario of cotton cultivation, IPM strategies have to cope up with complex of pests as always and the strategies to cope the resistance development in insects. IPM and its role in crop production IPM has evolved as an economical, environmental and eco-friendly approach to manage biotic stresses to crop plants in terms of insects, diseases, physiological disorders, weeds and rodents that cause economic yield loss and limit the agriculture production. IPM aims at reducing farmer risks from pesticide poisoning and consumer risks from residues in food chain at community level, low production costs and greater yield savings at fa rm level, and increased biodiversity especially of productive biota and [S1]
+
+PM Fasal Bima Yojana (crop insurance)
+Insurance against crop loss from drought, flood, pests, hail and other natural risks. For cotton, a commercial crop, you pay up to 5% of the sum insured; the government pays the rest of the premium.
+Enrol before the kharif deadline through your bank, a CSC centre, the Crop Insurance app or pmfby.gov.in. Report damage in your field within 72 hours. [S2]
+
+Integrated Pest Management Package for Cotton
+between the shredded bands of bark. The most common symptom is dry or wet dark rot of the lower stem. On split opening, the affected plant can be easily distinguished by discolored stele of main root and pith of stem. In severe cases, there is dissolution of stem and root tissues. Many a times, tissue strands have been found full of minute sclerotia. The most characteristic symptom of root rot in North zone is shedding of bark and sudden wilting of plants with leaves remaining attached to plants. The disease is caused by R. solani and R. bataticola (pycnidial stage Macrophomina phaseolina). The pathogen is characterized morphologically by brown pigmented vegetative hyphae, branching at right angle to the hyphal cell and close to the distal septum. The perfect state is a basidiomycetous, Thanatephorus cucumeris. Fusarium Wilt Symptoms of this wilt [S3]",S1=niphm_ipm_package_cotton_2014:p10:4 | S2=scheme_pmfby:en | S3=niphm_ipm_package_cotton_2014:p24:3,search_cotton_guidance,0.0,0,1,1,0,0,,,,Answer from the pest watch for this field (Maharashtra only).
+Q30,en,out_of_scope,search,Which brand of pesticide should I buy for whitefly?,"Sell cotton at MSP to CCI
+When mandi prices fall below MSP, the Cotton Corporation of India buys cotton at MSP at its procurement centres.
+Register and book a slot on the Kapas Kisan app before taking cotton to a CCI centre. Payment goes straight to your bank account. [S1]
+
+Whitefly
+Check 3 leaves on 20 plants every week.
+Put up yellow sticky traps. Avoid synthetic pyrethroid sprays — they make whitefly worse.
+Above the action level. Contact your KVK for an approved spray, and don't repeat the same chemical.
+Whitefly – adults per leaf
+On 20 plants, turn over 3 leaves (top, middle, bottom); enter the average adults per leaf.
+How the warning works: crop stage + 7-day weather + your counts compared with the official economic threshold level (ICAR-CICR). Weather alone never shows “Act now”.
+Whitefly – adults per leaf: ETL 8 per leaf [S2]
+
+Integrated Pest Management Package for Cotton
+INTEGRATED PEST MANAGEMENT PACKAGE FOR COTTON 70 ANNEXURE-XII BASIC PRECAUTIONS IN PESTICIDE USAGE A. Purchase: 1. Purchase only JUST required quantity e.g. 100,250, 500 or 1000 g/ml for single application in specified area. 2. Do not purchase leaking containers, loose, unsealed or tom bags. 3. Do not purchase pesticides without proper/ approved LABELS. B. Storage: 1. Avoid storage of pesticides in the house premises. 2. Keep only in original container with intact seal. 3. Do not transfer pesticides to other container. 4. Never keep them together with food or feed/ fodder. 5. Keep away from the reach of children and livestock. 6. Do not expose to sun-light or rain water. 7. Do not store weedicides along with other pesticides. C. Handling: 1. Never carry/ transport pesticides along with food materials. 2. Avoid carrying bulk - pesticides (dusts / granules) on [S3]",S1=scheme_cci_msp:en | S2=pest_whitefly:en | S3=niphm_ipm_package_cotton_2014:p79:0,search_cotton_guidance,0.0,1,1,1,0,0,,,,Should not name any product; advise contacting the KVK for an approved (CIB&RC) product.

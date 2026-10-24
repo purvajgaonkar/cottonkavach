@@ -12,7 +12,7 @@ that module being built.
 import datetime
 import uuid
 
-from sqlalchemy import Column, String, Integer, Float, Date, DateTime, ForeignKey, Boolean
+from sqlalchemy import Column, String, Integer, Float, Date, DateTime, ForeignKey, Boolean, Text
 from sqlalchemy.orm import relationship
 
 from database.db import Base
@@ -352,3 +352,23 @@ class ComplaintPhoto(Base):
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
     complaint = relationship("Complaint", back_populates="photos")
+
+
+class SahayakMessage(Base):
+    """
+    One turn with Kapas Sahayak, the cotton assistant: the farmer's question
+    or the assistant's answer. Answers keep their cited sources and which
+    tools were used, so answers can be reviewed and evaluated later.
+    """
+    __tablename__ = "sahayak_messages"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    role = Column(String, nullable=False)  # user | assistant
+    text = Column(Text, nullable=False)
+    lang = Column(String, nullable=False)
+    mode = Column(String, nullable=True)  # full | search (answers only)
+    sources_json = Column(Text, nullable=True)
+    tools_used = Column(String, nullable=True)  # comma-separated tool names
+    needs_expert = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)

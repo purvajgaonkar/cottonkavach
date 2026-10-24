@@ -36,6 +36,8 @@ numpy==2.2.6
 pillow==12.3.0
 propcache==0.5.2
 pydantic==2.9.2
+# Only for rebuilding the Kapas Sahayak knowledge index from PDFs (services/sahayak/build.py).
+pypdf==6.19.0
 pydantic_core==2.23.4
 PyJWT==2.13.0
 python-dotenv==1.0.1

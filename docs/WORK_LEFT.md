@@ -1,6 +1,6 @@
 # CottonKavach — Work Left
 
-_Last updated: 4 Oct 2026_
+_Last updated: 24 Oct 2026_
 
 This is the to-do list for the final-year project. It starts with what is
 already built, then lists what is left in priority order. Module numbers
@@ -36,26 +36,26 @@ refer to the [project plan](KapasKavach%20–%20Updated%20Project%20Plan.md).
 
 ## 1. Research core — needed to complete the project
 
-These are what the project is graded on. Nothing here is built yet.
+These are what the project is graded on. Kapas Sahayak and its evaluation script were built on 24 Oct 2026; the evaluation itself still needs real questions and an agronomist.
 
-- [ ] **Kapas Sahayak — the Marathi RAG assistant** (research contribution)
-  - [ ] Collect the knowledge base: ICAR-CICR cotton package of practices,
+- [x] **Kapas Sahayak — the Marathi RAG assistant** (research contribution) — `/assistant` page, `backend/services/sahayak/`
+  - [~] Collect the knowledge base. **Done:** Govt. of India IPM Package for Cotton (NIPHM/DPPQ&S, 2014) + the app's own guidance in EN/MR/HI. **Still to add** (drop in `backend/knowledge/sources/`): ICAR-CICR cotton package of practices,
         PDKV Akola / VNMKV Parbhani / MPKV Rahuri advisories, weekly
         Maharashtra agro-met advisories, PMFBY and MahaDBT guidelines,
         CIB&RC-approved pesticide labels. Check which exist in Marathi.
-  - [ ] Split documents into passages, embed them, store them in a vector index.
-  - [ ] Answer questions with citations to the source document (module 15).
-  - [ ] Make it stage-aware: pass the farm's growth stage, location and weather.
-  - [ ] Let it call the existing modules as tools (crop stage, weather, pest
-        risk, mandi price, schemes, scan result).
-  - [ ] Voice in and voice out in Marathi, Hindi and English; handle Varhadi.
-  - [ ] Send low-confidence answers to the KVK expert queue instead of guessing.
+  - [x] Split documents into passages and index them (BM25 keyword search; pesticide dose tables left out).
+  - [x] Answer questions with citations to the source document (module 15).
+  - [x] Make it stage-aware: pass the farm's growth stage, location and weather.
+  - [x] Let it call the existing modules as tools (farm and crop stage, weather, pest
+        risk, mandi price, schemes, farm accounts). Scan results not yet.
+  - [x] Voice in and voice out in Marathi, Hindi and English. [ ] Varhadi not tested.
+  - [x] Low-confidence answers point to the KVK / Kisan Call Centre (not yet into the expert queue, which is scan-based).
 - [ ] **Evaluation**
   - [ ] Test set of 200–300 real cotton questions in Marathi, with reference
-        answers checked by an agronomist.
-  - [ ] Compare three systems: plain LLM, general-crop RAG, CottonKavach.
-  - [ ] Score correctness, faithfulness to sources, citation accuracy and
-        Marathi fluency (expert + automatic scoring).
+        answers checked by an agronomist. (30 starter questions in `backend/knowledge/eval/questions.csv`.)
+  - [~] Compare three systems: plain LLM, RAG, Kapas Sahayak — script built (`python -m scripts.eval_sahayak`); needs `GEMINI_API_KEY` to run.
+  - [~] Score correctness, faithfulness to sources, citation accuracy and
+        Marathi fluency — automatic scores done; expert columns left for the agronomist.
   - [ ] Report the photo model's precision, recall and F1 on Maharashtra field
         images (use the expert-labelled CSV export).
   - [ ] User study with 10–20 cotton farmers on usefulness and ease of voice use.
@@ -114,7 +114,7 @@ These are what the project is graded on. Nothing here is built yet.
       farmer's id, so anyone who knows an id can read that farmer's data,
       post in the community as them, or see their complaints (name, mobile,
       location). Issue a session token at sign-in and check it on every request.
-- [ ] **Automated tests** — there are none; features were tested by hand and in a headless browser.
+- [~] **Automated tests** — `backend/tests/` started (Kapas Sahayak: 12 tests). Other modules still tested by hand.
 - [ ] **Database migrations** — move from `database/migrate.py` to Alembic; move to PostgreSQL.
 - [ ] **Expert review of all advice text** — stage tasks, pest thresholds, spray
       rules, selling tips, scheme amounts.

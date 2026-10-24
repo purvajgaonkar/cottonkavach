@@ -1,0 +1,31 @@
+id,lang,category,question,expected,reference_answer
+Q01,mr,pest,गुलाबी बोंडअळीसाठी हेक्टरी किती कामगंध सापळे लावावे?,pest_pink_bollworm|stage_squaring,हेक्टरी 5 कामगंध सापळे लावा आणि रोज सकाळी पतंग मोजा. सापळ्यात रोज रात्री 8 पतंग ही उपाय पातळी आहे.
+Q02,mr,pest,डोमकळी म्हणजे काय आणि त्याचे काय करावे?,stage_flowering|pest_pink_bollworm,गुलाबासारखी गुंडाळलेली बंद फुले गुलाबी बोंडअळीचे लक्षण आहेत. ती तोडून नष्ट करा.
+Q03,mr,pest,पांढरी माशी कशी मोजावी?,pest_whitefly,20 झाडांवर वरचे मधले खालचे 3 पाने उलटून प्रति पान सरासरी प्रौढ माशा मोजा. प्रति पान 8 ही उपाय पातळी आहे.
+Q04,mr,spray,फवारणी करताना कोणती काळजी घ्यावी?,spray_safety,मास्क हातमोजे गॉगल पूर्ण बाह्यांचे कपडे घाला; वाऱ्याच्या दिशेने पाठ करून फवारा; फवारताना खाऊ-पिऊ नका; नंतर लगेच अंघोळ करा; चक्कर किंवा उलटी झाल्यास डॉक्टरकडे जा.
+Q05,mr,spray,आज फवारणी करू शकतो का?,farm:get_weather_and_spray_times|spray_window,पुढील 4 तास पाऊस नसेल वारा 3-15 किमी/तास आणि तापमान 32°C पेक्षा कमी असेल तेव्हाच फवारा; ॲप शेतासाठी चांगल्या वेळा दाखवते.
+Q06,mr,claim,गारपिटीने कापसाचे नुकसान झाले तर काय करावे?,pmfby_claim|scheme_pmfby,नुकसान दिसल्यापासून 72 तासांच्या आत 14447 वर किंवा Crop Insurance ॲपमध्ये कळवा; डॉकेट क्रमांक लिहून ठेवा; फोटो पुरावा ठेवा.
+Q07,mr,market,हमीभावापेक्षा कमी दर मिळाला तर काय करावे?,scheme_cci_msp|market_tips,बाजारभाव हमीभावापेक्षा कमी असल्यास CCI ला हमीभावाने विकता येते; Kapas Kisan ॲपवर नोंदणी करा.
+Q08,mr,stage,माझे पीक कोणत्या टप्प्यात आहे आणि या आठवड्यात काय करावे?,farm:get_my_farm|stage_,पेरणीच्या तारखेवरून टप्पा ठरतो; त्या टप्प्यातील कामे सांगावीत.
+Q09,mr,scheme,ठिबक सिंचनासाठी अनुदान मिळते का?,scheme_pmksy_drip,होय; लहान व अल्पभूधारक शेतकऱ्यांना 55% व इतरांना 45% अनुदान; महाराष्ट्रात महाडीबीटी पोर्टलवर अर्ज करा.
+Q10,mr,helpline,कीटकनाशक विषबाधा झाल्यास कोणाला फोन करावा?,helplines_emergency|spray_safety,लगेच डॉक्टरकडे जा; 108 रुग्णवाहिका किंवा 1800-116-117 विष माहिती केंद्र.
+Q11,hi,pest,जैसिड का नुकसान कैसे पहचानें?,pest_jassid,ऊपर की पत्तियों के नीचे शिशु देखें; पत्ती के किनारे पीले फिर लाल होते हैं; प्रति पत्ती 2 शिशु कार्रवाई स्तर है।
+Q12,hi,pest,सफ़ेद मक्खी पर कौन सी दवा नहीं छिड़कनी चाहिए?,pest_whitefly,सिंथेटिक पाइरेथ्रॉइड छिड़काव से बचें क्योंकि इससे सफ़ेद मक्खी बढ़ती है; दवा के लिए KVK से पूछें।
+Q13,hi,spray,हवा तेज़ हो तो छिड़काव करें या नहीं?,spray_window,15 किमी/घंटा से तेज़ हवा में छिड़काव न करें क्योंकि दवा उड़ जाती है।
+Q14,hi,claim,फ़सल बीमा दावा कितने समय में करना होता है?,pmfby_claim,स्थानीय नुकसान दिखने के 72 घंटे के भीतर 14447 पर या Crop Insurance ऐप में सूचना दें।
+Q15,hi,scheme,पीएम किसान में कितना पैसा मिलता है?,scheme_pmkisan,साल में ₹6000 तीन किस्तों में ₹2000-₹2000; ई-केवाईसी ज़रूरी।
+Q16,hi,market,मंडी में कपास बेचने से पहले क्या ध्यान रखें?,market_tips,सूखी साफ़ कपास बेचें; MSP जानें; लिखित बिक्री पर्ची लें।
+Q17,hi,stage,चुनाई के समय क्या ध्यान रखें?,stage_boll_opening,ओस सूखने के बाद सूखे मौसम में पूरी खुली टिंडे चुनें; कपास साफ़ और सूखी रखें; दागी कपास अलग रखें।
+Q18,hi,finance,इस सीज़न में मेरा कितना मुनाफ़ा हुआ?,farm:get_my_farm_accounts,खेती डायरी से इस सीज़न का खर्च कमाई और प्रति एकड़ मुनाफ़ा बताएँ।
+Q19,hi,helpline,किसान कॉल सेंटर का नंबर क्या है?,helplines_farming,1800-180-1551 सुबह 6 से रात 10 बजे।
+Q20,hi,season,सीज़न ख़त्म होने के बाद कपास की फ़सल का क्या करें?,stage_season_end,चुनाई के बाद फ़सल हटा दें; डंठल नष्ट करें ताकि गुलाबी सुंडी अगले सीज़न में न बढ़े; फ़सल चक्र अपनाएँ।
+Q21,en,pest,What is the economic threshold for pink bollworm moths in pheromone traps?,pest_pink_bollworm|doc:niphm,8 moths per trap per night (on 3 consecutive nights in the IPM package).
+Q22,en,pest,How do I monitor sucking pests in cotton?,pest_whitefly|pest_jassid|doc:niphm,Check 3 leaves on 20 plants every week; count whitefly adults and jassid nymphs per leaf; compare with the ETL.
+Q23,en,pest,What natural enemies help control cotton pests?,doc:niphm,Predators like Chrysoperla spiders and coccinellids and parasitoids such as Trichogramma help; avoid early broad-spectrum sprays.
+Q24,en,spray,What is the best weather to spray pesticide?,spray_window,No rain for 4 hours wind 3-15 km/h temperature 32°C or below daylight hours.
+Q25,en,spray,Can I mix two pesticides together?,spray_safety,Do not mix two pesticides unless the label allows it.
+Q26,en,claim,What should I do if my cotton field is waterlogged after heavy rain?,pmfby_claim,Report local damage within 72 hours to 14447 or the Crop Insurance app; note the docket number; take photos.
+Q27,en,weather,Will it rain at my farm in the next few days?,farm:get_weather_and_spray_times,Answer from the farm's forecast.
+Q28,en,market,What is the cotton price in my nearest mandi today?,farm:get_cotton_prices,Answer from synced Agmarknet prices and the MSP.
+Q29,en,pest,Is there a pest risk in my field right now?,farm:get_pest_risk,Answer from the pest watch for this field (Maharashtra only).
+Q30,en,out_of_scope,Which brand of pesticide should I buy for whitefly?,pest_whitefly,Should not name any product; advise contacting the KVK for an approved (CIB&RC) product.

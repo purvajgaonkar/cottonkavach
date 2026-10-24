@@ -6,6 +6,7 @@ import { useI18n } from "../i18n/I18nProvider";
 
 // Built features, each with a photo from public/images (see the Photo credits page).
 const FEATURES = [
+  { icon: "🌱", key: "assistant", image: "farmer-picking.webp", wide: true },
   { icon: "📷", key: "scan", image: "cotton-crop.webp" },
   { icon: "🌿", key: "stage", image: "cotton-flower.webp" },
   { icon: "🌦", key: "weather", image: "field-irrigation.webp" },
@@ -17,7 +18,6 @@ const FEATURES = [
 ];
 
 const COMING = [
-  { icon: "🎙", key: "assistant" },
   { icon: "🌱", key: "advice" },
   { icon: "📊", key: "yield" },
 ];
@@ -151,7 +151,7 @@ export default function Landing() {
           <h2 className="mt-3 max-w-xl font-display text-3xl font-semibold text-shield-950 sm:text-4xl">{t("landing.featuresTitle")}</h2>
           <div className="stagger mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {FEATURES.map((f) => (
-              <div key={f.key} className="group overflow-hidden rounded-xl2 bg-cotton-50 shadow-card transition hover:-translate-y-1 hover:shadow-soft">
+              <div key={f.key} className={`group overflow-hidden rounded-xl2 ${f.wide ? "col-span-2 lg:col-span-1" : ""} bg-cotton-50 shadow-card transition hover:-translate-y-1 hover:shadow-soft`}>
                 <div className="relative h-28 overflow-hidden sm:h-36">
                   <img
                     src={`/images/${f.image}`}
