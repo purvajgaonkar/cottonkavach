@@ -2,6 +2,7 @@
 
 export const COMMUNITY_MESSAGES = {
   en: {
+    "community.newPosts": "{n} new posts — tap to see",
     "community.title": "Farmer community",
     "community.subtitle": "Ask questions and share what you see in your field with cotton farmers near you.",
     "community.back": "← Community",
@@ -62,6 +63,7 @@ export const COMMUNITY_MESSAGES = {
   },
 
   mr: {
+    "community.newPosts": "{n} नवीन पोस्ट — पाहण्यासाठी टॅप करा",
     "community.title": "शेतकरी कट्टा",
     "community.subtitle": "जवळपासच्या कापूस शेतकऱ्यांना प्रश्न विचारा आणि तुमच्या शेतात काय दिसते ते सांगा.",
     "community.back": "← शेतकरी कट्टा",
@@ -122,6 +124,7 @@ export const COMMUNITY_MESSAGES = {
   },
 
   hi: {
+    "community.newPosts": "{n} नई पोस्ट — देखने के लिए टैप करें",
     "community.title": "किसान चौपाल",
     "community.subtitle": "आस-पास के कपास किसानों से सवाल पूछें और अपने खेत की जानकारी साझा करें।",
     "community.back": "← किसान चौपाल",

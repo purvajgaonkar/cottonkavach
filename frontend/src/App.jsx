@@ -38,6 +38,7 @@ const Notifications = lazy(() => import("./pages/Notifications"));
 const Bulletin = lazy(() => import("./pages/Bulletin"));
 const Outbreaks = lazy(() => import("./pages/Outbreaks"));
 const LabelCheck = lazy(() => import("./pages/LabelCheck"));
+const Moderate = lazy(() => import("./pages/Moderate"));
 const Sell = lazy(() => import("./pages/Sell"));
 
 function RequireAuth({ children }) {
@@ -279,6 +280,7 @@ function AppRoutes() {
       />
       {/* KVK experts: protected by EXPERT_ACCESS_CODE, not a farmer login */}
       <Route path="/expert" element={<ExpertReview />} />
+      <Route path="/moderate" element={<Moderate />} />
       <Route path="/credits" element={<Credits />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

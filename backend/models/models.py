@@ -271,6 +271,8 @@ class CommunityPost(Base):
     state = Column(String, nullable=True, index=True)
     district = Column(String, nullable=True, index=True)
     hidden = Column(Boolean, default=False)
+    moderation = Column(String, nullable=True)  # keep | hide, set by a moderator
+    moderated_at = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.datetime.utcnow, index=True)
 
     replies = relationship("CommunityReply", back_populates="post", cascade="all, delete-orphan")

@@ -98,8 +98,7 @@ These are what the project is graded on. Kapas Sahayak and its evaluation script
 - [x] Price alerts, calendar reminders, weather, pest, claim-deadline, expert and
       community notifications — in-app list + phone notifications (24 Oct 2026).
       SMS / WhatsApp and Web Push (when the app is fully closed) still to do.
-- [ ] Community: no live updates (reopen to refresh) and no moderator screen
-      (only auto-hide after 3 reports).
+- [x] Community live updates and a moderator screen (`/moderate`) — 24 Oct 2026.
 - [ ] Complaints: the app cannot file into government portals (no public API);
       the farmer sends them by WhatsApp / portal / print. Optional: clean up the
       spoken text into a formal complaint with the RAG assistant's LLM.

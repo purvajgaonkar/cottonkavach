@@ -34,7 +34,7 @@ Module numbers refer to the project plan.
 | 📸 | **Crop-damage claim pack** — 72-hour PMFBY reporting countdown, GPS- and time-stamped photos, printable evidence pack | India | USP 5 |
 | 📰 | **Cotton news** — latest cotton market headlines in Marathi, Hindi or English on the Market page, filtered to cotton | India | 9 |
 | 📅 | **Farm calendar** — day-to-day tasks with time and repeats, crop-stage dates from the sowing date, diary entries, suggested tasks for the current stage; today's count on the dashboard | India | 3, 13 |
-| 👥 | **Farmer community** — questions, updates and photos, *near me* (district) / state / all India, answers, "useful" marks; reported posts hide after 3 reports | India | new |
+| 👥 | **Farmer community** — questions, updates and photos, *near me* (district) / state / all India, answers, "useful" marks; reported posts hide after 3 reports; live updates (a "new posts" banner, replies refresh on their own); a moderator page (`/moderate`, `MODERATOR_ACCESS_CODE`) to keep, hide or delete reported posts | India | new |
 | 🆘 | **Helplines & complaints** — 17 helplines, each linked to its official source (emergency, pesticide poisoning, Tele MANAS, KCC, PMFBY, PM-Kisan, consumer, cyber fraud, Maharashtra agri-complaint WhatsApp …) with tap-to-call/WhatsApp; complaints spoken by voice become a written complaint (EN/MR/HI) with GPS- and time-stamped photo proof, shared to the right office in one tap, then tracked with the token number | India; MH channels for MH | new |
 | 🌱 | **Kapas Sahayak** — cotton assistant: ask by voice or text in Marathi, Hindi or English; it searches official guidance (Govt. of India IPM package for cotton + the app's own guidance) and calls the app's modules as tools (farm profile and crop stage, weather and spray times, pest risk, mandi prices, schemes, farm accounts), answers in simple words with numbered sources, reads answers aloud, never names a pesticide, and sends unsure answers to the KVK / Kisan Call Centre. Questions the voice button doesn't recognise as a page go to it. | India (pest risk: Maharashtra) | New, 12, 15 |
 | 📊 | **Yield estimate** — count bolls on 20 plants; plants per acre from the spacing and gaps × bolls per plant × boll weight (usual 4–5 g, or the farmer's own weighed bolls) gives a quintals-per-acre range, the total for the farm and its value at today's best price; earlier estimates are kept | India | 7 |
@@ -60,8 +60,7 @@ thresholds were trained and validated. It lives in one place:
   WDRA's search, not a list of nearby warehouses (no public data feed).
 - USPs: village outbreak map, offline detection, label check, shopping list, WhatsApp bulletin.
 - Notifications when the app is fully closed on phones without background sync
-  (needs Web Push with a push server), and SMS/WhatsApp alerts. Live updates in the
-  community (pull to refresh for now).
+  (needs Web Push with a push server), and SMS/WhatsApp alerts.
 - Explaining scan results visually (e.g. a heatmap of the leaf).
 
 ---
@@ -227,7 +226,7 @@ Full, interactive reference at `/docs`.
 | News | `GET /api/market/news?lang=en\|mr\|hi` |
 | Calendar | `GET /api/calendar/{id}?start=&end=`, `GET …/upcoming`, `POST /api/calendar/{id}`, `PATCH/DELETE …/{tid}` |
 | Complaints | `GET/POST /api/complaints/{id}`, `GET/PATCH/DELETE …/{cid}`, `POST …/{cid}/photos`, `GET/DELETE …/photos/{pid}` |
-| Community | `GET/POST /api/community/posts`, `GET/DELETE …/{pid}`, `POST …/{pid}/replies`, `…/like`, `…/report`, `GET …/{pid}/image` |
+| Community | `GET /api/community/posts/new-count`; moderation: `GET /api/community/moderation/posts`, `POST …/{pid}` (moderator code); `GET/POST /api/community/posts`, `GET/DELETE …/{pid}`, `POST …/{pid}/replies`, `…/like`, `…/report`, `GET …/{pid}/image` |
 | Schemes | `GET /api/schemes/{id}` |
 | Claims | `GET/POST /api/claims/{id}`, `GET/PATCH …/{cid}`, `POST …/{cid}/photos` |
 | Label check | `POST /api/labels/pesticide`, `POST /api/labels/seed` |

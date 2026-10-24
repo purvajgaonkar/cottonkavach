@@ -34,6 +34,12 @@ export default function CommunityPost() {
 
   useEffect(load, [load]);
 
+  // Live updates: new replies show up without reopening the post.
+  useEffect(() => {
+    const timer = setInterval(() => document.visibilityState === "visible" && load(), 20 * 1000);
+    return () => clearInterval(timer);
+  }, [load]);
+
   async function toggleLike() {
     const result = await api.toggleCommunityLike(userId, postId).catch(() => null);
     if (result) setPost((p) => ({ ...p, liked_by_me: result.liked, like_count: result.like_count }));

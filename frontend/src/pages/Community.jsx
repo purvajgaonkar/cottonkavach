@@ -22,6 +22,8 @@ const TOPICS = [
 const TOPIC_ICON = Object.fromEntries(TOPICS.map((tp) => [tp.key, tp.icon]));
 const SCOPES = ["near", "state", "all", "mine"];
 
+const LIVE_CHECK_MS = 30 * 1000;
+
 export default function Community() {
   const { userId } = useApp();
   const { t } = useI18n();
@@ -31,6 +33,7 @@ export default function Community() {
   const [error, setError] = useState("");
   const [loadingMore, setLoadingMore] = useState(false);
   const [composing, setComposing] = useState(false);
+  const [newCount, setNewCount] = useState(0);
 
   const load = useCallback(() => {
     setFeed(null);
@@ -44,6 +47,23 @@ export default function Community() {
   }, [userId, scope, topic]);
 
   useEffect(load, [load]);
+
+  // Live updates: check for newer posts every 30 seconds while the page is on screen.
+  const newest = feed?.posts[0]?.created_at;
+  useEffect(() => {
+    setNewCount(0);
+    if (!feed) return undefined;
+    const since = newest ?? new Date().toISOString();
+    const check = () => {
+      if (document.visibilityState !== "visible") return;
+      api
+        .communityNewCount(userId, since, { scope: scope === "mine" ? "all" : scope, mine: scope === "mine", topic })
+        .then((body) => setNewCount(body.count))
+        .catch(() => {});
+    };
+    const timer = setInterval(check, LIVE_CHECK_MS);
+    return () => clearInterval(timer);
+  }, [feed, newest, userId, scope, topic]);
 
   async function loadMore() {
     const last = feed.posts[feed.posts.length - 1];
@@ -132,6 +152,16 @@ export default function Community() {
             />
           ))}
         </div>
+
+        {newCount > 0 && (
+          <button
+            type="button"
+            onClick={load}
+            className="sticky top-3 z-20 mx-auto mt-4 block rounded-full bg-shield-900 px-5 py-2.5 text-sm font-bold text-cotton-50 shadow-soft"
+          >
+            ⬆️ {t("community.newPosts", { n: newCount })}
+          </button>
+        )}
 
         {error && (
           <p className="mt-4 rounded-xl2 border border-turmeric-500/30 bg-turmeric-500/10 p-4 text-sm font-semibold text-shield-900">

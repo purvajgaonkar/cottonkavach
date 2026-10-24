@@ -10,12 +10,16 @@ Safety:
     once HIDE_AFTER_REPORTS different farmers have reported it.
   - Advice from other farmers is not checked by an expert; the app says so
     above every thread.
+  - A moderator (MODERATOR_ACCESS_CODE, or the KVK expert code when that is
+    empty) reviews reported and hidden posts and keeps, hides or deletes them.
 """
 import datetime
+import os
+import secrets
 from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import func
@@ -118,6 +122,19 @@ def _serialize_post(post: CommunityPost, user_id: str, author: dict) -> dict:
     }
 
 
+def _feed_query(db: Session, user_id: str, profile: FarmerProfile | None, scope: str, topic: str | None, mine: bool):
+    query = db.query(CommunityPost).filter((CommunityPost.hidden.is_not(True)) | (CommunityPost.user_id == user_id))
+    if mine:
+        query = query.filter(CommunityPost.user_id == user_id)
+    elif scope == "near" and profile and profile.district:
+        query = query.filter(func.lower(CommunityPost.district) == profile.district.strip().lower())
+    elif scope in ("near", "state") and profile and profile.state:
+        query = query.filter(CommunityPost.state == profile.state)
+    if topic:
+        query = query.filter(CommunityPost.topic == topic)
+    return query
+
+
 @router.get("/posts")
 def list_posts(
     user_id: str,
@@ -134,15 +151,7 @@ def list_posts(
     _require_user(db, user_id)
     profile = _profile(db, user_id)
 
-    query = db.query(CommunityPost).filter((CommunityPost.hidden.is_not(True)) | (CommunityPost.user_id == user_id))
-    if mine:
-        query = query.filter(CommunityPost.user_id == user_id)
-    elif scope == "near" and profile and profile.district:
-        query = query.filter(func.lower(CommunityPost.district) == profile.district.strip().lower())
-    elif scope in ("near", "state") and profile and profile.state:
-        query = query.filter(CommunityPost.state == profile.state)
-    if topic:
-        query = query.filter(CommunityPost.topic == topic)
+    query = _feed_query(db, user_id, profile, scope, topic, mine)
     if before:
         query = query.filter(CommunityPost.created_at < before.replace(tzinfo=None))
 
@@ -154,6 +163,23 @@ def list_posts(
         "district": profile.district if profile else None,
         "state": profile.state if profile else None,
     }
+
+
+@router.get("/posts/new-count")
+def new_post_count(
+    user_id: str,
+    since: datetime.datetime,
+    scope: Literal["near", "state", "all"] = "near",
+    topic: str | None = Query(None, pattern="^(" + "|".join(TOPICS) + ")$"),
+    mine: bool = False,
+    db: Session = Depends(get_db),
+):
+    """How many posts by others in this feed are newer than `since` (the newest one shown), for live updates."""
+    _require_user(db, user_id)
+    query = _feed_query(db, user_id, _profile(db, user_id), scope, topic, mine)
+    if since.tzinfo:
+        since = since.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+    return {"count": query.filter(CommunityPost.created_at > since, CommunityPost.user_id != user_id).count()}
 
 
 @router.post("/posts", status_code=201)
@@ -303,3 +329,77 @@ def report_post(post_id: str, payload: ReportIn, db: Session = Depends(get_db)):
             post.hidden = True
         db.commit()
     return {"reported": True}
+
+
+# ---------------------------------------------------------------- moderation
+
+MODERATION_ACTIONS = ("keep", "hide", "delete")
+
+
+def require_moderator(x_moderator_code: str | None = Header(None), code: str | None = Query(None)):
+    expected = os.getenv("MODERATOR_ACCESS_CODE", "") or os.getenv("EXPERT_ACCESS_CODE", "")
+    if not expected:
+        raise HTTPException(status_code=503, detail="Moderation is not set up (MODERATOR_ACCESS_CODE is empty).")
+    if not secrets.compare_digest(x_moderator_code or code or "", expected):
+        raise HTTPException(status_code=401, detail="Wrong moderator access code.")
+
+
+class ModerationIn(BaseModel):
+    action: Literal[MODERATION_ACTIONS]
+
+
+@router.get("/moderation/posts", dependencies=[Depends(require_moderator)])
+def moderation_queue(status: Literal["reported", "hidden"] = "reported", db: Session = Depends(get_db)):
+    """`reported`: posts with reports a moderator has not reviewed; `hidden`: posts hidden now."""
+    query = db.query(CommunityPost)
+    if status == "hidden":
+        query = query.filter(CommunityPost.hidden.is_(True))
+    else:
+        # "keep" clears a post's reports, so any reports on a kept post are new.
+        query = query.filter(
+            CommunityPost.reports.any(),
+            CommunityPost.moderated_at.is_(None) | (CommunityPost.moderation == "keep"),
+        )
+    posts = query.order_by(CommunityPost.created_at.desc()).limit(100).all()
+    authors = _authors(db, {p.user_id for p in posts})
+    out = []
+    for post in posts:
+        reasons: dict[str, int] = {}
+        for report in post.reports:
+            reasons[report.reason] = reasons.get(report.reason, 0) + 1
+        out.append({
+            **_serialize_post(post, "", authors[post.user_id]),
+            "report_count": len(post.reports),
+            "report_reasons": reasons,
+            "moderation": post.moderation,
+        })
+    return out
+
+
+@router.get("/moderation/posts/{post_id}/image", dependencies=[Depends(require_moderator)])
+def moderation_image(post_id: str, db: Session = Depends(get_db)):
+    post = db.query(CommunityPost).filter(CommunityPost.id == post_id).first()
+    if not post or not post.image_filename:
+        raise HTTPException(status_code=404, detail="Photo not found.")
+    return FileResponse(UPLOAD_DIR / post.image_filename)
+
+
+@router.post("/moderation/posts/{post_id}", dependencies=[Depends(require_moderator)])
+def moderate_post(post_id: str, payload: ModerationIn, db: Session = Depends(get_db)):
+    """keep: show it again and clear its reports; hide: hide it from everyone but the author; delete: remove it."""
+    post = db.query(CommunityPost).filter(CommunityPost.id == post_id).first()
+    if not post:
+        raise HTTPException(status_code=404, detail="Post not found.")
+    if payload.action == "delete":
+        if post.image_filename:
+            (UPLOAD_DIR / post.image_filename).unlink(missing_ok=True)
+        db.delete(post)
+    else:
+        post.hidden = payload.action == "hide"
+        post.moderation = payload.action
+        post.moderated_at = datetime.datetime.utcnow()
+        if payload.action == "keep":
+            for report in list(post.reports):
+                db.delete(report)
+    db.commit()
+    return {"post_id": post_id, "action": payload.action}

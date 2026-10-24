@@ -255,6 +255,26 @@ export const api = {
     return request(`/api/community/posts?${params}`);
   },
 
+  communityNewCount: (userId, since, { scope = "near", topic, mine } = {}) => {
+    const params = new URLSearchParams({ user_id: userId, since, scope });
+    if (topic) params.set("topic", topic);
+    if (mine) params.set("mine", "true");
+    return request(`/api/community/posts/new-count?${params}`);
+  },
+
+  moderationQueue: (code, status = "reported") =>
+    request(`/api/community/moderation/posts?status=${status}`, { headers: { "X-Moderator-Code": code } }),
+
+  moderatePost: (code, postId, action) =>
+    request(`/api/community/moderation/posts/${postId}`, {
+      method: "POST",
+      headers: { "X-Moderator-Code": code },
+      body: JSON.stringify({ action }),
+    }),
+
+  moderationImageUrl: (code, postId) =>
+    `${API_BASE}/api/community/moderation/posts/${postId}/image?code=${encodeURIComponent(code)}`,
+
   createCommunityPost: async (userId, { body, topic, image }) => {
     const form = new FormData();
     form.append("user_id", userId);
