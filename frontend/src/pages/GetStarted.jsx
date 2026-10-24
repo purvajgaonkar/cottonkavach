@@ -14,7 +14,7 @@ export default function GetStarted() {
   // Which sign-in methods the server has switched on (GET /api/auth/config).
   const [config, setConfig] = useState({ pin_login: true, otp_login: false, demo_login: false });
   const navigate = useNavigate();
-  const { setUserId } = useApp();
+  const { signIn } = useApp();
   const { t } = useI18n();
 
   const valid = /^[6-9]\d{9}$/.test(mobile);
@@ -65,7 +65,7 @@ export default function GetStarted() {
     setLoading(true);
     try {
       const res = await api.demoLogin();
-      setUserId(res.user_id);
+      signIn(res);
       navigate(res.is_new_user ? "/onboarding" : "/dashboard");
     } catch {
       setError(t("gs.demoError"));

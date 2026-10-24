@@ -16,4 +16,6 @@ os.environ.update({
     "MARKET_AUTO_SYNC": "false",
     "GEMINI_API_KEY": "",
     "PIN_LOGIN_ENABLED": "true",
+    # Feature tests call the API without tokens; tests/test_sessions.py switches this on.
+    "AUTH_REQUIRED": "false",
 })

@@ -4,7 +4,7 @@
 // It also shows notifications: tapping one opens its page, and on an
 // installed app Chrome wakes this worker now and then (Periodic Background
 // Sync) to check for new notifications while the app is closed. The app
-// stores what this needs (farmer id, API address, wording) in Cache Storage;
+// stores what this needs (farmer id, sign-in token, API address, wording) in Cache Storage;
 // see src/notifications/phone.js.
 const CONFIG_CACHE = "kk-config";
 const CONFIG_URL = "/__kk_config";
@@ -36,7 +36,9 @@ async function checkInBackground() {
   if (!configResponse) return;
   const config = await configResponse.json();
 
-  const response = await fetch(`${config.apiBase}/api/notifications/${config.userId}`);
+  const response = await fetch(`${config.apiBase}/api/notifications/${config.userId}`, {
+    headers: config.token ? { Authorization: `Bearer ${config.token}` } : {},
+  });
   if (!response.ok) return;
   const { items } = await response.json();
 

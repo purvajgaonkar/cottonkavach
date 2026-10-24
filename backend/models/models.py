@@ -402,3 +402,14 @@ class NotificationSeen(Base):
     user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
     key = Column(String, nullable=False)
     seen_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class UserSession(Base):
+    """A signed-in device. Only a hash of the session token is stored (services/sessions.py)."""
+    __tablename__ = "user_sessions"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    token_hash = Column(String, nullable=False, unique=True, index=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    last_used_at = Column(DateTime, nullable=True)

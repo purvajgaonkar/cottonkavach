@@ -6,14 +6,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from database.db import Base, engine
 from database.migrate import add_missing_columns
 from models import models  # noqa: F401 -- ensures models are registered before create_all
 from routes import auth, bulletin, calendar, claims, community, complaints, diary, expert, farmer, harvest, labels, notifications, outbreaks, pests, sahayak, scan, schemes, weather
-from services import disease_detection
+from services import disease_detection, sessions
 from market.routes import alerts, news, prices
 
 # Register market database models
@@ -78,27 +78,30 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Requests that name a farmer must carry that farmer's sign-in token.
+OWNER_ONLY = [Depends(sessions.require_owner)]
+
 app.include_router(auth.router)
-app.include_router(farmer.router)
-app.include_router(scan.router)
-app.include_router(prices.router)
-app.include_router(weather.router)
-app.include_router(diary.router)
-app.include_router(pests.router)
-app.include_router(schemes.router)
-app.include_router(claims.router)
-app.include_router(expert.router)
-app.include_router(alerts.router)
-app.include_router(news.router)
-app.include_router(calendar.router)
-app.include_router(community.router)
-app.include_router(complaints.router)
-app.include_router(sahayak.router)
-app.include_router(harvest.router)
-app.include_router(notifications.router)
-app.include_router(bulletin.router)
-app.include_router(outbreaks.router)
-app.include_router(labels.router)
+app.include_router(farmer.router, dependencies=OWNER_ONLY)
+app.include_router(scan.router, dependencies=OWNER_ONLY)
+app.include_router(prices.router, dependencies=OWNER_ONLY)
+app.include_router(weather.router, dependencies=OWNER_ONLY)
+app.include_router(diary.router, dependencies=OWNER_ONLY)
+app.include_router(pests.router, dependencies=OWNER_ONLY)
+app.include_router(schemes.router, dependencies=OWNER_ONLY)
+app.include_router(claims.router, dependencies=OWNER_ONLY)
+app.include_router(expert.router, dependencies=OWNER_ONLY)
+app.include_router(alerts.router, dependencies=OWNER_ONLY)
+app.include_router(news.router, dependencies=OWNER_ONLY)
+app.include_router(calendar.router, dependencies=OWNER_ONLY)
+app.include_router(community.router, dependencies=OWNER_ONLY)
+app.include_router(complaints.router, dependencies=OWNER_ONLY)
+app.include_router(sahayak.router, dependencies=OWNER_ONLY)
+app.include_router(harvest.router, dependencies=OWNER_ONLY)
+app.include_router(notifications.router, dependencies=OWNER_ONLY)
+app.include_router(bulletin.router, dependencies=OWNER_ONLY)
+app.include_router(outbreaks.router, dependencies=OWNER_ONLY)
+app.include_router(labels.router, dependencies=OWNER_ONLY)
 
 
 @app.get("/")

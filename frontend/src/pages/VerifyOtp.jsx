@@ -12,7 +12,7 @@ const OTP_LENGTH = 6;
 export default function VerifyOtp() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { setUserId } = useApp();
+  const { signIn } = useApp();
   const { t } = useI18n();
   const mobile = location.state?.mobile;
   const [digits, setDigits] = useState(() => Array(OTP_LENGTH).fill(""));
@@ -56,7 +56,7 @@ export default function VerifyOtp() {
     setLoading(true);
     try {
       const res = await api.verifyOtp(mobile, otp);
-      setUserId(res.user_id);
+      signIn(res);
       navigate(res.is_new_user ? "/onboarding" : "/dashboard");
     } catch {
       setError(t("otp.error"));

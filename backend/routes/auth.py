@@ -11,14 +11,14 @@ import datetime
 import os
 import re
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from database.db import get_db
 from models.models import User
 from models.schemas import SendOtpRequest, VerifyOtpRequest, VerifyOtpResponse
-from services import otp
+from services import otp, sessions
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -48,7 +48,12 @@ def normalize_mobile(mobile: str) -> str:
 
 
 def _signed_in(db: Session, user: User, is_new: bool) -> VerifyOtpResponse:
-    return VerifyOtpResponse(user_id=user.id, mobile=user.mobile, is_new_user=is_new or user.profile is None)
+    return VerifyOtpResponse(
+        user_id=user.id,
+        mobile=user.mobile,
+        is_new_user=is_new or user.profile is None,
+        token=sessions.create(db, user.id),
+    )
 
 
 def _get_or_create_user(db: Session, mobile: str) -> tuple[User, bool]:
@@ -198,3 +203,10 @@ def verify_otp(payload: VerifyOtpRequest, db: Session = Depends(get_db)):
 
     user, is_new = _get_or_create_user(db, mobile)
     return _signed_in(db, user, is_new)
+
+
+@router.post("/logout")
+def logout(request: Request, db: Session = Depends(get_db)):
+    """End this device's session."""
+    sessions.revoke(db, sessions.token_from(request))
+    return {"status": "signed_out"}

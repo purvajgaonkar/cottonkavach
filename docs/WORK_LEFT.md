@@ -110,7 +110,7 @@ These are what the project is graded on. Kapas Sahayak and its evaluation script
 
 ## 6. Before real farmers use it
 
-- [ ] **Login tokens (top priority).** Every API call is keyed only by the
+- [x] **Login tokens** — done 24 Oct 2026 (`services/sessions.py`, 7 tests). Was: Every API call is keyed only by the
       farmer's id, so anyone who knows an id can read that farmer's data,
       post in the community as them, or see their complaints (name, mobile,
       location). Issue a session token at sign-in and check it on every request.

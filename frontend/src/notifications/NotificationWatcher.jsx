@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useApp } from "../context/AppContext";
 import { useI18n } from "../i18n/I18nProvider";
 import { API_BASE, api } from "../services/api";
+import { getToken } from "../services/session";
 import { phoneEnabled, phoneSupported, saveBackgroundConfig, showNewOnPhone } from "./phone";
 
 const CHECK_EVERY_MS = 15 * 60 * 1000;
@@ -23,6 +24,7 @@ export default function NotificationWatcher() {
     if (phoneEnabled()) {
       saveBackgroundConfig({
         userId,
+        token: getToken(),
         apiBase: new URL(API_BASE || "/", window.location.origin).href.replace(/\/$/, ""),
         lang,
         title: t("notif.summary"),

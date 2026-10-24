@@ -1,8 +1,10 @@
+import { authFetch, withToken } from "./session";
+
 // Empty string = same origin (Vite proxies /api to the backend).
 export const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 
 async function request(path, options = {}) {
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await authFetch(`${API_BASE}${path}`, {
     ...options,
     // After ...options, so custom headers add to the JSON content type
     // instead of replacing it.
@@ -46,6 +48,8 @@ export const api = {
 
   demoLogin: () => request("/api/auth/demo-login", { method: "POST" }),
 
+  logout: () => request("/api/auth/logout", { method: "POST" }),
+
   saveProfile: (userId, profile) =>
     request(`/api/farmer/${userId}/profile`, {
       method: "POST",
@@ -60,7 +64,7 @@ export const api = {
     form.append("image", file);
     form.append("user_id", userId);
 
-    const res = await fetch(`${API_BASE}/api/predict`, {
+    const res = await authFetch(`${API_BASE}/api/predict`, {
       method: "POST",
       body: form,
     });
@@ -90,7 +94,7 @@ export const api = {
     }),
 
   deleteActivity: async (userId, activityId) => {
-    const res = await fetch(`${API_BASE}/api/farmer/${userId}/activities/${activityId}`, {
+    const res = await authFetch(`${API_BASE}/api/farmer/${userId}/activities/${activityId}`, {
       method: "DELETE",
     });
     if (!res.ok) throw new Error(`Delete failed: ${res.status}`);
@@ -121,7 +125,7 @@ export const api = {
       form.append("longitude", position.longitude);
       form.append("accuracy_m", position.accuracy);
     }
-    const res = await fetch(`${API_BASE}/api/claims/${userId}/${claimId}/photos`, { method: "POST", body: form });
+    const res = await authFetch(`${API_BASE}/api/claims/${userId}/${claimId}/photos`, { method: "POST", body: form });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       throw new Error(body.detail || "Photo upload failed");
@@ -130,11 +134,11 @@ export const api = {
   },
 
   deleteClaimPhoto: async (userId, claimId, photoId) => {
-    const res = await fetch(`${API_BASE}/api/claims/${userId}/${claimId}/photos/${photoId}`, { method: "DELETE" });
+    const res = await authFetch(`${API_BASE}/api/claims/${userId}/${claimId}/photos/${photoId}`, { method: "DELETE" });
     if (!res.ok) throw new Error(`Delete failed: ${res.status}`);
   },
 
-  claimPhotoUrl: (userId, claimId, photoId) => `${API_BASE}/api/claims/${userId}/${claimId}/photos/${photoId}`,
+  claimPhotoUrl: (userId, claimId, photoId) => withToken(`${API_BASE}/api/claims/${userId}/${claimId}/photos/${photoId}`),
 
   getAlerts: (userId) => request(`/api/alerts/${userId}`),
 
@@ -142,7 +146,7 @@ export const api = {
     request(`/api/alerts/${userId}`, { method: "POST", body: JSON.stringify(alert) }),
 
   deleteAlert: async (userId, alertId) => {
-    const res = await fetch(`${API_BASE}/api/alerts/${userId}/${alertId}`, { method: "DELETE" });
+    const res = await authFetch(`${API_BASE}/api/alerts/${userId}/${alertId}`, { method: "DELETE" });
     if (!res.ok) throw new Error(`Delete failed: ${res.status}`);
   },
 
@@ -151,7 +155,7 @@ export const api = {
     form.append("scan_id", scanId);
     form.append("image", blob, "leaf.jpg");
     if (note) form.append("note", note);
-    const res = await fetch(`${API_BASE}/api/expert/farmer/${userId}/queries`, { method: "POST", body: form });
+    const res = await authFetch(`${API_BASE}/api/expert/farmer/${userId}/queries`, { method: "POST", body: form });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       throw new Error(body.detail || "Could not send to expert");
@@ -243,7 +247,7 @@ export const api = {
     request(`/api/calendar/${userId}/${taskId}`, { method: "PATCH", body: JSON.stringify(changes) }),
 
   deleteTask: async (userId, taskId) => {
-    const res = await fetch(`${API_BASE}/api/calendar/${userId}/${taskId}`, { method: "DELETE" });
+    const res = await authFetch(`${API_BASE}/api/calendar/${userId}/${taskId}`, { method: "DELETE" });
     if (!res.ok) throw new Error(`Delete failed: ${res.status}`);
   },
 
@@ -281,7 +285,7 @@ export const api = {
     form.append("body", body);
     form.append("topic", topic);
     if (image) form.append("image", image, "photo.jpg");
-    const res = await fetch(`${API_BASE}/api/community/posts`, { method: "POST", body: form });
+    const res = await authFetch(`${API_BASE}/api/community/posts`, { method: "POST", body: form });
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
       throw new Error(typeof data.detail === "string" ? data.detail : "Post failed");
@@ -293,7 +297,7 @@ export const api = {
     request(`/api/community/posts/${postId}?${new URLSearchParams({ user_id: userId })}`),
 
   deleteCommunityPost: async (userId, postId) => {
-    const res = await fetch(`${API_BASE}/api/community/posts/${postId}?${new URLSearchParams({ user_id: userId })}`, {
+    const res = await authFetch(`${API_BASE}/api/community/posts/${postId}?${new URLSearchParams({ user_id: userId })}`, {
       method: "DELETE",
     });
     if (!res.ok) throw new Error(`Delete failed: ${res.status}`);
@@ -306,7 +310,7 @@ export const api = {
     }),
 
   deleteCommunityReply: async (userId, postId, replyId) => {
-    const res = await fetch(
+    const res = await authFetch(
       `${API_BASE}/api/community/posts/${postId}/replies/${replyId}?${new URLSearchParams({ user_id: userId })}`,
       { method: "DELETE" }
     );
@@ -335,7 +339,7 @@ export const api = {
     request(`/api/complaints/${userId}/${complaintId}`, { method: "PATCH", body: JSON.stringify(changes) }),
 
   deleteComplaint: async (userId, complaintId) => {
-    const res = await fetch(`${API_BASE}/api/complaints/${userId}/${complaintId}`, { method: "DELETE" });
+    const res = await authFetch(`${API_BASE}/api/complaints/${userId}/${complaintId}`, { method: "DELETE" });
     if (!res.ok) throw new Error(`Delete failed: ${res.status}`);
   },
 
@@ -348,7 +352,7 @@ export const api = {
       form.append("longitude", position.longitude);
       form.append("accuracy_m", position.accuracy);
     }
-    const res = await fetch(`${API_BASE}/api/complaints/${userId}/${complaintId}/photos`, { method: "POST", body: form });
+    const res = await authFetch(`${API_BASE}/api/complaints/${userId}/${complaintId}/photos`, { method: "POST", body: form });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       throw new Error(body.detail || "Photo upload failed");
@@ -357,12 +361,12 @@ export const api = {
   },
 
   deleteComplaintPhoto: async (userId, complaintId, photoId) => {
-    const res = await fetch(`${API_BASE}/api/complaints/${userId}/${complaintId}/photos/${photoId}`, { method: "DELETE" });
+    const res = await authFetch(`${API_BASE}/api/complaints/${userId}/${complaintId}/photos/${photoId}`, { method: "DELETE" });
     if (!res.ok) throw new Error(`Delete failed: ${res.status}`);
   },
 
   complaintPhotoUrl: (userId, complaintId, photoId) =>
-    `${API_BASE}/api/complaints/${userId}/${complaintId}/photos/${photoId}`,
+    withToken(`${API_BASE}/api/complaints/${userId}/${complaintId}/photos/${photoId}`),
 
   getMarketSignal: (market) =>
     request(`/api/market/prices/signal?${new URLSearchParams({ market })}`),

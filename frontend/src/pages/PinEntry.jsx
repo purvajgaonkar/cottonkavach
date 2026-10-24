@@ -15,7 +15,7 @@ import { api } from "../services/api";
 export default function PinEntry() {
   const { state } = useLocation();
   const navigate = useNavigate();
-  const { setUserId } = useApp();
+  const { signIn } = useApp();
   const { t } = useI18n();
 
   const mobile = state?.mobile;
@@ -29,7 +29,7 @@ export default function PinEntry() {
   if (!mobile) return <Navigate to="/get-started" replace />;
 
   function signedIn(res) {
-    setUserId(res.user_id);
+    signIn(res);
     navigate(res.is_new_user ? "/onboarding" : "/dashboard");
   }
 

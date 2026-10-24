@@ -168,6 +168,9 @@ what is on (`GET /api/auth/config`).
 - **Demo login** — a "Continue without sign-in" button that signs in as a shared
   demo farmer. Off by default; set `DEMO_LOGIN_ENABLED=true` only for local
   testing.
+- **Session tokens** — each sign-in gets a token the app sends with every request
+  (`AUTH_REQUIRED=true`, the default). Farmers signed in before tokens existed
+  are asked to sign in once more.
 
 ### Kapas Sahayak (cotton assistant)
 
@@ -240,10 +243,12 @@ Full, interactive reference at `/docs`.
 
 ## Before real farmers use it
 
-- **Authentication.** API calls are keyed only by the farmer's id; anyone who
-  knows an id can read that farmer's data. Add session tokens before launch.
-  This matters most for the community, where anyone with an id could post as
-  that farmer.
+- **Authentication — done (24 Oct 2026).** Every sign-in returns a session
+  token (only its hash is stored); every request that names a farmer must carry
+  that farmer's token (`backend/services/sessions.py`), so nobody can read
+  another farmer's data or post as them. Sign-out ends the session. Still to do:
+  rate-limit sign-in attempts per IP, and HTTPS hosting (the token must not travel
+  over plain HTTP).
 - **Expert review** — check every agronomy text (stage tasks, pest thresholds,
   spray rules, selling tips) and the Marathi/Hindi farming terms with an
   agronomist or KVK.

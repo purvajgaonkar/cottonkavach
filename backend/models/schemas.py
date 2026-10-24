@@ -16,6 +16,7 @@ class VerifyOtpResponse(BaseModel):
     user_id: str
     mobile: str
     is_new_user: bool
+    token: str  # send as "Authorization: Bearer <token>" (services/sessions.py)
 
 
 class ProfileIn(BaseModel):
