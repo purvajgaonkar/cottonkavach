@@ -32,6 +32,8 @@ const Help = lazy(() => import("./pages/Help"));
 const NewComplaint = lazy(() => import("./pages/NewComplaint"));
 const ComplaintDetail = lazy(() => import("./pages/ComplaintDetail"));
 const Sahayak = lazy(() => import("./pages/Sahayak"));
+const Yield = lazy(() => import("./pages/Yield"));
+const Sell = lazy(() => import("./pages/Sell"));
 
 function RequireAuth({ children }) {
   const { userId } = useApp();
@@ -187,6 +189,22 @@ function AppRoutes() {
         element={
           <RequireAuth>
             <CommunityPost />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/yield"
+        element={
+          <RequireAuth>
+            <Yield />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/sell"
+        element={
+          <RequireAuth>
+            <Sell />
           </RequireAuth>
         }
       />

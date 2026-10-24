@@ -35,6 +35,8 @@ const SOURCES = {
   spray: { title: "CottonKavach spray safety", publisher: "General pesticide-safety guidance (CIB&RC labels, state agricultural universities)", url: "https://ppqs.gov.in" },
   claim: { title: "PMFBY crop-loss reporting", publisher: "Pradhan Mantri Fasal Bima Yojana", url: "https://pmfby.gov.in" },
   scheme: { title: "CottonKavach scheme guide", publisher: "Official scheme websites, checked Oct 2026", url: null },
+  yield: { title: "CottonKavach yield estimate", publisher: "Boll-count method used by cotton extension services", url: null },
+  selling: { title: "CottonKavach selling help", publisher: "CCI MSP procurement rules and WDRA warehouse receipts, checked Oct 2026", url: "https://cotcorp.org.in" },
   market: { title: "CottonKavach selling tips", publisher: "CCI / Kapas Kisan and mandi practice", url: "https://cotcorp.org.in" },
   helpline: { title: "CottonKavach helplines", publisher: `Official sources, checked ${VERIFIED_ON}`, url: null },
 };
@@ -126,6 +128,28 @@ for (const id of [...new Set(keysWith("scheme.").map((k) => k.split(".")[1]))]) 
 add("market_tips", "market", {
   title: (lang) => t(lang, "market.tips.title"),
   keys: keysWith("market.tips.").filter((k) => k !== "market.tips.title" && k !== "market.tips.msp.body"),
+});
+
+// Yield estimate: how to count bolls.
+add("yield_estimate", "yield", {
+  title: (lang) => t(lang, "yield.title"),
+  keys: ["yield.subtitle", "yield.how1", "yield.how2", "yield.how3", "yield.bollWeightHint", "yield.notYet", "yield.note"],
+});
+
+// Selling: CCI at MSP, moisture rules, storing and warehouse loans.
+const CCI_VARS = { full: 8, max: 12 };
+add("selling_cci", "selling", {
+  title: (lang) => t(lang, "sell.cciTitle"),
+  keys: ["sell.cciWhen", "sell.cciStep1", "sell.cciStep2", "sell.cciStep3", "sell.cciCheck"],
+  extra: (lang) =>
+    ["sell.moistureTitle", "sell.moistureFull", "sell.moistureCut", "sell.moistureReject"]
+      .map((k) => t(lang, k).replace(/\{(\w+)\}/g, (_, name) => CCI_VARS[name]))
+      .join("\n"),
+});
+add("selling_storage", "selling", {
+  title: (lang) => t(lang, "sell.storageTitle"),
+  keys: ["sell.storeTitle", "sell.storeIntro", "sell.storeRisk", "sell.storage1", "sell.storage2", "sell.storage3", "sell.storageCheck"],
+  url: "https://wdra.gov.in",
 });
 
 // Helplines, one passage per group.

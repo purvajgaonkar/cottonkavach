@@ -372,3 +372,21 @@ class SahayakMessage(Base):
     tools_used = Column(String, nullable=True)  # comma-separated tool names
     needs_expert = Column(Boolean, default=False)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class YieldEstimate(Base):
+    """A seed-cotton yield estimate from the farmer's boll counts (module 7)."""
+    __tablename__ = "yield_estimates"
+
+    id = Column(String, primary_key=True, default=gen_id)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    row_spacing_cm = Column(Float, nullable=False)
+    plant_spacing_cm = Column(Float, nullable=False)
+    gap_percent = Column(Float, nullable=False, default=0)
+    bolls_per_plant = Column(Float, nullable=False)
+    boll_weight_g = Column(Float, nullable=True)  # measured by the farmer; empty = 4-5 g range
+    acres = Column(Float, nullable=True)
+    crop_stage = Column(String, nullable=True)
+    quintals_per_acre_low = Column(Float, nullable=False)
+    quintals_per_acre_high = Column(Float, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)

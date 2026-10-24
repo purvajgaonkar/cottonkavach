@@ -175,6 +175,17 @@ export const api = {
   expertImageUrl: (code, queryId) =>
     `${API_BASE}/api/expert/review/queries/${queryId}/image?code=${encodeURIComponent(code)}`,
 
+  yieldEstimates: (userId) => request(`/api/harvest/${userId}/yield`),
+
+  addYieldEstimate: (userId, payload) =>
+    request(`/api/harvest/${userId}/yield`, { method: "POST", body: JSON.stringify(payload) }),
+
+  deleteYieldEstimate: (userId, id) => request(`/api/harvest/${userId}/yield/${id}`, { method: "DELETE" }),
+
+  sellingOverview: (userId) => request(`/api/harvest/${userId}/selling`),
+
+  storageCheck: (payload) => request("/api/harvest/storage-check", { method: "POST", body: JSON.stringify(payload) }),
+
   sahayakStatus: () => request("/api/sahayak/status"),
 
   sahayakMessages: (userId) => request(`/api/sahayak/${userId}/messages`),

@@ -3,29 +3,17 @@ Tests for Kapas Sahayak (the cotton assistant).
 
 Run from backend/:  python -m unittest discover tests -v
 
-Uses a throw-away SQLite database, the demo disease model and no market
-sync. Gemini is replaced by a scripted fake, so no API key or network is
-needed.
+Uses the test settings in tests/__init__.py (throw-away database). Gemini
+is replaced by a scripted fake, so no API key or network is needed.
 """
-import os
-import tempfile
 import unittest
-from pathlib import Path
 from unittest import mock
 
-_TMP = tempfile.mkdtemp()
-os.environ.update({
-    "DATABASE_URL": f"sqlite:///{Path(_TMP, 'test.db').as_posix()}",
-    "USE_MOCK_MODEL": "true",
-    "MARKET_AUTO_SYNC": "false",
-    "GEMINI_API_KEY": "",
-    "PIN_LOGIN_ENABLED": "true",
-})
+import tests  # noqa: F401 -- test database and settings, before the app is imported
+from fastapi.testclient import TestClient
 
-from fastapi.testclient import TestClient  # noqa: E402
-
-from main import app  # noqa: E402
-from services.sahayak import agent, gemini, knowledge  # noqa: E402
+from main import app
+from services.sahayak import agent, gemini, knowledge
 
 client = TestClient(app)
 

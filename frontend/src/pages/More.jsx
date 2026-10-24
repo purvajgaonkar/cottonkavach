@@ -9,7 +9,6 @@ import PageHero from "../components/PageHero";
 // Modules from the project plan that are not built yet.
 const FUTURE_MODULES = [
   { icon: "🌱", key: "advice" },
-  { icon: "📈", key: "yield" },
 ];
 
 export default function More() {

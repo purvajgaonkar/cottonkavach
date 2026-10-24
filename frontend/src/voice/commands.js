@@ -111,6 +111,24 @@ export const FEATURES = [
     ],
   },
   {
+    id: "yield",
+    path: "/yield",
+    icon: "📊",
+    keywords: [
+      "yield", "harvest estimate", "production", "how much cotton", "boll count", "upaj", "utpadan",
+      "उत्पादन", "उत्पन्न अंदाज", "उतारा", "बोंडे मोज", "किती कापूस", "उपज", "पैदावार", "टिंडे गिन", "कितनी कपास",
+    ],
+  },
+  {
+    id: "sell",
+    path: "/sell",
+    icon: "🏪",
+    keywords: [
+      "sell", "selling", "store", "warehouse", "godown", "cci", "kapas kisan", "bechna", "vikri",
+      "विक्री", "विकू", "विकायचा", "साठव", "गोदाम", "वखार", "बेच", "बिक्री", "भंडारण", "सीसीआई", "कापूस किसान", "कपास किसान",
+    ],
+  },
+  {
     id: "assistant",
     path: "/assistant",
     icon: "🌱",

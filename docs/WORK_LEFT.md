@@ -80,10 +80,10 @@ These are what the project is graded on. Kapas Sahayak and its evaluation script
       Only CIB&RC-approved products, from the state university package of practices.
 - [ ] **Multi-class disease model** — retrain on Maharashtra field photos with disease labels.
 - [ ] **Scan explanation** — heatmap (Grad-CAM) showing which part of the leaf the model looked at (module 15).
-- [ ] **Yield prediction** (module 7).
+- [x] **Yield prediction** (module 7) — boll-count estimate (`/yield`), 24 Oct 2026.
 - [ ] **Boll health and quality** from boll photos, linked to CCI grading (module 8).
-- [ ] **Warehouses and storage** — WDRA-registered warehouses, MSWC in Maharashtra (module 10).
-- [ ] **Post-harvest hand-off** to CCI Kapas Kisan slot booking (module 16).
+- [~] **Warehouses and storage** (module 10) — store-or-sell cost check, WDRA / e-NWR loan guidance and link (`/sell`). No list of nearby warehouses yet (no public data feed).
+- [x] **Post-harvest hand-off** to CCI Kapas Kisan (module 16) — moisture rules, registration and slot steps, app link (`/sell`).
 
 ## 4. USPs not built yet
 

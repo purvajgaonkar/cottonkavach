@@ -8,18 +8,14 @@ Each tool returns a JSON-able dict. `Citations` gives every result an id
 cites in square brackets and the app shows as sources.
 """
 from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import date
 
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
 from models.models import FarmerProfile
-from services import crop_stage, regions, weather
+from services import crop_stage, regions, selling, weather
 from services.sahayak import knowledge
-
-PRICE_FRESH_DAYS = 10
-MAX_MARKETS = 6
-
 
 @dataclass
 class Citations:
@@ -121,50 +117,38 @@ def get_pest_risk(ctx: Context) -> dict:
 
 
 def get_cotton_prices(ctx: Context) -> dict:
-    from market.models import MandiPrice
     from market.services import msp
 
     state = (ctx.profile.state if ctx.profile else None) or "Maharashtra"
-    cutoff = date.today() - timedelta(days=PRICE_FRESH_DAYS)
-    rows = (
-        ctx.db.query(MandiPrice)
-        .filter(MandiPrice.state.ilike(state), MandiPrice.arrival_date >= cutoff)
-        .order_by(MandiPrice.arrival_date.desc())
-        .all()
-    )
-    latest: dict[str, MandiPrice] = {}
-    for row in rows:
-        latest.setdefault(row.market, row)
-    district = (ctx.profile.district or "").lower() if ctx.profile else ""
-    markets = sorted(
-        latest.values(),
-        key=lambda r: (district not in (r.district or "").lower(), -float(r.modal_price)),
-    )[:MAX_MARKETS]
-
+    markets = selling.latest_prices(ctx.db, state, ctx.profile.district if ctx.profile else None)
     result = {
         "id": _farm_source(ctx, f"Mandi cotton prices, {state}", "Agmarknet", "https://agmarknet.gov.in"),
         "state": state,
         "unit": "rupees per quintal",
-        "markets": [
-            {
-                "market": r.market,
-                "district": r.district,
-                "date": r.arrival_date.isoformat(),
-                "modal_price": float(r.modal_price),
-                "min_price": float(r.min_price) if r.min_price is not None else None,
-                "max_price": float(r.max_price) if r.max_price is not None else None,
-            }
-            for r in markets
-        ],
+        "markets": markets,
     }
     if not markets:
-        result["note"] = f"No mandi prices reported in {state} in the last {PRICE_FRESH_DAYS} days."
+        result["note"] = f"No mandi prices reported in {state} in the last {selling.PRICE_FRESH_DAYS} days."
     try:
         info = msp.get_msp(state)
         result["msp"] = {"price": info.get("msp"), "season": info.get("season")}
     except msp.MspUnavailable:
         result["msp"] = None
     return result
+
+
+def get_my_yield_estimate(ctx: Context) -> dict:
+    from routes.harvest import latest_estimate
+
+    estimate = latest_estimate(ctx.db, ctx.user_id)
+    if not estimate:
+        return {"estimate": None, "note": "No yield estimate yet. The farmer can count bolls on the Yield estimate page."}
+    return {
+        "id": _farm_source(ctx, "Your yield estimate", "CottonKavach (boll count method)"),
+        "unit": "quintals of seed cotton",
+        **{k: estimate[k] for k in ("created_at", "crop_stage", "plants_per_acre", "quintals_per_acre", "quintals_total", "acres")},
+        "bolls_per_plant": estimate["inputs"]["bolls_per_plant"],
+    }
 
 
 def get_my_schemes(ctx: Context) -> dict:
@@ -217,6 +201,7 @@ FARM_TOOLS = [
     {"name": "get_pest_risk", "description": "Pink bollworm, whitefly and jassid risk for this field from crop stage, weather and the farmer's trap counts (Maharashtra only)."},
     {"name": "get_cotton_prices", "description": "Latest cotton mandi prices in the farmer's state (nearby markets first) and the government MSP."},
     {"name": "get_my_schemes", "description": "Government schemes for this farmer, with why each matters now, and helplines."},
+    {"name": "get_my_yield_estimate", "description": "The farmer's latest seed-cotton yield estimate from their own boll counts (quintals per acre and for the farm)."},
     {"name": "get_my_farm_accounts", "description": "This season's money spent, earned, profit and profit per acre from the farmer's diary."},
 ]
 
@@ -228,6 +213,7 @@ HANDLERS = {
     "get_cotton_prices": get_cotton_prices,
     "get_my_schemes": get_my_schemes,
     "get_my_farm_accounts": get_my_farm_accounts,
+    "get_my_yield_estimate": get_my_yield_estimate,
 }
 
 

@@ -901,6 +901,114 @@
 }
 },
 {
+"id": "yield_estimate:en",
+"kind": "yield",
+"lang": "en",
+"title": "Yield estimate",
+"text": "Count the bolls on a few plants to know roughly how much cotton you will pick.\nWalk into the field and pick 4 spots away from the edges.\nIn each spot, count the bolls on 5 plants in a row: open bolls and green bolls bigger than a marble. Don't count flowers or buds.\nAdd up all 20 plants and divide by 20. That is your bolls per plant.\nPick the cotton from 50 open bolls, weigh it in grams and divide by 50. Leave empty to use the usual 4–5 g.\nCounting works best from boll development (about 95 days after sowing). You can count now, but many flowers and small bolls can still drop.\nThis is seed cotton (kapas) and only an estimate. Bolls that drop, pests and rain at picking change the final harvest.",
+"source": {
+"title": "CottonKavach yield estimate",
+"publisher": "Boll-count method used by cotton extension services",
+"url": null
+}
+},
+{
+"id": "yield_estimate:mr",
+"kind": "yield",
+"lang": "mr",
+"title": "उत्पादन अंदाज",
+"text": "काही झाडांवरील बोंडे मोजा आणि किती कापूस निघेल याचा अंदाज घ्या.\nशेतात जा आणि कडेपासून दूर 4 ठिकाणे निवडा.\nप्रत्येक ठिकाणी ओळीतील 5 झाडांवरील बोंडे मोजा: फुटलेली बोंडे आणि गोटीपेक्षा मोठी हिरवी बोंडे. फुले व पाती मोजू नका.\nसर्व 20 झाडांची बेरीज करून 20 ने भागा. हीच प्रति झाड बोंडांची संख्या.\n50 फुटलेल्या बोंडांचा कापूस काढा, ग्रॅममध्ये वजन करा आणि 50 ने भागा. रिकामे ठेवल्यास नेहमीचे 4–5 ग्रॅम वापरले जाईल.\nबोंडे भरण्याच्या टप्प्यापासून (पेरणीनंतर सुमारे 95 दिवस) मोजणी सर्वात योग्य. आत्ताही मोजू शकता, पण अनेक फुले व लहान बोंडे अजून गळू शकतात.\nहा कापूस (सरकी सह) आहे आणि फक्त अंदाज आहे. बोंडगळ, कीड आणि वेचणीच्या वेळचा पाऊस यामुळे अंतिम उत्पादन बदलते.",
+"source": {
+"title": "CottonKavach yield estimate",
+"publisher": "Boll-count method used by cotton extension services",
+"url": null
+}
+},
+{
+"id": "yield_estimate:hi",
+"kind": "yield",
+"lang": "hi",
+"title": "उपज अनुमान",
+"text": "कुछ पौधों पर टिंडे गिनें और जानें कि लगभग कितनी कपास निकलेगी।\nखेत में जाएँ और किनारों से दूर 4 जगह चुनें।\nहर जगह कतार के 5 पौधों पर टिंडे गिनें: खुले टिंडे और कंचे से बड़े हरे टिंडे। फूल और कलियाँ न गिनें।\nसभी 20 पौधों का जोड़ 20 से भाग दें। यही प्रति पौधा टिंडे हैं।\n50 खुले टिंडों की कपास निकालें, ग्राम में तौलें और 50 से भाग दें। खाली छोड़ें तो सामान्य 4–5 ग्राम लिया जाएगा।\nटिंडे भरने की अवस्था (बुवाई के लगभग 95 दिन बाद) से गिनती सबसे सही होती है। अभी भी गिन सकते हैं, पर कई फूल और छोटे टिंडे अभी गिर सकते हैं।\nयह कपास (बिनौले सहित) है और सिर्फ़ अनुमान है। टिंडे गिरना, कीट और चुनाई के समय बारिश अंतिम उपज बदलते हैं।",
+"source": {
+"title": "CottonKavach yield estimate",
+"publisher": "Boll-count method used by cotton extension services",
+"url": null
+}
+},
+{
+"id": "selling_cci:en",
+"kind": "selling",
+"lang": "en",
+"title": "Selling to CCI at MSP",
+"text": "When the mandi pays less than MSP, the Cotton Corporation of India (CCI) buys at MSP at its centres.\nRegister in the Kapas Kisan app (CCI) with Aadhaar, your land record (7/12 in Maharashtra) and bank account.\nBook a slot at a CCI centre near you in the app.\nBring dry, clean cotton on your slot date. Payment goes to your bank account.\nRules and dates change every season — confirm at the CCI centre or on cotcorp.org.in.\nMoisture decides the price\nUp to 8% moisture: full MSP\n8–12%: price cut for the extra moisture\nAbove 12%: CCI does not buy",
+"source": {
+"title": "CottonKavach selling help",
+"publisher": "CCI MSP procurement rules and WDRA warehouse receipts, checked Oct 2026",
+"url": "https://cotcorp.org.in"
+}
+},
+{
+"id": "selling_cci:mr",
+"kind": "selling",
+"lang": "mr",
+"title": "CCI ला हमीभावाने विक्री",
+"text": "बाजारभाव हमीभावापेक्षा कमी असल्यास भारतीय कापूस महामंडळ (CCI) आपल्या केंद्रांवर हमीभावाने खरेदी करते.\nआधार, सातबारा उतारा आणि बँक खात्यासह कापूस किसान (Kapas Kisan) ॲपमध्ये नोंदणी करा.\nॲपमध्ये जवळच्या CCI केंद्रावर तारीख (स्लॉट) बुक करा.\nठरलेल्या दिवशी कोरडा, स्वच्छ कापूस आणा. पैसे थेट बँक खात्यात जमा होतात.\nनियम व तारखा दर हंगामात बदलतात — CCI केंद्रावर किंवा cotcorp.org.in वर खात्री करा.\nओलाव्यावर दर ठरतो\n8% ओलाव्यापर्यंत: पूर्ण हमीभाव\n8–12%: जास्त ओलाव्यासाठी दरात कपात\n12% पेक्षा जास्त: CCI खरेदी करत नाही",
+"source": {
+"title": "CottonKavach selling help",
+"publisher": "CCI MSP procurement rules and WDRA warehouse receipts, checked Oct 2026",
+"url": "https://cotcorp.org.in"
+}
+},
+{
+"id": "selling_cci:hi",
+"kind": "selling",
+"lang": "hi",
+"title": "CCI को MSP पर बिक्री",
+"text": "जब मंडी MSP से कम दे, तो भारतीय कपास निगम (CCI) अपने केंद्रों पर MSP पर ख़रीदता है।\nआधार, ज़मीन के कागज़ और बैंक खाते के साथ कपास किसान (Kapas Kisan) ऐप में पंजीकरण करें।\nऐप में पास के CCI केंद्र पर तारीख़ (स्लॉट) बुक करें।\nतय दिन सूखी, साफ़ कपास लाएँ। पैसा सीधे बैंक खाते में आता है।\nनियम और तारीख़ें हर सीज़न बदलती हैं — CCI केंद्र या cotcorp.org.in पर पुष्टि करें।\nनमी से भाव तय होता है\n8% नमी तक: पूरा MSP\n8–12%: ज़्यादा नमी के लिए भाव में कटौती\n12% से ज़्यादा: CCI नहीं ख़रीदता",
+"source": {
+"title": "CottonKavach selling help",
+"publisher": "CCI MSP procurement rules and WDRA warehouse receipts, checked Oct 2026",
+"url": "https://cotcorp.org.in"
+}
+},
+{
+"id": "selling_storage:en",
+"kind": "selling",
+"lang": "en",
+"title": "Warehouses and loans",
+"text": "Store or sell now?\nNobody can know future prices. This shows what waiting costs, so you know how much the price must rise before storing pays.\nStored cotton can lose weight, get damp or be eaten by pests. Keep it dry and covered.\nStore in a warehouse registered with WDRA. You get an electronic warehouse receipt (e-NWR) for your cotton.\nSmall and marginal farmers with a Kisan Credit Card can take a loan against this receipt for up to 6 months at a lower interest rate, so they don't have to sell in a hurry.\nIn Maharashtra, Maharashtra State Warehousing Corporation (MSWC) runs warehouses in many talukas.\nLoan rates and schemes change every year — ask your bank before you store.",
+"source": {
+"title": "CottonKavach selling help",
+"publisher": "CCI MSP procurement rules and WDRA warehouse receipts, checked Oct 2026",
+"url": "https://wdra.gov.in"
+}
+},
+{
+"id": "selling_storage:mr",
+"kind": "selling",
+"lang": "mr",
+"title": "गोदाम आणि कर्ज",
+"text": "आत्ता विकू की साठवू?\nपुढचे दर कोणालाही माहीत नसतात. थांबण्याचा खर्च किती ते येथे दिसते, म्हणजे साठवणूक परवडण्यासाठी दर किती वाढायला हवा ते कळते.\nसाठवलेल्या कापसाचे वजन घटू शकते, तो ओलसर होऊ शकतो किंवा कीड लागू शकते. कोरडा व झाकून ठेवा.\nWDRA नोंदणीकृत गोदामात साठवा. तुमच्या कापसासाठी इलेक्ट्रॉनिक गोदाम पावती (e-NWR) मिळते.\nकिसान क्रेडिट कार्ड असलेल्या लहान व अल्पभूधारक शेतकऱ्यांना या पावतीवर 6 महिन्यांपर्यंत कमी व्याजाने कर्ज मिळू शकते, त्यामुळे घाईत विकावे लागत नाही.\nमहाराष्ट्रात महाराष्ट्र राज्य वखार महामंडळाची (MSWC) गोदामे अनेक तालुक्यांत आहेत.\nकर्जाचे दर व योजना दरवर्षी बदलतात — साठवण्यापूर्वी बँकेत विचारा.",
+"source": {
+"title": "CottonKavach selling help",
+"publisher": "CCI MSP procurement rules and WDRA warehouse receipts, checked Oct 2026",
+"url": "https://wdra.gov.in"
+}
+},
+{
+"id": "selling_storage:hi",
+"kind": "selling",
+"lang": "hi",
+"title": "गोदाम और कर्ज़",
+"text": "अभी बेचें या रखें?\nआगे के भाव कोई नहीं जानता। यहाँ इंतज़ार का खर्च दिखता है, ताकि पता चले कि रखना फ़ायदेमंद होने के लिए भाव कितना बढ़ना चाहिए।\nरखी हुई कपास का वज़न घट सकता है, नमी आ सकती है या कीड़े लग सकते हैं। सूखी और ढककर रखें।\nWDRA पंजीकृत गोदाम में रखें। आपकी कपास के लिए इलेक्ट्रॉनिक गोदाम रसीद (e-NWR) मिलती है।\nकिसान क्रेडिट कार्ड वाले छोटे और सीमांत किसान इस रसीद पर 6 महीने तक कम ब्याज पर कर्ज़ ले सकते हैं, ताकि जल्दबाज़ी में बेचना न पड़े।\nमहाराष्ट्र में महाराष्ट्र राज्य भंडारण निगम (MSWC) के गोदाम कई तालुकों में हैं।\nकर्ज़ की दरें और योजनाएँ हर साल बदलती हैं — रखने से पहले बैंक से पूछें।",
+"source": {
+"title": "CottonKavach selling help",
+"publisher": "CCI MSP procurement rules and WDRA warehouse receipts, checked Oct 2026",
+"url": "https://wdra.gov.in"
+}
+},
+{
 "id": "helplines_emergency:en",
 "kind": "helpline",
 "lang": "en",

@@ -37,6 +37,8 @@ Module numbers refer to the project plan.
 | 👥 | **Farmer community** — questions, updates and photos, *near me* (district) / state / all India, answers, "useful" marks; reported posts hide after 3 reports | India | new |
 | 🆘 | **Helplines & complaints** — 17 helplines, each linked to its official source (emergency, pesticide poisoning, Tele MANAS, KCC, PMFBY, PM-Kisan, consumer, cyber fraud, Maharashtra agri-complaint WhatsApp …) with tap-to-call/WhatsApp; complaints spoken by voice become a written complaint (EN/MR/HI) with GPS- and time-stamped photo proof, shared to the right office in one tap, then tracked with the token number | India; MH channels for MH | new |
 | 🌱 | **Kapas Sahayak** — cotton assistant: ask by voice or text in Marathi, Hindi or English; it searches official guidance (Govt. of India IPM package for cotton + the app's own guidance) and calls the app's modules as tools (farm profile and crop stage, weather and spray times, pest risk, mandi prices, schemes, farm accounts), answers in simple words with numbered sources, reads answers aloud, never names a pesticide, and sends unsure answers to the KVK / Kisan Call Centre. Questions the voice button doesn't recognise as a page go to it. | India (pest risk: Maharashtra) | New, 12, 15 |
+| 📊 | **Yield estimate** — count bolls on 20 plants; plants per acre from the spacing and gaps × bolls per plant × boll weight (usual 4–5 g, or the farmer's own weighed bolls) gives a quintals-per-acre range, the total for the farm and its value at today's best price; earlier estimates are kept | India | 7 |
+| 🏪 | **Selling help** — today's best nearby mandis vs. MSP for the farmer's own quantity; *store or sell now?* (what waiting costs in rent, transport and loan interest, and the price needed before storing pays — no price prediction); selling to CCI at MSP (moisture rules, Kapas Kisan steps); WDRA warehouses and loans against warehouse receipts | India; MSWC note for MH | 10, 16 |
 | 🌐 | **Three languages** — every screen in English, मराठी, हिंदी; voice dictation in all three (Chrome on Android) | India | 12 |
 
 **Region rule** (project decision): disease detection, pest warnings and
@@ -50,7 +52,8 @@ thresholds were trained and validated. It lives in one place:
   (see below); the 200–300 real farmer questions with agronomist-checked answers,
   and the expert scoring, are still to do.
 - **Treatment recommendations** (module 4) — waiting for the multi-class disease model.
-- Yield prediction (7), boll health (8), warehouses (10), post-harvest hand-off (16).
+- Boll health and quality from photos (8). Warehouses are guidance and a link to
+  WDRA's search, not a list of nearby warehouses (no public data feed).
 - USPs: village outbreak map, offline detection, label check, shopping list, WhatsApp bulletin.
 - Calendar reminders as phone notifications (tasks show in the app only), and live
   updates in the community (pull to refresh for now).
@@ -66,10 +69,10 @@ frontend/  React + Vite + Tailwind — talks to the backend over REST only
    ▼
 backend/   FastAPI
    ├── routes/          auth, farmer, scan, weather, diary, pests, schemes, claims, expert,
-   │                    calendar, community, complaints, sahayak
+   │                    calendar, community, complaints, sahayak, harvest
    ├── market/          mandi prices: Agmarknet client, sync job, prices + alerts + news routes
    ├── services/        disease_detection (models), crop_stage, regions, weather,
-   │                    pest_risk, schemes, sahayak/ (assistant: agent, tools, search, Gemini)
+   │                    pest_risk, schemes, yield_estimate, selling, sahayak/ (assistant: agent, tools, search, Gemini)
    ├── knowledge/       Kapas Sahayak's sources, search index and evaluation questions
    ├── tests/           automated tests (python -m unittest discover tests)
    ├── models/          SQLAlchemy tables + Pydantic schemas
@@ -221,6 +224,7 @@ Full, interactive reference at `/docs`.
 | Community | `GET/POST /api/community/posts`, `GET/DELETE …/{pid}`, `POST …/{pid}/replies`, `…/like`, `…/report`, `GET …/{pid}/image` |
 | Schemes | `GET /api/schemes/{id}` |
 | Claims | `GET/POST /api/claims/{id}`, `GET/PATCH …/{cid}`, `POST …/{cid}/photos` |
+| Yield & selling | `GET/POST /api/harvest/{id}/yield`, `DELETE …/yield/{eid}`, `GET /api/harvest/{id}/selling`, `POST /api/harvest/storage-check` |
 | Kapas Sahayak | `GET /api/sahayak/status`; `GET/DELETE /api/sahayak/{id}/messages`; `POST /api/sahayak/{id}/ask` |
 
 ---

@@ -15,11 +15,12 @@ const FEATURES = [
   { icon: "📒", key: "diary", image: "farmer-sowing.webp" },
   { icon: "🏛", key: "schemes", image: "farmers-field.webp" },
   { icon: "📸", key: "claim", image: "cotton-open-boll.webp" },
+  { icon: "📊", key: "yield", image: "farmer-picking.webp" },
+  { icon: "🏪", key: "sell", image: "cotton-boll.webp" },
 ];
 
 const COMING = [
   { icon: "🌱", key: "advice" },
-  { icon: "📊", key: "yield" },
 ];
 
 const PROBLEM_STAGES = [
