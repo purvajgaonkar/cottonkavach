@@ -110,7 +110,7 @@ def charts():
     b = [40 / 115, 102 / 115, 40 / 41, 75 / 75, 0 / 115]
     y = np.arange(5)
     ax.barh(y - .18, [v * 100 for v in a], .34, color=BLUE, label="benchmark (23)")
-    ax.barh(y + .18, [v * 100 for v in b], .34, color=ORANGE, label="20 % wrong answers (115)")
+    ax.barh(y + .18, [v * 100 for v in b], .34, color=ORANGE, label="20 % wrong answers (115)")
     for i in range(5):
         ax.text(a[i] * 100 + 1, i - .18, f"{a[i]*100:.0f}", va="center", fontsize=6.5)
         ax.text(b[i] * 100 + 1, i + .18, f"{b[i]*100:.0f}", va="center", fontsize=6.5, color=MUTED)
@@ -302,36 +302,83 @@ class Paper:
             t.alignment = WD_TABLE_ALIGNMENT.CENTER
             for i, (f, label) in enumerate(files):
                 p = t.cell(0, i).paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                p.add_run().add_picture(str(IMG / f), width=Inches(1.55))
+                p.add_run().add_picture(str(IMG / f), width=Inches(1.3))
                 q = t.cell(1, i).paragraphs[0]; q.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 r = q.add_run(label); r.font.size = Pt(8)
             self.par("figure caption", caption)
         self.full_width(build)
 
-    def table(self, caption, header, rows, widths=None, size=8):
-        self.par("table head", caption)
+    def table(self, caption, header, rows, widths=None, size=8, aligns=None):
+        """Booktabs-style table: heavy top and bottom rules, a light rule under the shaded header, no inner lines.
+        A first cell in **bold** marks a total row, which gets a rule above it. The table never splits."""
+        cap = self.par("table head", caption)
+        cap.paragraph_format.keep_with_next = True
         t = self.doc.add_table(rows=len(rows) + 1, cols=len(header))
         self.body.remove(t._tbl); self._insert(t._tbl)
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.autofit = False
+        widths = widths or [COL_W / len(header)] * len(header)
         tblPr = t._tbl.tblPr
-        borders = OxmlElement("w:tblBorders")
-        for edge in ("top", "bottom", "insideH"):
-            el = OxmlElement(f"w:{edge}"); el.set(qn("w:val"), "single"); el.set(qn("w:sz"), "4"); el.set(qn("w:color"), "000000")
-            borders.append(el)
-        tblPr.append(borders)
-        for r, values in enumerate([header] + rows):
+
+        def el(tag, **attrs):
+            e = OxmlElement(f"w:{tag}")
+            for k, v in attrs.items():
+                e.set(qn(f"w:{k}"), str(v))
+            return e
+
+        def rule(parent, edge, sz):
+            parent.append(el(edge, val="single", sz=sz, space=0, color="000000"))
+
+        tblW = tblPr.find(qn("w:tblW"))
+        if tblW is None:
+            tblW = el("tblW"); tblPr.append(tblW)
+        tblW.set(qn("w:w"), str(int(sum(widths) * 1440))); tblW.set(qn("w:type"), "dxa")
+        borders = el("tblBorders")
+        rule(borders, "top", 12); rule(borders, "bottom", 12)
+        margins = el("tblCellMar")
+        for edge, w in (("top", 30), ("left", 70), ("bottom", 30), ("right", 70)):
+            margins.append(el(edge, w=w, type="dxa"))
+        # schema order: ... tblW, jc, tblBorders, shd, tblLayout, tblCellMar, tblLook
+        layout = tblPr.find(qn("w:tblLayout"))
+        (layout if layout is not None else tblPr.find(qn("w:tblLook"))).addprevious(borders)
+        look = tblPr.find(qn("w:tblLook"))
+        (look.addprevious(margins) if look is not None else tblPr.append(margins))
+        grid = t._tbl.tblGrid
+        for gc, w in zip(grid.findall(qn("w:gridCol")), widths):
+            gc.set(qn("w:w"), str(int(w * 1440)))
+
+        all_rows = [header] + rows
+        for r, values in enumerate(all_rows):
+            tr = t.rows[r]._tr
+            trPr = tr.get_or_add_trPr()
+            trPr.append(el("cantSplit"))
+            if r == 0:
+                trPr.append(el("tblHeader"))
+            total = r > 0 and values[0].startswith("**")
             for c, v in enumerate(values):
                 cell = t.cell(r, c)
+                cell.width = Inches(widths[c])
+                tcPr = cell._tc.get_or_add_tcPr()   # schema order: tcW, tcBorders, shd, vAlign
+                if r == 0 or total:
+                    tcb = el("tcBorders")
+                    rule(tcb, "top" if total else "bottom", 6)
+                    tcPr.append(tcb)
+                if r == 0:
+                    tcPr.append(el("shd", val="clear", color="auto", fill="EDEDED"))
+                tcPr.append(el("vAlign", val="center"))
                 p = cell.paragraphs[0]
-                p.paragraph_format.space_after = Pt(0); p.paragraph_format.space_before = Pt(0)
-                p.alignment = WD_ALIGN_PARAGRAPH.LEFT if c == 0 else WD_ALIGN_PARAGRAPH.CENTER
+                pf = p.paragraph_format
+                pf.space_after = Pt(0); pf.space_before = Pt(0); pf.line_spacing = 1.0
+                pf.first_line_indent = Inches(0)
+                pf.keep_with_next = r < len(all_rows) - 1
+                a = aligns[c] if aligns else ("l" if c == 0 else "c")
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT if a == "l" else WD_ALIGN_PARAGRAPH.CENTER
                 runs(p, cite(v), size)
                 if r == 0:
                     for run in p.runs:
                         run.bold = True
-                if widths:
-                    cell.width = Inches(widths[c])
-        sp = self.par("Body Text"); sp.paragraph_format.space_after = Pt(0)
+        sp = self.par("Body Text"); sp.paragraph_format.space_after = Pt(2)
+        sp.paragraph_format.line_spacing = Pt(6)
 
     def references(self):
         for k in CITED:
@@ -344,17 +391,17 @@ def write(pp):
     a = pp.par("Abstract")
     r = a.add_run("Abstract—"); r.bold = True; r.italic = True
     runs(a, cite(
-        "Photo-based cotton disease classifiers routinely report more than 95 % accuracy, yet they can fail silently on "
+        "Photo-based cotton disease classifiers routinely report more than 95 % accuracy, yet they can fail silently on "
         "farmers' own photographs. We present CottonKavach, an uncertainty-aware, safety-gated agentic advisory system for Indian cotton farmers in "
         "English, Marathi and Hindi, built so that its vision model never acts alone. Our transfer-learning baselines reached "
-        "95.71 % on four classes until augmented duplicates were removed from the test split, after which accuracy fell to "
-        "66.67 %. We therefore designed CottonNet, a 7.92 M-parameter residual network with squeeze-and-excitation attention "
-        "trained from scratch on a de-duplicated, group-split dataset of 1,470 images. It reaches 95.0 % test accuracy "
-        "(95 % CI 92.0–97.8 %) and runs in 0.43 s per photo on a laptop CPU, but a shortcut audit shows 86.4 % accuracy from "
-        "global image statistics alone and 47 % on outside photographs. The application fuses the photo with the farmer's "
+        "95.71 % on four classes until augmented duplicates were removed from the test split, after which accuracy fell to "
+        "66.67 %. We therefore designed CottonNet, a 7.92 M-parameter residual network with squeeze-and-excitation attention "
+        "trained from scratch on a de-duplicated, group-split dataset of 1,470 images. It reaches 95.0 % test accuracy "
+        "(95 % CI 92.0–97.8 %) and runs in 0.43 s per photo on a laptop CPU, but a shortcut audit shows 86.4 % accuracy from "
+        "global image statistics alone and 47 % on outside photographs. The application fuses the photo with the farmer's "
         "spoken description, interpreted against the Government of India IPM package through adaptive questions, into six "
         "explicit verdicts; registered treatments unlock only after confirmation, and other cases go to an expert. On a "
-        "benchmark of 23 outside photographs with simulated farmers, the photo alone was right 35 % of the time, yet no wrong "
+        "benchmark of 23 outside photographs with simulated farmers, the photo alone was right 35 % of the time, yet no wrong "
         "answer reached the farmer without an expert, also when one answer in five was wrong. A tool-calling assistant "
         "answers with citations from official guidance and live farm data."))
     k = pp.par("Keywords")
@@ -372,7 +419,7 @@ def write(pp):
       "across packages of practice, extension centres, market portals and dealers, and is rarely in the farmer's language "
       "or tied to the farmer's own field {cicr,niphm}. Phone-based advice is known to change practice at low cost "
       "{fabregas,cole}, which makes a field-aware advisory application an attractive target.")
-    B("Photo diagnosis is the most visible part of such an application, and deep networks report 96–99 % on cotton "
+    B("Photo diagnosis is the most visible part of such an application, and deep networks report 96–99 % on cotton "
       "leaves {azath,vitkab,multicotnet}. The same literature warns that accuracy collapses on photographs from other sources "
       "{mohanty,barbedo,plantdoc} because networks learn shortcuts such as background and photographic style {geirhos}. "
       "For an advisory tool, a confident wrong answer is worse than no answer: it can lead to a wrong spray.")
@@ -387,10 +434,10 @@ def write(pp):
     ])
 
     H1("Related Work")
-    B("PlantVillage made deep learning practical for plant pathology {plantvillage}, and models trained on it reached 99 % "
-      "but about 31 % on images from other sources {mohanty}. Barbedo found data variety to matter more than architecture "
+    B("PlantVillage made deep learning practical for plant pathology {plantvillage}, and models trained on it reached 99 % "
+      "but about 31 % on images from other sources {mohanty}. Barbedo found data variety to matter more than architecture "
       "{barbedo}, and PlantDoc showed that laboratory-trained models fail in the field {plantdoc}. Cotton studies report "
-      "96.4 % with a custom CNN {azath}, 98.7 % with Xception {islam}, 98.05 % with a vision transformer {vitkab} and 96.6 % "
+      "96.4 % with a custom CNN {azath}, 98.7 % with Xception {islam}, 98.05 % with a vision transformer {vitkab} and 96.6 % "
       "with multispatial attention {multicotnet}, all on internal splits. Shortcut learning {geirhos} and background "
       "reliance {xiao} explain such gaps. Temperature scaling {guo}, selective classification {geifman} and maximum-softmax "
       "baselines {hendrycks} support abstention; learning to defer {defer} motivates expert escalation. Retrieval-augmented "
@@ -401,15 +448,15 @@ def write(pp):
     H1("Preliminary Study: Transfer Learning and Leakage")
     B("We first fine-tuned ImageNet backbones, freezing the backbone before unfreezing it at a lower learning rate "
       "(Table I, Fig. 1). Binary screens worked: DenseNet121 classified 763 of 767 test leaves correctly. On four classes, "
-      "InceptionV3 trained on all 3,568 Mendeley files {mendeley} reached 95.71 %, but most files were augmented copies made "
+      "InceptionV3 trained on all 3,568 Mendeley files {mendeley} reached 95.71 %, but most files were augmented copies made "
       "before the split, so variants of one leaf could sit in both training and test sets. Trained on the 980 originals "
-      "only, EfficientNetB0 reached 66.67 % with macro-F1 0.417, and 80.5 % of those images were healthy. We concluded "
+      "only, EfficientNetB0 reached 66.67 % with macro-F1 0.417, and 80.5 % of those images were healthy. We concluded "
       "that the evaluation, not the backbone, was the problem, and rebuilt the dataset and the model.")
     pp.table("Transfer-Learning Experiments",
              ["Model", "Task", "Images", "Test acc."],
-             [["InceptionV3", "binary", "2,609", "95.15 %"], ["DenseNet121", "binary", "3,834", "99.48 %"],
-              ["InceptionV3", "4-class, leaked", "3,568", "95.71 %"], ["EfficientNetB0", "4-class, originals", "980", "66.67 %"],
-              ["Inception", "7-class", "18,251", "val. 98.37 %"]], [0.95, 1.05, 0.55, 0.8])
+             [["InceptionV3", "binary", "2,609", "95.15 %"], ["DenseNet121", "binary", "3,834", "99.48 %"],
+              ["InceptionV3", "4-class, leaked", "3,568", "95.71 %"], ["EfficientNetB0", "4-class, originals", "980", "66.67 %"],
+              ["Inception", "7-class", "18,251", "val. 98.37 %"]], [0.95, 1.05, 0.55, 0.8])
     pp.figure(PIMG / "p_transfer.png", COL_W, "Reported accuracy of the early models and CottonNet, coloured by whether the "
                                              "evaluation controlled leakage on a multi-class task.")
 
@@ -420,7 +467,7 @@ def write(pp):
       "claims, notifications and a weekly spoken bulletin. Every screen exists in three languages; dictation, voice "
       "navigation and read-aloud use the Web Speech API {webspeech}. Fig. 2 shows the decision layer around the disease "
       "model, which is the subject of the rest of the paper.")
-    pp.full_width(lambda: (pp.figure(IMG / "diag_decision_layer.png", 4.0, "Decision layer: the photo opinion (CottonNet) "
+    pp.full_width(lambda: (pp.figure(IMG / "diag_decision_layer.png", 3.45, "Decision layer: the photo opinion (CottonNet) "
                   "and the spoken-description opinion are fused into a verdict that gates treatment advice; the assistant "
                   "and a KVK expert support every step.")))
     H2("Implementation and Deployment")
@@ -490,10 +537,10 @@ def write(pp):
       "when photo and description agree, an expert confirms, or a strong match identifies a pest the camera cannot see.")
     pp.table("Second-Opinion Verdicts",
              ["Verdict", "Rule", "Expert"],
-             [["agree", "both name the same condition", "if photo < 0.7"], ["partial", "description = photo's 2nd choice", "yes"],
+             [["agree", "both name the same condition", "if photo < 0.7"], ["partial", "matches photo's 2nd choice", "yes"],
               ["disagree", "different known conditions", "yes"], ["photo_blind", "condition outside CottonNet", "yes"],
               ["photo_only", "no clear description match", "yes"], ["symptoms_only", "photo refused (retake)", "yes"]],
-             [0.8, 1.65, 0.9])
+             [0.9, 1.55, 0.9], aligns="llc")
     H2("Kapas Sahayak")
     B("The assistant runs Gemini with function calling in the ReAct style {react}: it may call a BM25 {bm25} search over "
       "297 official passages and seven farm tools (profile, weather and spray times, pest risk, prices, schemes, yield, "
@@ -505,20 +552,20 @@ def write(pp):
 
     H1("Experiments and Results")
     H2("Internal Test Set")
-    B("On the 220 test images CottonNet reaches 95.0 % accuracy (group-bootstrap CI 92.0–97.8 %), macro-F1 0.948 and MCC "
-      "0.937 (Table III). The 11 errors are mostly healthy leaves called curl virus (Fig. 5); all have confidence below 85 %.")
+    B("On the 220 test images CottonNet reaches 95.0 % accuracy (group-bootstrap CI 92.0–97.8 %), macro-F1 0.948 and MCC "
+      "0.937 (Table III). The 11 errors are mostly healthy leaves called curl virus (Fig. 5); all have confidence below 85 %.")
     pp.table("CottonNet Test Results (n = 220)",
-             ["Metric", "Value", "95 % CI"],
+             ["Metric", "Value", "95 % CI"],
              [["Accuracy", "0.950", "0.920–0.978"], ["Balanced accuracy", "0.944", "0.912–0.976"], ["Macro-F1", "0.948", "0.918–0.977"],
               ["MCC", "0.937", "0.899–0.973"], ["ROC-AUC (macro)", "0.995", "—"], ["ECE (15 bins)", "0.113", "—"]],
              [1.3, 0.8, 1.2])
-    pp.figure(PIMG / "p_confusion.png", 2.9, "Test confusion matrix of CottonNet (shade: share of the true class).")
     H2("Shortcut Audit")
-    B("A random forest on 13 global statistics with no image content reaches 86.4 % (Fig. 6). Replacing the background of "
-      "the same test leaves with held-out patterns (Fig. 7) lowers accuracy from 93.3 % to 81.4 %, grayscale costs 23 points and "
+    B("A random forest on 13 global statistics with no image content reaches 86.4 % (Fig. 6). Replacing the background of "
+      "the same test leaves with held-out patterns (Fig. 7) lowers accuracy from 93.3 % to 81.4 %, grayscale costs 23 points and "
       "masking the border 31 points. The Grad-CAM {gradcam} peak falls inside our annotated lesions far above chance for "
       "Fusarium wilt (0.85) but never for bacterial blight. On 17 outside photographs of modelled classes, only 8 are correct "
-      "(47 %, Wilson CI 26–69 %) {wilson}, and all five grey-mildew photographs are called curl virus with confidence near 1.")
+      "(47 %, Wilson CI 26–69 %) {wilson}, and all five grey-mildew photographs are called curl virus with confidence near 1.")
+    pp.figure(PIMG / "p_confusion.png", 2.5, "Test confusion matrix of CottonNet (shade: share of the true class).")
     pp.figure(PIMG / "p_audit.png", COL_W, "Accuracy across the audit.")
     pp.figure(IMG / "bg_swap_examples.jpg", COL_W, "Same test leaves with original (top), in-family (middle) and held-out "
                                                   "(bottom) backgrounds.")
@@ -528,19 +575,19 @@ def write(pp):
       "computer can serve the model without accelerators. On-phone inference remains future work.")
     H2("Second-Opinion Benchmark")
     B("Before expert-labelled field cases exist, we ran the 23 outside photographs through CottonNet and simulated a farmer "
-      "with the true problem who describes it and answers the questions; a second run repeats this five times with 20 % of "
+      "with the true problem who describes it and answers the questions; a second run repeats this five times with 20 % of "
       "answers wrong. The description side is near-ideal by construction, so the benchmark measures how the combination "
       "handles photo errors. All 15 wrong photo answers were sent to the expert and all 8 agreements were correct; with "
       "noisy answers, 40 of 41 agreements were correct and no wrong answer reached the farmer (Fig. 8). The cost is expert "
-      "load: at least 64 % of noisy cases needed an expert, and each such case becomes labelled field data.")
+      "load: at least 64 % of noisy cases needed an expert, and each such case becomes labelled field data.")
     pp.figure(PIMG / "p_second.png", COL_W, "Safety of the second opinion on the benchmark and with a noisy farmer.")
     H2("Assistant Retrieval")
     B("On 30 questions (ten each in Marathi, Hindi and English) the search component placed the reference passage in its "
-      "top three for 22 (73 %): 9 in Marathi, 8 in Hindi and 5 in English. A comparison of full, retrieval-only and plain "
+      "top three for 22 (73 %): 9 in Marathi, 8 in Hindi and 5 in English. A comparison of full, retrieval-only and plain "
       "modes with agronomist scoring is prepared but not yet run.")
 
     H1("Discussion and Limitations")
-    B("The internal 95 % is legitimate under its protocol but is not field accuracy: one image source, wilts on paper, no "
+    B("The internal 95 % is legitimate under its protocol but is not field accuracy: one image source, wilts on paper, no "
       "healthy field photographs and a small external set labelled from file names. The second-opinion benchmark uses "
       "idealised descriptions, and the symptom weights and treatment lists need review by an agricultural expert. The design "
       "response is to make uncertainty visible and to route it to a person, and to collect the expert's answers as the field "
