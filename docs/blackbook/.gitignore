@@ -1,1 +1,5 @@
-build/
+# Only the final black book is kept in the repo.
+# The build scripts, content and drafts stay on the author's laptop.
+*
+!.gitignore
+!CottonKavach_Blackbook_final.pdf
