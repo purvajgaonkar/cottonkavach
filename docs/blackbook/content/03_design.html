@@ -1,0 +1,171 @@
+<h1 class="chapter" id="ch-design">Requirements Analysis and System Design</h1>
+
+<h2 id="s-plan">Project Plan and Timeline</h2>
+<p>The project ran from February to November 2026 ([[f-gantt]]). The first two months went into understanding the
+farmers' problem and surveying the literature. Data work and the transfer-learning experiments of [[ch-previous]] filled
+April to June, overlapping with requirements and interface design. The application was built from June to September and
+the first prototype, with the ResNet pair, was running when the shared repository was created on 11 September. In
+parallel, the dataset was rebuilt and CottonNet designed; its final training run is dated 3 October. October went into
+the decision layer, the new services, CottonNet's integration (24 October), testing and evaluation, and the last weeks into
+this report and the IEEE paper. The four members worked across the tracks, with model work and application work running
+side by side from June onwards.</p>
+<figure id="f-gantt">{{img:chart_gantt.png}}<figcaption>Project timeline, February to November 2026 (dotted lines: milestones
+recorded in the repository)</figcaption></figure>
+
+<h2 id="s-stakeholders">Stakeholders</h2>
+<ul>
+<li><b>Cotton farmer (primary user):</b> low to medium literacy, a budget Android phone, often a slow network; prefers
+Marathi or Hindi and speaking to typing.</li>
+<li><b>KVK expert / agronomist:</b> reviews cases the system is unsure about, with the photo, the farmer's symptoms and the
+verdict, and returns a label and advice.</li>
+<li><b>Community moderator:</b> reviews reported posts and keeps, hides or deletes them.</li>
+<li><b>Administrator / researcher:</b> configures the server, refreshes the knowledge base, exports expert-labelled cases
+for the next model.</li>
+</ul>
+
+<h2 id="s-fr">Functional Requirements</h2>
+<table id="t-fr" data-cap="Functional requirements" class="compact">
+<thead><tr><th style="width:8%">ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>FR1</td><td>Sign in with mobile number and 4-digit PIN, or SMS OTP; receive a session token; sign out; reset the PIN by OTP.</td></tr>
+<tr><td>FR2</td><td>Create and edit a farm profile (state, district, taluka, village, acres, soil, irrigation, variety, sowing date).</td></tr>
+<tr><td>FR3</td><td>Capture or upload a leaf photo and receive a CottonNet result (disease, healthy or “retake” with a reason), calibrated confidence and top-3 (Maharashtra).</td></tr>
+<tr><td>FR4</td><td>Describe the problem by voice or text, answer up to eight yes/no questions, and see likely causes with matching symptoms and IPM pages.</td></tr>
+<tr><td>FR5</td><td>See a second opinion combining photo and description, with a verdict, confidence and whether an expert is needed.</td></tr>
+<tr><td>FR6</td><td>See IPM practices for any problem; see registered chemical / bio options only when the problem is confirmed.</td></tr>
+<tr><td>FR7</td><td>Send a case to a KVK expert; the expert answers with a label and advice; the farmer is notified.</td></tr>
+<tr><td>FR8</td><td>Ask Kapas Sahayak by voice or text in three languages and receive a short, cited answer that can be read aloud.</td></tr>
+<tr><td>FR9</td><td>Show growth stage, days after sowing and this week's tasks; 7-day forecast, hourly spray windows and weather alerts.</td></tr>
+<tr><td>FR10</td><td>Record trap and field counts and show pink bollworm, whitefly and jassid risk with reasons.</td></tr>
+<tr><td>FR11</td><td>Show mandi prices for 11 cotton states with trend, MSP, sell/hold signal, price alerts, best nearby mandi and the cost of storing.</td></tr>
+<tr><td>FR12</td><td>Estimate seed-cotton yield from boll counts and spacing as a range per acre and for the farm.</td></tr>
+<tr><td>FR13</td><td>Diary of costs and sales (typed or spoken) with season and per-acre profit; calendar with repeats.</td></tr>
+<tr><td>FR14</td><td>Schemes ranked for the current stage; PMFBY claim with 72-hour countdown and GPS/time-stamped photos; complaints.</td></tr>
+<tr><td>FR15</td><td>Community posts with photos; reports hide a post after three farmers; moderator queue.</td></tr>
+<tr><td>FR16</td><td>Notifications for ten kinds of events; a weekly spoken bulletin; a district pest-outbreak map.</td></tr>
+<tr><td>FR17</td><td>Check a pesticide label against the CIB&amp;RC lists and a seed packet for illegal HTBt claims.</td></tr>
+<tr><td>FR18</td><td>Every screen in English, Marathi and Hindi; voice dictation and voice navigation.</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-nfr">Non-Functional Requirements</h2>
+<table id="t-nfr" data-cap="Non-functional requirements and how they are met" class="compact">
+<thead><tr><th style="width:15%">Category</th><th>Requirement and implementation</th></tr></thead>
+<tbody>
+<tr><td>Safety</td><td>No chemical option without confirmation (cure gate); products only from the official registration list; banned and restricted ingredients rejected by an automated test; the assistant never names a pesticide or dose.</td></tr>
+<tr><td>Honesty</td><td>Every AI result states its reasons, sources and uncertainty; “retake” and “ask an expert” are first-class outcomes; demo results are labelled.</td></tr>
+<tr><td>Usability</td><td>Large touch targets, icons and simple words; works one-handed at 360 px width; bottom navigation with a central voice button; read-aloud everywhere.</td></tr>
+<tr><td>Performance</td><td>CottonNet on CPU in 0.43 s per photo; signed-in pages lazy-loaded; forecasts cached 1 h, MSP 12 h; BM25 search in memory.</td></tr>
+<tr><td>Security</td><td>PIN and OTP stored as salted PBKDF2-SHA256 (200,000 iterations) {cite:pbkdf2}; lock-out after 5 wrong PINs; random session tokens stored only as SHA-256 hashes; every farmer route checks ownership.</td></tr>
+<tr><td>Privacy</td><td>Community shows only district/village; outbreak map shows only district totals; expert and moderator pages behind access codes.</td></tr>
+<tr><td>Availability</td><td>Without a Gemini key the assistant falls back to search and the symptom check to keyword lists; without model weights the scan runs in a labelled demo mode.</td></tr>
+<tr><td>Maintainability</td><td>Knowledge in versioned JSON with build scripts; UI text in per-feature translation files; regional rule in one function; 94 automated tests.</td></tr>
+<tr><td>Portability</td><td>SQLite by default, PostgreSQL through DATABASE_URL; CPU-only PyTorch wheels; any modern Android browser.</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-hwsw">Hardware and Software Requirements</h2>
+<table id="t-hwsw" data-cap="Hardware and software requirements" class="compact avoid">
+<thead><tr><th style="width:16%"></th><th>Server / development</th><th style="width:26%">Farmer</th></tr></thead>
+<tbody>
+<tr><td>Hardware</td><td>Any x86-64 PC with ≈ 4 GB free RAM (tested on an Intel Core i3-1305U laptop, 8 GB, no GPU); CottonNet training used an NVIDIA RTX 4090 (24 GB)</td><td>Android phone with camera, microphone</td></tr>
+<tr><td>Operating system</td><td>Windows 10/11, Linux or macOS</td><td>Android with Chrome</td></tr>
+<tr><td>Back end</td><td>Python 3.13, FastAPI 0.141, Uvicorn 0.30, SQLAlchemy 2.0, Pydantic 2.9, PyTorch 2.13 (CPU), torchvision 0.28, pypdf 6.19</td><td>—</td></tr>
+<tr><td>Front end</td><td>Node.js 22, React 19.2, React Router 7, Vite 8, Tailwind CSS 3.4, Leaflet 1.9</td><td>HTTPS for voice and GPS</td></tr>
+<tr><td>Research</td><td>PyTorch 2.7.1 + CUDA 11.8, OpenCV, scikit-learn, NumPy, pandas, SciPy</td><td>—</td></tr>
+<tr><td>Services</td><td>Google Gemini API (optional), Agmarknet, Open-Meteo, Google News RSS, 2Factor / Twilio (optional)</td><td>—</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-feasibility">Feasibility</h2>
+<ul>
+<li><b>Technical:</b> all market and weather sources are free and need no key {cite:agmarknet,openmeteo}; CottonNet runs on a
+CPU; every AI feature has a fallback that works without the language model.</li>
+<li><b>Economic:</b> the only paid services are optional (SMS OTP, Gemini beyond its free tier); PIN sign-in costs nothing,
+and a single small server can host the system for a district.</li>
+<li><b>Operational:</b> the application runs in the phone's browser and installs to the home screen; nothing needs an app
+store. Knowledge updates are a file change and a rebuild script.</li>
+<li><b>Legal:</b> chemical options come only from the CIB&amp;RC registration list {cite:mup} and are checked against the
+banned list {cite:banned}; the application sells nothing and names no brand.</li>
+</ul>
+
+<h2 id="s-arch">System Architecture</h2>
+<p>CottonKavach follows a layered architecture ([[f-arch]]). The <b>presentation</b> layer is a React single-page
+application, installable as a PWA, that talks to the server only through JSON over HTTPS, carrying a session token. The
+<b>API</b> layer is a FastAPI application {cite:fastapi} with 23 routers and 90 operations; a <code>require_owner</code>
+dependency checks on every farmer route that the token belongs to the farmer named in the request. The <b>domain
+services</b> are grouped into the AI decision layer ([[ch-cottonnet]] and [[ch-decision]]), the season services and the engagement and safety
+services ([[ch-services]]). The <b>data</b> layer holds the relational database (24 tables), the JSON knowledge base and the
+model weights and uploads; five <b>external</b> services supply prices, forecasts, the language model, news and SMS.</p>
+<figure id="f-arch" class="full fit">{{svg:architecture}}<figcaption>Layered architecture of CottonKavach</figcaption></figure>
+
+<h2 id="s-usecase">Use-Case Model</h2>
+<p>[[f-usecase]] shows the use cases. The farmer drives sixteen; scanning, describing symptoms, the second opinion and the
+gated cure advice form one chain, and “Ask a KVK expert” extends the second opinion when it is not confirmed. The KVK
+expert reviews, answers and exports cases; the moderator handles flagged posts; Kapas Sahayak uses the external Gemini
+API.</p>
+<figure id="f-usecase" class="full fit">{{svg:use_cases}}<figcaption>Use-case diagram</figcaption></figure>
+
+<h2 id="s-dfd">Data-Flow Diagrams</h2>
+<p>At context level ([[f-dfd0]]) the system exchanges data with the farmer, the expert or moderator and five external
+services. The level-1 diagram ([[f-dfd1]]) decomposes it into seven processes and their data stores; process 3.0 feeds
+4.0, which feeds the cure gate 5.0.</p>
+<figure id="f-dfd0">{{svg:dfd0}}<figcaption>Context-level (level-0) data-flow diagram</figcaption></figure>
+<figure id="f-dfd1" class="w70">{{svg:dfd1}}<figcaption>Level-1 data-flow diagram</figcaption></figure>
+
+<h2 id="s-region">Regional Feature Rule</h2>
+<p>Photo disease detection, pest warnings and the outbreak map are offered only to farms in Maharashtra, where the model,
+thresholds and guidance are intended to be validated; every other feature, including the symptom check and its IPM
+advice, is open to cotton farmers anywhere in India. The rule lives in one function, <code>features_for_state()</code> in
+<code>services/regions.py</code>; the API enforces it (a scan from another state returns HTTP 403 with an explanation)
+and the interface hides the locked features. Extending a feature to another state is a one-line change.</p>
+
+<h2 id="s-db">Database Design</h2>
+<p>The schema has 24 tables ([[f-er]], [[t-tables]]). Every farmer-owned record references <code>users.id</code>; scans,
+symptom checks and expert queries are linked so that an expert sees the photo, the symptoms and the verdict together, and
+an answered case can unlock cure advice. Market data is independent of users.</p>
+<table id="t-tables" data-cap="Database tables by area" class="compact">
+<thead><tr><th style="width:30%">Tables</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>users, user_sessions, otp_codes</td><td>Accounts, PIN lock-out state, hashed session tokens (180 days), hashed one-time codes</td></tr>
+<tr><td>farmer_profiles</td><td>Farm profile; the state unlocks regional features</td></tr>
+<tr><td>scans</td><td>Every photo result: prediction or “retake”, calibrated confidence, top-3, reject reason, model version</td></tr>
+<tr><td>symptom_checks</td><td>Description, extraction method, answers, ranking, linked scan, verdict and combined result</td></tr>
+<tr><td>expert_queries</td><td>Cases for the KVK expert with scan and symptom check; label and advice</td></tr>
+<tr><td>sahayak_messages</td><td>Assistant questions, answers, sources, tools used and confidence</td></tr>
+<tr><td>farm_activities, yield_estimates, calendar_tasks</td><td>Diary costs and sales, boll-count estimates, tasks with repeats</td></tr>
+<tr><td>pest_observations, price_alerts</td><td>Trap and field counts; MSP or target-price alerts</td></tr>
+<tr><td>mandi_prices, market_sync_runs</td><td>Agmarknet price history for 11 states and the sync log</td></tr>
+<tr><td>community_posts, _replies, _likes, _reports</td><td>Farmer community with reports and moderation state</td></tr>
+<tr><td>crop_claims, claim_photos, complaints, complaint_photos</td><td>PMFBY evidence packs and complaints with GPS/time-stamped photos</td></tr>
+<tr><td>notifications_seen</td><td>Which notification keys a farmer has already seen</td></tr>
+</tbody>
+</table>
+<figure id="f-er" class="full fit">{{svg:er}}<figcaption>Entity–relationship diagram (attributes abridged; PK primary key,
+FK foreign key)</figcaption></figure>
+
+<h2 id="s-deploy">Deployment</h2>
+<p>[[f-deploy]] shows the deployment. The farmer's phone runs the PWA in Chrome and reaches the server over HTTPS. The
+server is CPU-only: Uvicorn hosts FastAPI and CottonNet, a background thread synchronises mandi prices every six hours, and
+SQLite (or PostgreSQL) and the upload folder hold the data. Only the language model, market, weather and SMS services are
+remote, and each has a fallback or is optional.</p>
+<figure id="f-deploy">{{svg:deployment}}<figcaption>Deployment diagram</figcaption></figure>
+
+<h2 id="s-sequence">Interaction: Photo, Description and Cure</h2>
+<p>[[f-seq]] traces the central interaction. The photo is screened by CottonNet behind the ownership and regional checks;
+the spoken description is turned into symptoms and refined by questions; the two are combined into a verdict; and the
+cure request is answered according to the gate. If the case is not confirmed, the farmer can send it to a KVK expert, whose
+answer returns as a notification and also unlocks the cure advice.</p>
+<figure id="f-seq" class="full fit">{{svg:sequence}}<figcaption>Sequence diagram: photo scan, symptom check, second opinion, cure
+gate and expert loop</figcaption></figure>
+
+<h2 id="s-uiprinciples">User-Interface Design Principles</h2>
+<ul>
+<li><b>Language first:</b> the language selector is on every screen; every label exists in English, Marathi and Hindi, and a
+missing key falls back to English.</li>
+<li><b>Voice as a primary channel:</b> a central “Speak” button opens any page by voice, dictation fills every text field,
+and answers, results and the bulletin can be read aloud.</li>
+<li><b>Explain every output:</b> each result lists its reasons and sources and says what the farmer should do next,
+including “retake the photo” or “ask an expert”.</li>
+<li><b>Thumb-friendly layout:</b> five-item bottom navigation, large cards and one primary action per screen.</li>
+</ul>

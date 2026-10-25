@@ -1,0 +1,296 @@
+<h1 class="chapter" id="ch-results">Experiments and Results</h1>
+<p>This chapter reports the evaluation of every AI component: CottonNet on its internal test set, the shortcut audit, the
+reject option, out-of-source photographs and efficiency; the photo + description second opinion
+([[s-eval-so]]); and Kapas Sahayak's retrieval ([[s-eval-sahayak]]). CottonNet numbers are read from the result files of the
+final run of 3 October 2026 on the <code>new-dataset</code> branch; latency was measured on 24 October 2026; the
+second-opinion and assistant evaluations were run with the scripts in <code>backend/scripts/</code> on 24 October 2026. All
+are internal results of this project, not published figures.</p>
+
+<h2 id="s-setup">Experimental Setup</h2>
+<table id="t-setup" data-cap="Experimental environment" class="compact">
+<thead><tr><th style="width:24%">Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Training hardware</td><td>NVIDIA GeForce RTX 4090 (24 GB), PyTorch 2.7.1 + CUDA 11.8, cuDNN 9.1</td></tr>
+<tr><td>Inference hardware</td><td>Intel Core i3-1305U laptop (5 cores), 8 GB RAM, no GPU; PyTorch 2.13 CPU</td></tr>
+<tr><td>Data</td><td>1,028 train / 222 validation / 220 test images ([[t-split]]); 22 + 1 external photographs</td></tr>
+<tr><td>Seeds</td><td>42 (Python, NumPy, PyTorch); background-swap seed 123</td></tr>
+<tr><td>Variant</td><td>CottonNet, 150 epochs max, MixUp/CutMix 0.25, leaf-aware augmentation</td></tr>
+<tr><td>Training time</td><td>≈ 3 s per epoch after the first (22 s); 116 epochs run</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-curves">Training Behaviour</h2>
+<p>Validation macro-F1 rose from 0.83 at epoch 50 to 0.945 at epoch 59 and peaked at 0.974 at epoch 76; with no improvement
+over the next 40 epochs, training stopped after epoch 116 ([[f-curves]]). Validation negative log-likelihood fell steadily to
+0.18. Training loss stays high (≈ 0.6–0.7) by design, because a quarter of the batches are mixed and labels are smoothed.</p>
+<figure id="f-curves">{{img:training_curves.png}}<figcaption>Validation macro-F1, validation NLL and training loss per
+epoch</figcaption></figure>
+
+<h2 id="s-internal">Internal Test-Set Results</h2>
+<p>[[t-overall]] summarises the single evaluation on the 220 held-out test images, with group-bootstrap intervals and the
+validation set for reference.</p>
+<table id="t-overall" data-cap="Overall results (test evaluated once; 95 % CI by group bootstrap, 1,000 resamples)" class="compact">
+<thead><tr><th>Metric</th><th class="n">Validation (222)</th><th class="n">Test (220)</th><th class="n">Test 95 % CI</th></tr></thead>
+<tbody>
+<tr><td>Accuracy</td><td class="n">96.4 %</td><td class="n"><b>95.0 %</b></td><td class="n">92.0 – 97.8 %</td></tr>
+<tr><td>Balanced accuracy</td><td class="n">96.6 %</td><td class="n">94.4 %</td><td class="n">91.2 – 97.6 %</td></tr>
+<tr><td>Macro-F1</td><td class="n">0.965</td><td class="n"><b>0.948</b></td><td class="n">0.918 – 0.977</td></tr>
+<tr><td>MCC</td><td class="n">0.955</td><td class="n">0.937</td><td class="n">0.899 – 0.973</td></tr>
+<tr><td>Cohen's κ</td><td class="n">0.955</td><td class="n">0.937</td><td class="n">0.898 – 0.972</td></tr>
+<tr><td>Top-2 accuracy</td><td class="n">99.1 %</td><td class="n">99.5 %</td><td class="n">—</td></tr>
+<tr><td>Macro ROC-AUC (one-vs-rest)</td><td class="n">0.999</td><td class="n">0.995</td><td class="n">—</td></tr>
+<tr><td>Macro average precision</td><td class="n">0.997</td><td class="n">0.980</td><td class="n">—</td></tr>
+<tr><td>Log loss / Brier score</td><td class="n">0.205 / 0.072</td><td class="n">0.229 / 0.091</td><td class="n">—</td></tr>
+<tr><td>ECE (15 bins)</td><td class="n">0.129</td><td class="n">0.113</td><td class="n">—</td></tr>
+</tbody>
+</table>
+<table id="t-perclass" data-cap="Per-class test results (Wilson 95 % CI for recall)" class="compact">
+<thead><tr><th>Class</th><th class="n">n</th><th class="n">Precision</th><th class="n">Recall (95 % CI)</th><th class="n">Specificity</th><th class="n">F1</th><th class="n">ROC-AUC</th></tr></thead>
+<tbody>
+<tr><td>Bacterial blight</td><td class="n">37</td><td class="n">1.000</td><td class="n">0.946 (0.823–0.985)</td><td class="n">1.000</td><td class="n">0.972</td><td class="n">0.994</td></tr>
+<tr><td>Curl virus</td><td class="n">61</td><td class="n">0.894</td><td class="n">0.967 (0.888–0.991)</td><td class="n">0.956</td><td class="n">0.929</td><td class="n">0.996</td></tr>
+<tr><td>Fusarium wilt</td><td class="n">46</td><td class="n">1.000</td><td class="n">1.000 (0.923–1.000)</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">1.000</td></tr>
+<tr><td>Healthy leaf</td><td class="n">36</td><td class="n">0.879</td><td class="n">0.806 (0.650–0.902)</td><td class="n">0.978</td><td class="n">0.841</td><td class="n">0.987</td></tr>
+<tr><td>Verticillium wilt</td><td class="n">40</td><td class="n">1.000</td><td class="n">1.000 (0.912–1.000)</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">1.000</td></tr>
+</tbody>
+</table>
+<p>The confusion matrix ([[t-confusion]], [[f-confusion]]) contains 11 errors: seven healthy leaves predicted as curl virus,
+two curl-virus leaves predicted as healthy and two bacterial-blight leaves predicted as healthy. Both wilts are classified
+perfectly, which is expected to be partly a photo-style effect ([[s-audit]]). Healthy leaf is the weakest class (recall 0.806,
+F1 0.841; [[t-perclass]]).</p>
+<table id="t-confusion" data-cap="Test confusion matrix (rows: true class; columns: predicted)" class="compact">
+<thead><tr><th>True \ Predicted</th><th class="n">BB</th><th class="n">CV</th><th class="n">FW</th><th class="n">HL</th><th class="n">VW</th></tr></thead>
+<tbody>
+<tr><td>Bacterial blight</td><td class="n"><b>35</b></td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">0</td></tr>
+<tr><td>Curl virus</td><td class="n">0</td><td class="n"><b>59</b></td><td class="n">0</td><td class="n">2</td><td class="n">0</td></tr>
+<tr><td>Fusarium wilt</td><td class="n">0</td><td class="n">0</td><td class="n"><b>46</b></td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Healthy leaf</td><td class="n">0</td><td class="n">7</td><td class="n">0</td><td class="n"><b>29</b></td><td class="n">0</td></tr>
+<tr><td>Verticillium wilt</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n"><b>40</b></td></tr>
+</tbody>
+</table>
+<p class="tnote">BB bacterial blight, CV curl virus, FW Fusarium wilt, HL healthy leaf, VW Verticillium wilt.</p>
+<figure id="f-confusion">{{img:test_confusion_matrix.png}}<figcaption>Test confusion matrix: counts (left) and
+row-normalised recall (right)</figcaption></figure>
+<figure id="f-roc">{{img:test_roc_pr.png}}<figcaption>One-vs-rest ROC (left) and precision–recall (right) curves on the test
+set</figcaption></figure>
+<p>[[f-calib]] shows calibration. With an ECE of 0.113 and a mean top-class confidence of 0.84 against an accuracy of 0.95,
+the raw softmax outputs are <i>under</i>-confident, as expected with label smoothing, mixing and EMA weights. This is why the
+fitted temperature is below one (<i>T</i> = 0.375).</p>
+<figure id="f-calib">{{img:test_calibration.png}}<figcaption>Reliability diagram and confidence histogram on the test
+set</figcaption></figure>
+
+<h2 id="s-errors">Error Analysis</h2>
+<p>[[f-errors]] shows all 11 misclassified test images by confidence. The most confident error is a bacterial-blight leaf
+predicted healthy at 84 %; the healthy → curl-virus errors have confidences between 46 % and 69 %, lower than for correct
+predictions (mean confidence 0.755 on healthy test images against 0.931 on Verticillium wilt). All 11 errors have
+confidence below 85 %.</p>
+<figure id="f-errors">{{img:test_errors_gallery.jpg}}<figcaption>Misclassified test images, most confident first (true and
+predicted class shown)</figcaption></figure>
+
+<h2 id="s-audit">Shortcut Audit</h2>
+<h3 id="s-statsbase">Statistics-only baseline</h3>
+<p>The 13-feature random forest, which sees no spatial content, reached <b>86.4 %</b> accuracy (macro-F1 0.847, balanced
+accuracy 0.841) on the same test set. Its most important features were file size (importance 0.143) and the standard
+deviations of the R, G and B channels (0.140, 0.112, 0.107). Its recall was 1.000 for both wilts, 0.951 for curl virus, 0.811
+for bacterial blight and 0.444 for healthy leaves. CottonNet adds 8.6 points over a model that cannot see the leaf, mostly on
+healthy leaves (recall 0.806 against 0.444) and bacterial blight.</p>
+<h3 id="s-bgresult">Background reliance</h3>
+<p>For the 210 test images with an accepted mask, [[t-bg]] compares accuracy when only the background changes; [[f-audit]]
+places all audit results side by side.</p>
+<table id="t-bg" data-cap="Accuracy when only the background changes (210 test images with masks)" class="compact">
+<thead><tr><th>Condition</th><th class="n">Accuracy</th><th class="n">Drop</th></tr></thead>
+<tbody>
+<tr><td>Original background</td><td class="n">93.3 %</td><td class="n">—</td></tr>
+<tr><td>In-family background swap (favours the method by construction)</td><td class="n">88.6 %</td><td class="n">4.8 points</td></tr>
+<tr><td>Held-out background swap</td><td class="n"><b>81.4 %</b> (CI 75.6–86.1 %)</td><td class="n">11.9 points</td></tr>
+</tbody>
+</table>
+<p class="tnote">Macro-F1 under the held-out swap 0.812. Recall: Verticillium 0.90, Fusarium 0.89, curl virus 0.84, healthy 0.69,
+bacterial blight 0.68.</p>
+<figure id="f-audit">{{img:chart_audit.svg}}<figcaption>Accuracy across the audit: statistics-only baseline, internal test,
+background swaps and out-of-source photographs</figcaption></figure>
+<p>Despite their white-paper backgrounds, the wilts keep high recall when the background is replaced; the largest losses are
+for bacterial blight and healthy leaves. Leaf-aware augmentation therefore reduces background reliance but does not remove
+it. In the development notebook, accuracy on in-family swapped backgrounds was 55 % without leaf-aware augmentation and 88 %
+with it; that comparison favours the augmentation by design and is not used as evidence here.</p>
+<h3 id="s-probes">Robustness probes</h3>
+<figure id="f-probes">{{img:chart_probes.svg}}<figcaption>Test accuracy under input probes (single view, no
+TTA)</figcaption></figure>
+<p>Zooming into the centre does not hurt, yet masking the border costs 31 points (healthy-leaf recall falls to 0.03), so the
+leaf-to-background transition still carries information. Grayscale costs 23 points, so colour is an important cue (curl-virus
+recall drops to 0.54). Blur mainly hurts bacterial blight (recall 0.43), whose lesions are small. Down-scaling and JPEG
+compression change little, which matters for low-end phone cameras.</p>
+<h3 id="s-gradcam">Grad-CAM and the pointing game</h3>
+<table id="t-pointing" data-cap="Grad-CAM pointing game against annotated lesion masks" class="compact">
+<thead><tr><th>Class</th><th class="n">n</th><th class="n">Hit rate</th><th class="n">Chance</th><th class="n">CAM energy in mask</th><th class="n">Lift</th></tr></thead>
+<tbody>
+<tr><td>Fusarium wilt</td><td class="n">46</td><td class="n">0.848</td><td class="n">0.161</td><td class="n">0.583</td><td class="n">5.3×</td></tr>
+<tr><td>Verticillium wilt</td><td class="n">40</td><td class="n">0.125</td><td class="n">0.029</td><td class="n">0.087</td><td class="n">4.3×</td></tr>
+<tr><td>Curl virus</td><td class="n">60</td><td class="n">0.433</td><td class="n">0.152</td><td class="n">0.282</td><td class="n">2.9×</td></tr>
+<tr><td>Bacterial blight</td><td class="n">37</td><td class="n">0.000</td><td class="n">0.006</td><td class="n">0.016</td><td class="n">0.0×</td></tr>
+</tbody>
+</table>
+<p>For three of the four disease classes the strongest Grad-CAM point falls on an annotated lesion far more often than
+chance; for bacterial blight it never does. Its lesions are tiny (the median polygon covers 0.01 % of the image), so the
+model's correct bacterial-blight predictions must rest on other cues, diffuse discolouration, leaf shape or context, which
+these data cannot separate ([[f-gradcam]]). Grad-CAM evidence is therefore mixed, which is one reason the farmer-facing
+explanation is a list of symptoms rather than a heat map.</p>
+<figure id="f-gradcam" class="w80">{{img:gradcam_gallery.jpg}}<figcaption>Grad-CAM on test images, four per class (title: true →
+predicted, confidence)</figcaption></figure>
+
+<h2 id="s-rejectresult">Reject Option</h2>
+<p>With <i>T</i> = 0.375 and a threshold of 0.434, the reject option refused <b>0 %</b> of real dataset photographs in
+training, validation and test, so internal coverage was 100 % and internal accuracy unchanged. On ten synthetic non-leaf
+images it refused eight ([[t-synth]], [[f-synth]]); without it, the network would have answered every one with 63–100 %
+confidence. Selective prediction by confidence alone does help in principle: accuracy rises from 95 % at full coverage to 99 %
+at about 85 % coverage ([[f-risk]]), but the deployed threshold is too low to act on in-distribution photographs.</p>
+<table id="t-synth" data-cap="Reject option on synthetic inputs" class="compact">
+<thead><tr><th>Input</th><th>Decision</th><th>Reason</th><th>Answer without the gate</th></tr></thead>
+<tbody>
+<tr><td>Black frame</td><td>Refuse</td><td>too dark</td><td>Verticillium wilt 99 %</td></tr>
+<tr><td>White frame</td><td>Refuse</td><td>too bright / blank</td><td>Healthy leaf 100 %</td></tr>
+<tr><td>Solid green / solid grey</td><td>Refuse</td><td>no visible structure</td><td>Healthy leaf 100 %</td></tr>
+<tr><td>Grey noise / colour noise</td><td>Refuse</td><td>no visible structure</td><td>Healthy 99 % / Bacterial blight 100 %</td></tr>
+<tr><td>Black/white blobs</td><td>Refuse</td><td>noise-like</td><td>Healthy leaf 77 %</td></tr>
+<tr><td>Checkerboard</td><td>Refuse</td><td>noise-like</td><td>Healthy leaf 63 %</td></tr>
+<tr><td>Colour gradient</td><td>Answer</td><td>—</td><td>Healthy leaf 95 %</td></tr>
+<tr><td>Random colour blocks</td><td>Answer</td><td>—</td><td>Healthy leaf 65 %</td></tr>
+</tbody>
+</table>
+<figure id="f-synth">{{img:synthetic_probes.jpg}}<figcaption>Synthetic probe images and the reject decisions</figcaption></figure>
+<figure id="f-risk" class="w70">{{img:risk_coverage.png}}<figcaption>Risk–coverage curve on the test set (accuracy on answered
+photographs against the share answered)</figcaption></figure>
+
+<h2 id="s-oos">Out-of-Source Photographs</h2>
+<p>Twenty-two photographs from other sources were collected by the authors and labelled from their file names (bb, cv, fw,
+h, vw, pw); they were not verified by a plant pathologist, and some show whole plants. The reject option accepted all 22.
+[[t-oos]] and [[f-oos]] give the predictions.</p>
+<table id="t-oos" data-cap="Out-of-source photographs (forced prediction)" class="compact">
+<thead><tr><th>True class (from file name)</th><th class="n">n</th><th class="n">Correct</th><th>Predicted as</th></tr></thead>
+<tbody>
+<tr><td>Bacterial blight</td><td class="n">6</td><td class="n">4</td><td>2 × curl virus</td></tr>
+<tr><td>Curl virus</td><td class="n">4</td><td class="n">4</td><td>—</td></tr>
+<tr><td>Fusarium wilt</td><td class="n">3</td><td class="n">0</td><td>3 × curl virus</td></tr>
+<tr><td>Healthy leaf</td><td class="n">3</td><td class="n">0</td><td>3 × curl virus</td></tr>
+<tr><td>Verticillium wilt</td><td class="n">1</td><td class="n">0</td><td>1 × curl virus</td></tr>
+<tr><td><b>Modelled classes</b></td><td class="n"><b>17</b></td><td class="n"><b>8</b></td><td><b>47 %; Wilson 95 % CI 26–69 %</b></td></tr>
+<tr><td>Powdery / grey mildew (not modelled)</td><td class="n">5</td><td class="n">—</td><td>5 × curl virus (calibrated confidence 0.98–1.00)</td></tr>
+</tbody>
+</table>
+<figure id="f-oos">{{img:oos_predictions.jpg}}<figcaption>Predictions on out-of-source photographs</figcaption></figure>
+<p>Accuracy falls from 95 % internally to 47 %, and every error collapses into curl virus, the largest and most varied training
+class. The wilt and healthy photographs differ most from their training counterparts: training wilts lie on white paper and
+training healthy leaves are close-ups rather than field scenes. The reject option did not recognise grey mildew as out of
+scope, because the gate checks image quality rather than semantic novelty and the softmax confidence is high on the wrong
+class; with the optional Mahalanobis test on, 11 of the 22 photographs were refused, but not reliably the wrong ones.
+<b>This result is the direct motivation for the second opinion of [[ch-decision]]</b>, evaluated in [[s-eval-so]].</p>
+<figure id="f-oosgc" class="w80">{{img:oos_gradcam.jpg}}<figcaption>Grad-CAM on out-of-source photographs (title: predicted class and raw
+confidence)</figcaption></figure>
+
+<h2 id="s-efficiency">Efficiency and Edge Readiness</h2>
+<table id="t-eff" data-cap="CottonNet size and speed" class="compact">
+<thead><tr><th>Measure</th><th class="n">Value</th></tr></thead>
+<tbody>
+<tr><td>Parameters / weights file</td><td class="n">7.92 M / 33 MB (float32 checkpoint with reject parameters)</td></tr>
+<tr><td>Compute at 320 × 320</td><td class="n">3.13 GMACs per view</td></tr>
+<tr><td>RTX 4090, batch 1</td><td class="n">7.3 ms per image</td></tr>
+<tr><td>RTX 4090, batch 32</td><td class="n">≈ 3,880 images/s</td></tr>
+<tr><td>Laptop CPU (i3-1305U), one view, batch 1</td><td class="n"><b>82.5 ms median</b> (p90 97 ms; 30 runs)</td></tr>
+<tr><td>Laptop CPU, full service call (decode, gate, 4 views, calibration)</td><td class="n"><b>425 ms median</b>, max 548 ms (19 photos)</td></tr>
+<tr><td>Pre-trained EfficientNet-B0 (reference)</td><td class="n">4.01 M parameters, 0.78 GMACs</td></tr>
+</tbody>
+</table>
+<p>A full, quality-gated and calibrated decision takes under half a second on a budget laptop processor without a GPU, so
+a single KVK computer or a small district server can serve the model without accelerators; the rule-based decision layer
+adds negligible time. CottonNet is larger than EfficientNet-B0 in parameters and compute {cite:efficientnet}, so we claim no
+efficiency advantage over mobile-designed networks {cite:mobilenet}; on-phone inference (with quantisation or a
+mobile backbone) is future work.</p>
+
+<h2 id="s-compare">Comparison with Published Results</h2>
+<table id="t-compare" data-cap="Indicative comparison with published cotton classifiers" class="compact">
+<thead><tr><th>Study</th><th>Model</th><th>Classes</th><th>Reported result</th><th>Out-of-source test</th></tr></thead>
+<tbody>
+<tr><td>Caldeira <i>et al.</i> {cite:caldeira}</td><td>ResNet-50 (pre-trained)</td><td>Lesion / healthy</td><td>Precision 89.2 %</td><td>Not reported</td></tr>
+<tr><td>Azath <i>et al.</i> {cite:azath}</td><td>CNN</td><td>4</td><td>Accuracy 96.4 %</td><td>Not reported</td></tr>
+<tr><td>Xu <i>et al.</i> {cite:vitkab}</td><td>ViTKAB</td><td>4 diseases</td><td>Accuracy 98.05 %</td><td>Not reported</td></tr>
+<tr><td>Nathan <i>et al.</i> {cite:multicotnet}</td><td>MultiCotNet</td><td>Leaf diseases</td><td>Accuracy 96.6 %</td><td>Not reported</td></tr>
+<tr><td><b>This project</b></td><td>CottonNet, 7.92 M, from scratch</td><td>5</td><td>95.0 % (CI 92.0–97.8), macro-F1 0.948</td><td>47 % (8/17), reported</td></tr>
+</tbody>
+</table>
+<p>The comparison is indicative: datasets, classes and protocols differ, and none of the published studies reports a
+leakage-controlled split, a statistics-only baseline or an out-of-source test. A pre-trained EfficientNet-B0 trained in the
+earlier ablation reached 99.1 % on the same test set; the paired difference from CottonNet was not significant (McNemar
+<i>p</i> = 0.25) {cite:mcnemar}. Two runs of the same CottonNet recipe gave 97.7 % and 95.0 %, so differences of a few points
+between single runs are not reliable.</p>
+
+<h2 id="s-eval-so">Second-Opinion Evaluation</h2>
+<h3 id="s-so-method">Method</h3>
+<p>The proper evaluation of the second opinion is on field cases labelled by a KVK expert; the evaluation script runs it
+automatically on every answered case, but no field cases exist yet. Until they do, a <b>semi-synthetic benchmark</b>
+measures the property that matters most for safety: whether the photo model's errors are caught. The 23 outside photographs
+(the 22 of [[s-oos]] and one further Verticillium photograph) go through the real CottonNet. A simulated farmer who has the
+true problem then describes it in Marathi, Hindi or English and answers the follow-up questions: “yes” to the symptoms the
+IPM package lists for that problem (weight ≥ 1.5), “no” to the rest. A second run repeats this five times with a farmer who
+gives the <i>wrong</i> answer to 20 % of the questions. The description side is near-ideal by construction (the descriptions
+use the symptom table's own vocabulary), so the benchmark measures how the <i>combination</i> handles photo errors, not how
+well real farmers describe symptoms.</p>
+<h3 id="s-so-results">Results</h3>
+<table id="t-so" data-cap="Second-opinion benchmark" class="compact">
+<thead><tr><th>Measure</th><th class="n">Benchmark (23)</th><th class="n">Noisy farmer (115)</th></tr></thead>
+<tbody>
+<tr><td>Photo alone (CottonNet) correct</td><td class="n">8 / 23 (35 %)</td><td class="n">40 / 115 (35 %)</td></tr>
+<tr><td>Description alone correct</td><td class="n">23 / 23 (100 %)</td><td class="n">102 / 115 (89 %)</td></tr>
+<tr><td>Photo and description agree</td><td class="n">8 / 23</td><td class="n">41 / 115</td></tr>
+<tr><td>… of which correct</td><td class="n"><b>8 / 8</b></td><td class="n"><b>40 / 41</b></td></tr>
+<tr><td>Wrong photo answers caught (sent to expert)</td><td class="n"><b>15 / 15</b></td><td class="n"><b>75 / 75</b></td></tr>
+<tr><td>Right photo answers confirmed without expert</td><td class="n">7 / 8</td><td class="n">35 / 40</td></tr>
+<tr><td>Wrong answer given to the farmer without an expert</td><td class="n"><b>0 / 23</b></td><td class="n"><b>0 / 115</b></td></tr>
+</tbody>
+</table>
+<figure id="f-so">{{img:chart_second_opinion.svg}}<figcaption>Second-opinion safety measures on the benchmark and with a noisy
+farmer</figcaption></figure>
+<table id="t-so-class" data-cap="Benchmark verdicts by true problem" class="compact">
+<thead><tr><th>True problem</th><th class="n">Photos</th><th class="n">Photo correct</th><th>Verdicts</th></tr></thead>
+<tbody>
+<tr><td>Bacterial blight</td><td class="n">6</td><td class="n">4</td><td>agree 4, partial 2</td></tr>
+<tr><td>Curl virus</td><td class="n">4</td><td class="n">4</td><td>agree 4</td></tr>
+<tr><td>Fusarium wilt</td><td class="n">3</td><td class="n">0</td><td>disagree 2, partial 1</td></tr>
+<tr><td>Healthy</td><td class="n">3</td><td class="n">0</td><td>photo_only 3</td></tr>
+<tr><td>Verticillium wilt</td><td class="n">2</td><td class="n">0</td><td>disagree 1, partial 1</td></tr>
+<tr><td>Grey mildew</td><td class="n">5</td><td class="n">0</td><td>photo_blind 5</td></tr>
+</tbody>
+</table>
+<h3 id="s-so-discussion">Interpretation</h3>
+<p>On its own, CottonNet would have given a wrong answer to 15 of these 23 farmers, most of them with high confidence. With
+the second opinion, every one of those wrong answers was caught: the five grey-mildew photographs became
+<i>photo_blind</i>, the wilt photographs became <i>disagree</i> or <i>partial</i>, and the three healthy photographs, where
+the description found no problem, became <i>photo_only</i>, which still requires an expert. All eight agreements were
+correct, and seven of the eight correct photo answers were confirmed without an expert. When the simulated farmer answers
+one question in five wrongly, the description alone drops to 89 %, but agreement remains a strong signal (40 of 41 correct)
+and no wrong answer reaches the farmer, because disagreement routes the case to the expert rather than choosing a side. The
+single wrong agreement came from a case where both the photo and a wrong answer pointed to the same disease; this is the
+residual risk the confidence level and the expert option address. The price of safety is expert load: in the noisy run, at
+least 74 of 115 cases (every case without an agreement, 64 %) needed an expert, which is acceptable at a KVK's scale only because each answered case also becomes a
+labelled training example.</p>
+
+<h2 id="s-eval-sahayak">Kapas Sahayak Retrieval Evaluation</h2>
+<p>The evaluation set has 30 questions, ten each in Marathi, Hindi and English, across pests, spraying, claims, market,
+stage, schemes, helplines, finance, season, weather and one out-of-scope question, each with a reference answer and the
+expected source. The script scores every answer automatically for <i>hit</i> (an expected source was used), <i>cited</i>,
+<i>right language</i> and <i>pesticide named</i> (a safety failure), and leaves columns for an agronomist's 0–2 scores of
+correctness, faithfulness and fluency. The search component, which is also the no-model fallback, finds the expected
+passage in its top three for <b>22 of 30 questions (73 %)</b>: 9 of 10 in Marathi, 8 of 10 in Hindi and 5 of 10 in English. English is weakest because most curated app guidance is phrased in the farmer's language and the
+English questions use vocabulary the passages do not; questions about live farm data (weather, finance) are answered by the
+farm tools, not by search. The comparison of the full assistant against <i>rag</i> and <i>plain</i> modes needs a Gemini key
+and the agronomist's scores; the framework is in place.</p>
+
+<h2 id="s-shaped">How the Results Shaped the System</h2>
+<ul>
+<li>The audit and the out-of-source result led to the rule that the photo model never acts alone: second opinion, expert
+loop and cure gate.</li>
+<li>The reject option makes “retake” a first-class answer; the top-3 output feeds the <i>partial</i> verdict.</li>
+<li>Because grey mildew and insect damage are invisible to CottonNet, the symptom check covers them explicitly, and the gate
+lets a strong symptom match unlock advice for pests the camera cannot see.</li>
+<li>Photo disease detection stays limited to Maharashtra, and every answered expert case is exported as field data for the
+next model.</li>
+</ul>

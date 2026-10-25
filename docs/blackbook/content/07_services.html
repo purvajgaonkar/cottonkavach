@@ -1,0 +1,143 @@
+<h1 class="chapter" id="ch-services">Season, Engagement and Safety Services</h1>
+<p>Most of a farmer's decisions do not need a neural network; they need the right published rule applied to the farmer's
+own field at the right time. This chapter describes the rule-based algorithms behind the season services, the services that
+reach the farmer proactively, and the services that keep data and inputs safe. Each takes its thresholds from a cited
+source and returns reason codes that the interface turns into sentences in the farmer's language.</p>
+
+<h2 id="s-stage">Crop-Stage Engine</h2>
+<p>The growth stage is computed from days after sowing, DAS = today − sowing date, using the ranges in [[t-stage]] for
+rain-fed kharif Bt cotton in central India {cite:cicr}. The stage drives this week's tasks, pest susceptibility, the weather
+advice at boll opening, the scheme ranking and the bulletin. The app tells the farmer that variety, sowing time and rainfall
+can shift the stages by a week or two.</p>
+<table id="t-stage" data-cap="Growth stages by days after sowing" class="compact">
+<thead><tr><th>Stage</th><th class="n">DAS</th><th>Stage</th><th class="n">DAS</th></tr></thead>
+<tbody>
+<tr><td>Emergence</td><td class="n">0–15</td><td>Boll development</td><td class="n">96–130</td></tr>
+<tr><td>Vegetative</td><td class="n">16–45</td><td>Boll opening</td><td class="n">131–180</td></tr>
+<tr><td>Squaring</td><td class="n">46–65</td><td>Season end</td><td class="n">≥ 181</td></tr>
+<tr><td>Flowering</td><td class="n">66–95</td><td>Not yet sown</td><td class="n">&lt; 0</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-spray">Spray-Window Advisor</h2>
+<p>For each daylight hour from 06:00 to 17:00 of today and the next two days, the Open-Meteo hourly forecast {cite:openmeteo}
+is checked against three rules ([[f-spray]]): no rain above 0.2 mm and no rain probability above 40 % in that hour and the
+next three (so the spray can dry); wind between 3 and 15 km/h with gusts at most 25 km/h (drift versus temperature
+inversion in still air); and temperature at most 32 °C. Consecutive good hours are merged and windows of at least two hours
+are reported; otherwise the most frequent blocker is named. Daily alerts are raised for rain ≥ 64.5 mm (IMD's “heavy”
+category), maximum temperature ≥ 40 °C and wind ≥ 40 km/h, and at boll opening a rain probability ≥ 60 % in the next three
+days triggers “pick before rain”.</p>
+<figure id="f-spray">{{svg:spray_flow}}<figcaption>Spray-window algorithm</figcaption></figure>
+
+<h2 id="s-pest">Pest Early Warning</h2>
+<p>Risk for pink bollworm, whitefly and jassid combines crop stage, the next seven days' weather and the farmer's own counts
+from the last seven days ([[f-pest]]). Weather and stage alone can raise risk only to medium; <b>high</b> requires a count at
+or above the economic threshold level (ETL) of the IPM package ([[t-etl]]) {cite:niphm}. A count at or above half the ETL
+raises risk to medium, and a week with ≥ 50 mm rain lowers sucking-pest risk by one level unless a count is above the
+ETL. Every result carries reason codes that become sentences such as “your count of 5 moths per trap per night is close to
+the action level of 8”. High counts also feed the district outbreak map and nearby-farm notifications.</p>
+<table id="t-etl" data-cap="Economic threshold levels used" class="compact">
+<thead><tr><th>Observation</th><th>Pest</th><th class="n">ETL</th><th>Susceptible stages</th></tr></thead>
+<tbody>
+<tr><td>Male moths per pheromone trap per night</td><td>Pink bollworm</td><td class="n">8</td><td>Squaring to boll opening</td></tr>
+<tr><td>% rosette flowers or damaged green bolls</td><td>Pink bollworm</td><td class="n">10 %</td><td>Squaring to boll opening</td></tr>
+<tr><td>Adults per leaf</td><td>Whitefly</td><td class="n">8</td><td>Vegetative to boll development</td></tr>
+<tr><td>Nymphs per leaf</td><td>Jassid</td><td class="n">2</td><td>Vegetative to flowering</td></tr>
+</tbody>
+</table>
+<p class="tnote">Weather rules: whitefly favoured when mean Tmax ≥ 32 °C and weekly rain &lt; 10 mm; jassid when mean RH ≥ 70 % and
+28 ≤ Tmax ≤ 34 °C.</p>
+<figure id="f-pest">{{svg:pest_flow}}<figcaption>Pest-risk decision procedure</figcaption></figure>
+
+<h2 id="s-market">Market Signal</h2>
+<p>Agmarknet prices {cite:agmarknet} for 11 cotton states are synchronised every six hours. For a mandi with daily modal prices
+<i>P<sub>t</sub></i>, the signal uses 7- and 30-day moving averages, the percentile rank of today's price among the last 90
+days and the 14-day change:</p>
+<div class="eq" id="e-ma"><math display="block"><msub><mi>MA</mi><mi>n</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>P</mi><mrow><mi>t</mi><mo>−</mo><mi>i</mi></mrow></msub><mo>,</mo><mspace width="1em"/><mi>pct</mi><mo>=</mo><mn>100</mn><mo>·</mo><mfrac><mrow><mo>|</mo><mo>{</mo><mi>s</mi><mo>:</mo><msub><mi>P</mi><mi>s</mi></msub><mo>≤</mo><msub><mi>P</mi><mi>t</mi></msub><mo>}</mo><mo>|</mo></mrow><msub><mi>N</mi><mn>90</mn></msub></mfrac></math></div>
+<p>The trend is rising when (MA<sub>7</sub> − MA<sub>30</sub>)/MA<sub>30</sub> exceeds +1 %, falling below −1 % and flat
+otherwise; [[t-signal]] turns percentile and trend into a recommendation. Confidence is low below 14 data points, medium
+below 45 and high otherwise.</p>
+<table id="t-signal" data-cap="Sell / hold rules" class="compact">
+<thead><tr><th>Condition</th><th>Signal</th></tr></thead>
+<tbody>
+<tr><td>Fewer than 5 price points</td><td>INSUFFICIENT_DATA</td></tr>
+<tr><td>Percentile ≥ 70 and trend not falling</td><td>SELL</td></tr>
+<tr><td>Percentile ≤ 30 and trend not falling</td><td>HOLD</td></tr>
+<tr><td>Percentile ≤ 30 and trend falling</td><td>WATCH</td></tr>
+<tr><td>Otherwise</td><td>NEUTRAL</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-selling">Selling Help: Where to Sell and Whether Storing Pays</h2>
+<p>The selling page lists each mandi's latest price in the farmer's state from the last ten days, the farmer's district
+first and then the highest, with the 90-day range of each, and reminds the farmer of the CCI moisture rule (full MSP up to
+8 % moisture, sale possible with deductions up to 12 %). Nobody can predict cotton prices, so the store-or-sell check does
+not guess a future price. It computes what waiting <i>m</i> months costs per quintal, given warehouse rent <i>r</i> per
+quintal per month, handling <i>h</i> and loan interest <i>i</i> % per year, and therefore the price the cotton must reach
+before waiting pays:</p>
+<div class="eq" id="e-storage"><math display="block"><mi>C</mi><mo>=</mo><mi>r</mi><mspace width="0.1em"/><mi>m</mi><mo>+</mo><mi>h</mi><mo>+</mo><msub><mi>P</mi><mi>now</mi></msub><mo>·</mo><mfrac><mi>i</mi><mn>100</mn></mfrac><mo>·</mo><mfrac><mi>m</mi><mn>12</mn></mfrac><mo>,</mo><mspace width="1em"/><msub><mi>P</mi><mtext>break-even</mtext></msub><mo>=</mo><msub><mi>P</mi><mi>now</mi></msub><mo>+</mo><mi>C</mi><mo>,</mo><mspace width="1em"/><mtext>rise needed</mtext><mo>=</mo><mfrac><mi>C</mi><msub><mi>P</mi><mi>now</mi></msub></mfrac></math></div>
+<p>The farmer compares the required rise with the price trend and the signal above, and decides.</p>
+
+<h2 id="s-yield">Yield Estimate</h2>
+<p>The estimate follows the standard extension method: yield = plants per acre × bolls per plant × weight of one boll.
+Plants per acre come from row spacing <i>a</i> and plant spacing <i>d</i> (in metres) less the share <i>g</i> of gaps;
+bolls per plant is the farmer's average count of open bolls and green bolls bigger than a marble on 5 plants in each of 4
+spots; one boll gives about 4–5 g of seed cotton in Bt hybrids, or the farmer's own weight from 50 bolls ±10 %:</p>
+<div class="eq" id="e-yield"><math display="block"><mi>N</mi><mo>=</mo><mfrac><mn>4046.86</mn><mrow><mi>a</mi><mspace width="0.1em"/><mi>d</mi></mrow></mfrac><mo>(</mo><mn>1</mn><mo>−</mo><mi>g</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>Y</mi><mo>[</mo><mtext>q/acre</mtext><mo>]</mo><mo>=</mo><mfrac><mrow><mi>N</mi><mo>·</mo><mover><mi>b</mi><mo>‾</mo></mover><mo>·</mo><mi>w</mi></mrow><msup><mn>10</mn><mn>5</mn></msup></mfrac><mo>,</mo><mspace width="1em"/><mi>w</mi><mo>∈</mo><mo>[</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>]</mo><mtext> g</mtext></math></div>
+<p>Because counts vary and not every green boll opens, the result is a range, recommended from boll development onwards.</p>
+
+<h2 id="s-notif">Notifications</h2>
+<p>Notifications are gathered from the app's modules each time the app (or the phone's background sync) asks. Each has a stable key, so it is shown once on the phone and can be marked seen; the wording lives in the
+front end in three languages and is filled in from parameters. [[t-notif]] lists the ten kinds, most urgent first.</p>
+<table id="t-notif" data-cap="Notification kinds" class="compact">
+<thead><tr><th style="width:22%">Kind</th><th>Raised when</th></tr></thead>
+<tbody>
+<tr><td>price_alert</td><td>A price alert's mandi reached MSP or the target price</td></tr>
+<tr><td>claim_deadline</td><td>A crop-damage report is not yet filed and less than 24 h of the 72 h window remain</td></tr>
+<tr><td>weather</td><td>Heavy rain, heat, strong wind or “pick before rain” in the next three days</td></tr>
+<tr><td>pest_high</td><td>The farmer's count is above the action level (Maharashtra)</td></tr>
+<tr><td>outbreak_nearby</td><td>Another farm in the district counted a pest above the action level this week</td></tr>
+<tr><td>task_today / task_overdue</td><td>A calendar task is due today, or one from the last three days is not done</td></tr>
+<tr><td>expert_answer</td><td>A KVK expert answered a case in the last 14 days</td></tr>
+<tr><td>community_reply</td><td>Another farmer answered the farmer's post in the last 7 days</td></tr>
+<tr><td>bulletin</td><td>This week's voice bulletin is ready</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-bulletin">Weekly Voice Bulletin</h2>
+<p>Every ISO week, the bulletin assembles a few short points about the farmer's own field from the app's modules, so it
+works without a language model: the crop stage and up to three of this week's tasks; the seven-day rain total, the number of
+rainy days (≥ 2.5 mm, IMD's definition), the maximum temperature, the good spray days and alerts; pest risk (Maharashtra);
+the cotton price and its change over the week; and the farmer's own calendar. The app reads it aloud in the farmer's
+language with the browser's speech synthesis and can share it as text on WhatsApp.</p>
+
+<h2 id="s-outbreak">Pest Outbreak Map</h2>
+<p>The map shows which districts have pest counts at or near the action level, from the counts farmers record in the app
+over the last 14 days (Maharashtra only). For privacy, only district totals are shown: the number of farms that counted and,
+per pest, how many were above or near the action level, never a farm, village or name. Districts are placed at their
+centres on a Leaflet map. A district holds thousands of farms, so a total does not point to one; a minimum-farms setting can
+hide districts where only a few farms have counted.</p>
+
+<h2 id="s-labels">Pesticide and Seed Label Check</h2>
+<p>The farmer types or speaks what a label says, for example “Imidacloprid 17.8 % SL”. Strengths and formulation words are
+removed, the remaining active ingredients are matched (fuzzy similarity ≥ 0.84, to tolerate misspellings) against the
+CIB&amp;RC lists in <code>pesticides.json</code>: 1,233 registered products with their crops, and 96 banned, refused,
+withdrawn or restricted ingredients {cite:mup,banned}. Each ingredient is reported as banned, restricted,
+registered for cotton, registered only for other crops, or not found. Nothing is said about doses; that stays with the
+label and the KVK. For seed packets, a pattern detects claims that point to herbicide-tolerant cotton (“HTBt”, “BG-III”,
+“Roundup Ready”, “glyphosate tolerant”), which the GEAC has not approved, so such seed is illegal to sell or sow in India
+{cite:geac}.</p>
+
+<h2 id="s-community">Community and Moderation</h2>
+<p>Farmers post questions with photos, reply and mark answers useful. Any farmer can report a post with a reason (wrong
+advice, rude, selling, spam, other); once three different farmers have reported it, it is hidden from everyone but its
+author. A moderator, with a separate access code, reviews reported and hidden posts and keeps, hides or deletes them. The
+community shows only the district and village of a poster.</p>
+
+<h2 id="s-security">Credentials and Sessions</h2>
+<p>PINs and OTP codes are never stored in clear. Each is hashed with PBKDF2-HMAC-SHA256 {cite:pbkdf2} with a random 16-byte
+salt and 200,000 iterations and compared in constant time; five wrong PINs lock the account for 15 minutes, and OTPs expire
+after five minutes. Each sign-in creates a random session token; the app sends it as <code>Authorization: Bearer</code>
+and only its SHA-256 hash is stored, valid for 180 days. Every request that names a farmer, in the path, query or body, must
+carry that farmer's token, so knowing another farmer's id is no longer enough to read or change their data. Photo links
+loaded by an image tag carry the token as a query parameter; sign-out deletes the session.</p>

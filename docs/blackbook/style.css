@@ -1,0 +1,119 @@
+@page { size: A4; margin: 25mm 22mm 24mm 32mm; }
+@page cover { margin: 18mm 20mm 18mm 26mm; }
+
+:root {
+  --ink: #1b1b1b;
+  --muted: #4d5560;
+  --accent: #1F3A5F;
+  --accent2: #2A7F55;
+  --rule: #9AA5B1;
+  --th: #E6ECF3;
+  --zebra: #F6F8FA;
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5;
+       text-align: justify; hyphens: auto; orphans: 3; widows: 3; font-kerning: normal; }
+p { margin: 0 0 8pt; }
+a { color: inherit; text-decoration: none; }
+a.xref { color: var(--accent); }
+.cite { white-space: nowrap; }
+b, strong { font-weight: bold; }
+code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 10pt; }
+.mr { font-family: "Nirmala UI", "Mangal", sans-serif; font-size: 11pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 22pt; }
+li { margin-bottom: 3pt; }
+ul.tight li { margin-bottom: 1pt; }
+.note { font-size: 10.5pt; color: var(--muted); }
+.lead { font-size: 12pt; }
+
+/* ------------------------------------------------------------- headings */
+h1, h2, h3 { text-align: left; hyphens: manual; break-after: avoid; font-weight: bold; }
+h1.chapter, h1.appendix, h1.front, h1.backmatter { break-before: page; margin: 0 0 20pt; }
+h1.chapter, h1.appendix { padding-top: 26mm; padding-bottom: 10pt; border-bottom: 1.5pt solid var(--accent); }
+h1 .chap-no { display: block; font-size: 13pt; font-weight: normal; letter-spacing: 3pt; text-transform: uppercase; color: var(--accent2); margin-bottom: 6pt; }
+h1 .chap-title { display: block; font-size: 22pt; line-height: 1.2; color: var(--accent); }
+h1.front, h1.backmatter { font-size: 18pt; text-align: center; color: var(--accent); margin-top: 6pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; color: var(--accent); }
+h3 { font-size: 12pt; margin: 12pt 0 4pt; }
+h2 .num, h3 .num { display: inline-block; min-width: 34pt; }
+h3 .num { min-width: 40pt; }
+
+/* -------------------------------------------------------------- figures */
+figure { margin: 12pt 0 14pt; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figure svg.diagram { width: 100%; height: auto; display: block; }
+figure.full { break-before: page; }
+figure.fit svg.diagram, figure.fit img { max-height: 205mm; width: auto; max-width: 100%; margin: 0 auto; }
+figure.w90 img, figure.w90 svg { width: 90%; }
+figure.w80 img, figure.w80 svg { width: 80%; }
+figure.w70 img, figure.w70 svg { width: 70%; }
+figcaption { font-size: 10.5pt; line-height: 1.35; margin-top: 6pt; text-align: center; padding: 0 6mm; }
+figcaption b { color: var(--accent); }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 6mm; justify-items: center; }
+.shots div { text-align: center; font-size: 10pt; }
+.shots img { width: 44mm; display: block; margin: 0 auto 2pt; }
+.shots.two { grid-template-columns: repeat(2, 1fr); padding: 0 18mm; }
+
+/* --------------------------------------------------------------- tables */
+.tcap { font-size: 10.5pt; text-align: center; margin: 12pt 0 4pt; break-after: avoid; line-height: 1.35; }
+.tcap b { color: var(--accent); }
+table { width: 100%; border-collapse: collapse; font-size: 10pt; line-height: 1.3; margin: 0 0 12pt; text-align: left; hyphens: manual; }
+table.avoid { break-inside: avoid; }
+th, td { border: 0.6pt solid var(--rule); padding: 3pt 5pt; vertical-align: top; }
+th { background: var(--th); font-weight: bold; color: #13263f; }
+tbody tr:nth-child(even) td { background: var(--zebra); }
+td.n, th.n { text-align: right; white-space: nowrap; }
+td.c, th.c { text-align: center; }
+table.compact { font-size: 9.5pt; }
+table.compact td, table.compact th { padding: 2pt 4pt; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+.tnote { font-size: 9.5pt; color: var(--muted); margin: -8pt 0 12pt; line-height: 1.3; }
+
+/* ------------------------------------------------------------ equations */
+.eq { position: relative; margin: 8pt 0 10pt; text-align: center; break-inside: avoid; }
+.eq math { font-size: 12.5pt; }
+.eq .eqno { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+
+/* -------------------------------------------------------- callout boxes */
+.box { border: 0.8pt solid var(--rule); border-left: 3pt solid var(--accent2); background: #F5F9F7; padding: 7pt 10pt; margin: 8pt 0 12pt;
+       break-inside: avoid; font-size: 11pt; line-height: 1.4; }
+.box.warn { border-left-color: #B7791F; background: #FCF8F0; }
+.box p:last-child { margin-bottom: 0; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 8pt 0 14pt; break-inside: avoid; }
+.kpis div { border: 0.8pt solid var(--rule); border-top: 3pt solid var(--accent); padding: 5pt 6pt; text-align: center; font-size: 9.5pt; line-height: 1.25; color: var(--muted); }
+.kpis div b { display: block; font-size: 16pt; color: var(--accent); margin-bottom: 2pt; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; line-height: 1.32; background: #F6F8FA; border: 0.6pt solid var(--rule);
+      padding: 6pt 8pt; white-space: pre-wrap; text-align: left; break-inside: avoid; margin: 4pt 0 10pt; }
+
+/* ---------------------------------------------------- contents and lists */
+.toc a { display: flex; align-items: baseline; text-align: left; line-height: 1.45; break-inside: avoid; }
+.toc .tt { flex: 0 1 auto; }
+.toc .dots { flex: 1 1 auto; border-bottom: 1pt dotted #8a8f96; margin: 0 4pt; transform: translateY(-3pt); min-width: 10pt; }
+.toc .pg { flex: none; min-width: 18pt; text-align: right; }
+.toc .t1 { font-weight: bold; margin-top: 7pt; font-size: 12pt; }
+.toc .t1.front { margin-top: 2pt; font-weight: normal; }
+.toc .t2 { padding-left: 18pt; font-size: 11pt; }
+.toc .t3 { padding-left: 40pt; font-size: 10.5pt; color: #333; }
+.toc.lof .t2 { padding-left: 0; font-size: 10.5pt; line-height: 1.35; margin-bottom: 3pt; }
+.toc.lof .tt { padding-left: 62pt; text-indent: -62pt; }
+.toc.lof .tt b { display: inline-block; min-width: 58pt; text-indent: 0; }
+
+ol.refs { list-style: none; padding: 0; font-size: 10.5pt; line-height: 1.35; text-align: left; }
+ol.refs li { display: flex; gap: 6pt; margin-bottom: 5pt; break-inside: avoid; }
+ol.refs .rn { flex: none; width: 30pt; }
+
+/* ---------------------------------------------------------- front pages */
+.cover { page: cover; text-align: center; line-height: 1.35; height: 259mm; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.cover .title { font-size: 21pt; font-weight: bold; color: var(--accent); line-height: 1.3; margin: 6mm 4mm 0; }
+.cover .sub { font-size: 12.5pt; }
+.cover .deg { font-size: 13pt; font-weight: bold; letter-spacing: 0.5pt; }
+.cover table { width: auto; margin: 0 auto; font-size: 12pt; }
+.cover td { border: none; padding: 1pt 10pt; background: none !important; text-align: left; }
+.cover .rule { width: 60%; border-top: 1.5pt solid var(--accent); margin: 0 auto; }
+.cover img.logo { width: 62mm; }
+.center { text-align: center; }
+.sig { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8mm; margin-top: 34mm; text-align: center; font-size: 12pt; line-height: 1.4; }
+.sig div { border-top: 0.8pt solid #333; padding-top: 4pt; }
+.front-page { break-before: page; }
+.abbr td:first-child { white-space: nowrap; font-weight: bold; width: 28%; }

@@ -1,0 +1,155 @@
+<h1 class="chapter" id="ch-data">Data: Image Dataset and Knowledge Bases</h1>
+<p>Two kinds of data drive CottonKavach. The first is the image dataset on which CottonNet was trained and audited
+(the first eight sections). The second is the set of curated, machine-readable knowledge bases built from Government of India
+publications, which the symptom check, the cure advice, the label check and Kapas Sahayak read at run time
+([[s-kb]]).</p>
+
+<h2 id="s-source">Source Collection</h2>
+<p>The starting point was an annotated cotton-leaf collection with image-level classes and lesion-level annotations (YOLO
+polygons and binary masks). The project's exploratory data analysis (EDA) audited its cleaned six-class version, which
+contains 2,204 images of bacterial blight, curl virus, Fusarium wilt, healthy leaf, powdery mildew and Verticillium wilt.
+The public origin and licence of the source images are to be stated with the dataset citation before publication.</p>
+
+<h2 id="s-eda">Integrity Checks and Exploratory Analysis</h2>
+<p>The EDA verified file integrity (every image paired with its label, mask and polygon file; manifest and split lists
+consistent), found no undecodable images and no exact duplicates in the final set, and confirmed that every class appears
+in every split with at least 30 images. It also recorded two warnings that became central to this project:</p>
+<ul>
+<li><b>Photographic style differs by class.</b> Bacterial blight, curl virus and healthy leaves are 800 × 800 px; both wilt
+classes are 700 × 700 px, stored as JPEG data with a .png extension and photographed on white paper. The median share of
+near-white pixels is 0.46 for Fusarium wilt and 0.42 for Verticillium wilt against 0.05–0.17 for the other classes
+([[t-eda]]).</li>
+<li><b>A shortcut is available before any deep learning.</b> A random forest on eight global colour and size statistics
+reached 89.3 % six-class accuracy against a majority baseline of 33.3 %.</li>
+</ul>
+<table id="t-eda" data-cap="Image properties per class (from the EDA)" class="compact">
+<thead><tr><th>Class</th><th class="n">Images</th><th>Size (px)</th><th class="n">Median file size (KB)</th><th class="n">Median brightness</th><th class="n">Median white share</th></tr></thead>
+<tbody>
+<tr><td>Bacterial blight</td><td class="n">245</td><td>800 × 800</td><td class="n">149.3</td><td class="n">144.5</td><td class="n">0.168</td></tr>
+<tr><td>Curl virus</td><td class="n">406</td><td>800 × 800</td><td class="n">113.1</td><td class="n">150.1</td><td class="n">0.095</td></tr>
+<tr><td>Fusarium wilt</td><td class="n">306</td><td>700 × 700</td><td class="n">44.0</td><td class="n">174.3</td><td class="n">0.461</td></tr>
+<tr><td>Healthy leaf</td><td class="n">242</td><td>800 × 800</td><td class="n">126.2</td><td class="n">144.0</td><td class="n">0.045</td></tr>
+<tr><td>Powdery mildew</td><td class="n">734</td><td>200–3,648 wide</td><td class="n">102.7</td><td class="n">137.5</td><td class="n">0.113</td></tr>
+<tr><td>Verticillium wilt</td><td class="n">271</td><td>700 × 700</td><td class="n">45.0</td><td class="n">160.8</td><td class="n">0.418</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-dedup">De-duplication and Leakage Groups</h2>
+<p>Public agricultural collections often contain the same leaf rotated, cropped, mirrored or re-uploaded. If such copies
+fall on both sides of a split, test accuracy is inflated. The dataset build therefore removed near-duplicates and grouped
+the remaining related images:</p>
+<ul>
+<li>Duplicates were detected with SIFT keypoint matching verified by RANSAC (≥ 30 inliers, including mirrored copies),
+dihedral perceptual hashing (pHash distance ≤ 8 together with embedding cosine ≥ 0.85) and embedding cosine similarity
+≥ 0.93; 940 images were removed ([[t-removed]]).</li>
+<li>Images that are copies, crops or mirrors of the same leaf share a <code>split_group</code>; whole groups were assigned to
+one split (about 70/15/15 within each class). After the build no group spans two splits and there are no exact (SHA-256)
+duplicates.</li>
+<li>The build-time leakage check found 0 exact and 0 SIFT-verified matches between validation/test and training images; the
+maximum embedding cosine similarity of any validation or test image to the training set was 0.930.</li>
+</ul>
+<table id="t-removed" data-cap="Images removed during the dataset build" class="compact">
+<thead><tr><th>Class</th><th class="n">Near-duplicate</th><th class="n">Same photo in two classes</th><th class="n">Empty label</th><th class="n">Total removed</th></tr></thead>
+<tbody>
+<tr><td>Bacterial blight</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr>
+<tr><td>Curl virus</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td class="n">3</td></tr>
+<tr><td>Fusarium wilt</td><td class="n">15</td><td class="n">0</td><td class="n">0</td><td class="n">15</td></tr>
+<tr><td>Healthy leaf</td><td class="n">9</td><td class="n">1</td><td class="n">0</td><td class="n">10</td></tr>
+<tr><td>Powdery mildew</td><td class="n">841</td><td class="n">0</td><td class="n">30</td><td class="n">871</td></tr>
+<tr><td>Verticillium wilt</td><td class="n">40</td><td class="n">0</td><td class="n">0</td><td class="n">40</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>908</b></td><td class="n"><b>2</b></td><td class="n"><b>30</b></td><td class="n"><b>940</b></td></tr>
+</tbody>
+</table>
+
+<h2 id="s-pm">Removal of Powdery Mildew</h2>
+<p>Powdery mildew was the largest class (734 images) but came from a different source from the other five, with varying
+resolutions (200–3,648 px wide) and 23 images below 224 px on the short side. More importantly, 688 of its 734 images
+(93.7 %) carried machine pre-annotations that the source itself marked as not human-verified. Keeping it would have mixed a
+source shortcut with uncertain labels, so CottonNet uses the remaining five classes. The consequence, that the photo model
+cannot recognise this disease (grey or powdery mildew, <i>dahiya</i>), is measured in [[s-oos]] and is one of the reasons the
+symptom check of [[ch-decision]] covers it explicitly.</p>
+
+<h2 id="s-final">Final Five-Class Dataset</h2>
+<p>The final dataset has 1,470 images ([[t-split]]); the full pipeline is summarised in [[f-datapipe]]. The
+training notebook re-checked the integrity conditions on load: 0 groups across splits, 0 SHA-256 duplicates, 0 missing
+files and a class imbalance (largest/smallest) of 1.68×. All images come from a single source.</p>
+<table id="t-split" data-cap="Final five-class split (images)" class="compact">
+<thead><tr><th>Class</th><th class="n">Train</th><th class="n">Validation</th><th class="n">Test</th><th class="n">Total</th></tr></thead>
+<tbody>
+<tr><td>Bacterial blight</td><td class="n">171</td><td class="n">37</td><td class="n">37</td><td class="n">245</td></tr>
+<tr><td>Curl virus</td><td class="n">284</td><td class="n">61</td><td class="n">61</td><td class="n">406</td></tr>
+<tr><td>Fusarium wilt</td><td class="n">214</td><td class="n">46</td><td class="n">46</td><td class="n">306</td></tr>
+<tr><td>Healthy leaf</td><td class="n">169</td><td class="n">37</td><td class="n">36</td><td class="n">242</td></tr>
+<tr><td>Verticillium wilt</td><td class="n">190</td><td class="n">41</td><td class="n">40</td><td class="n">271</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>1,028</b></td><td class="n"><b>222</b></td><td class="n"><b>220</b></td><td class="n"><b>1,470</b></td></tr>
+</tbody>
+</table>
+<figure id="f-datapipe">{{svg:dataset_pipeline}}<figcaption>Dataset preparation pipeline</figcaption></figure>
+
+<h2 id="s-preproc">Pre-processing</h2>
+<ul>
+<li><b>Caching:</b> each image is EXIF-rotated, converted to RGB and saved once with its short side at most 448 px (JPEG
+quality 95), so later epochs read small files. The deployed service applies the same step to every uploaded photo.</li>
+<li><b>Evaluation transform:</b> resize the short side to 320 px, centre-crop 320 × 320, convert to a tensor and normalise
+with the ImageNet mean (0.485, 0.456, 0.406) and standard deviation (0.229, 0.224, 0.225).</li>
+<li><b>Class balance:</b> a weighted random sampler draws every class with equal probability in each epoch, compensating for
+the 1.68× imbalance.</li>
+</ul>
+
+<h2 id="s-grabcut">Leaf Segmentation with GrabCut</h2>
+<p>The dataset's own masks mark lesions, not whole leaves, so they cannot separate leaf from background. A leaf mask was
+therefore computed for every image with GrabCut {cite:grabcut}, initialised with a rectangle covering 88 % of the frame
+(4 iterations at a 256 px working size), followed by morphological opening and closing, retention of the largest connected
+component and hole filling. A mask was accepted only when the leaf covered 12–92 % of the frame; otherwise the image was
+simply not background-augmented ([[t-masks]], [[f-masks]]). Acceptance must be similar across classes, otherwise “has a
+swapped background” could itself reveal the class; bacterial blight, at 78–84 %, is the main exception.</p>
+<table id="t-masks" data-cap="Share of images with an accepted leaf mask (%)" class="compact">
+<thead><tr><th>Class</th><th class="n">Train</th><th class="n">Validation</th><th class="n">Test</th></tr></thead>
+<tbody>
+<tr><td>Bacterial blight</td><td class="n">83.0</td><td class="n">78.4</td><td class="n">83.8</td></tr>
+<tr><td>Curl virus</td><td class="n">93.0</td><td class="n">95.1</td><td class="n">95.1</td></tr>
+<tr><td>Fusarium wilt</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">100.0</td></tr>
+<tr><td>Healthy leaf</td><td class="n">97.6</td><td class="n">91.9</td><td class="n">97.2</td></tr>
+<tr><td>Verticillium wilt</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">100.0</td></tr>
+</tbody>
+</table>
+<figure id="f-masks">{{img:leaf_masks_check.jpg}}<figcaption>GrabCut leaf masks on dataset photographs (quality check)</figcaption></figure>
+
+<h2 id="s-augment">Data Augmentation</h2>
+<p>[[t-aug]] lists the augmentations used in training. All are applied to every class with the same probability, so that
+no augmentation can itself become a class cue.</p>
+<table id="t-aug" data-cap="Training-time augmentation" class="compact">
+<thead><tr><th style="width:26%">Augmentation</th><th>Setting</th></tr></thead>
+<tbody>
+<tr><td>Random degradation</td><td>p = 0.5 down/up-scale by 0.35–1.0; p = 0.5 JPEG re-compression at quality 35–95</td></tr>
+<tr><td>Random-resized crop</td><td>320 × 320, scale 0.4–1.0, aspect 0.75–1.33</td></tr>
+<tr><td>Flips and rotation</td><td>Horizontal and vertical flips; rotation ±30°</td></tr>
+<tr><td>Colour</td><td>Jitter (brightness 0.4, contrast 0.4, saturation 0.3, hue 0.05); grayscale with p = 0.1</td></tr>
+<tr><td>Random erasing</td><td>p = 0.25, area 2–12 %</td></tr>
+<tr><td>Leaf-centred crop</td><td>p = 0.5: crop to the leaf's bounding box plus a random 3–30 % margin</td></tr>
+<tr><td>Background replacement</td><td>p = 0.6: composite the leaf (2-px feathered mask) on a random background ([[s-leafaug]])</td></tr>
+<tr><td>MixUp / CutMix</td><td>Batch-level with p = 0.25; MixUp λ ~ Beta(0.2, 0.2), CutMix λ ~ Beta(1, 1)</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-kb">Knowledge Bases for the Decision Layer</h2>
+<p>The decision layer reasons over curated knowledge, not over a language model's memory. Every knowledge file is
+versioned JSON in <code>backend/knowledge/</code>, cites its source and page, and is produced or checked by a script
+([[t-kb]]).</p>
+<table id="t-kb" data-cap="Knowledge bases used at run time" class="compact">
+<thead><tr><th style="width:20%">File</th><th>Content</th><th style="width:28%">Source</th></tr></thead>
+<tbody>
+<tr><td><code>symptoms.json</code></td><td>27 symptom features, each with a yes/no question and a short fact in en/mr/hi and keyword lists; 11 conditions with per-symptom weights and page references; 6 starting groups</td><td>IPM Package for Cotton {cite:niphm}, printed pp. 4–5, 13–16</td></tr>
+<tr><td><code>cures.json</code></td><td>For each condition: IPM practices in three languages (with pages), a note (e.g. leaf curl has no cure; control the whitefly) and verified registered options</td><td>IPM package pp. 33–36; CIB&amp;RC MUP 30.09.2026 {cite:mup}</td></tr>
+<tr><td><code>cure_registrations.json</code></td><td>Hand-verified cotton rows: product, target, dose per hectare, waiting period, PDF and page</td><td>CIB&amp;RC MUP insecticide, fungicide and bio-pesticide lists</td></tr>
+<tr><td><code>pesticides.json</code></td><td>1,233 registered products with crops; 80 banned / refused / withdrawn and 16 restricted ingredients</td><td>CIB&amp;RC MUP; banned and restricted list (31.07.2026) {cite:banned}</td></tr>
+<tr><td><code>passages.json</code></td><td>297 search passages (≈140 words, 30-word overlap) with title, publisher, page and language</td><td>IPM package PDF and the app's own guidance in en/mr/hi</td></tr>
+<tr><td><code>eval/</code></td><td>30 assistant questions with reference answers; 22 external photographs; benchmark outputs</td><td>Project evaluation sets</td></tr>
+</tbody>
+</table>
+<p>Three rules governed the curation. <b>Only official sources</b> are used for agronomic content. <b>Older advice that is
+no longer legal is removed</b>: the 2014 IPM package names Triazophos (banned in 2018), streptocycline (not registered for
+cotton) and Ethion, so none of them appears in the cure advice, and an automated test fails if they ever do. <b>Every
+claim keeps its page</b>, so the farmer, the expert or an examiner can open the original PDF at the cited page. Passages
+containing doses or formulation strengths are excluded from the assistant's search index by a pattern filter, so that the
+assistant cannot quote a dose even indirectly.</p>

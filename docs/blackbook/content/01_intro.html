@@ -1,0 +1,153 @@
+<h1 class="chapter" id="ch-intro">Introduction</h1>
+
+<h2 id="s-background">Background</h2>
+<p>Cotton is one of India's most important commercial crops, and Maharashtra is among the largest cotton-growing states.
+Much of the state's cotton is a rain-fed kharif crop in Vidarbha (Yavatmal, Amravati, Akola, Wardha) and Marathwada,
+grown on small holdings where one wrong decision in a critical week can cost a large share of the season's income. Over a
+season of roughly 180 days a farmer must decide when to sow, what to do at each growth stage, whether a spotted or curling
+leaf means disease or insect damage, whether pink bollworm has crossed the level at which control is worthwhile, which
+product is actually registered for the problem, when the weather allows safe spraying, whether a mandi is paying above
+the Minimum Support Price (MSP), and how to file a crop-insurance claim before the deadline.</p>
+<p>Each of these decisions has its own source of advice: ICAR–CICR packages of practice {cite:cicr}, the Government of
+India IPM package for cotton {cite:niphm}, Krishi Vigyan Kendras (KVKs), agro-meteorological bulletins, Agmarknet market
+data {cite:agmarknet}, the PMFBY portal {cite:pmfby} and input dealers. Many are not in the farmer's language and none is
+timed to the farmer's own field. Studies of digital extension show that well-designed phone-based advice changes farm
+practice at low cost {cite:fabregas,cole}, which makes a single, field-aware advisory application a worthwhile target.</p>
+<p>Deep convolutional networks have, at the same time, made photo-based disease recognition one of the most studied
+problems in agricultural AI. Work on PlantVillage and similar collections reports accuracies above 99 %
+{cite:mohanty,ferentinos,too}, and cotton-specific studies report 86–98 % {cite:caldeira,azath,vitkab,multicotnet}. The
+same literature warns that accuracy drops sharply on photographs taken in other conditions
+{cite:mohanty,ferentinos,barbedo,plantdoc}, because networks learn shortcuts such as background and photographic style
+{cite:geirhos}. A tool that puts such a model in front of farmers must therefore know how much of its accuracy reflects
+symptoms, and must be designed so that a confident wrong answer cannot become a wrong spray.</p>
+
+<h2 id="s-motivation">Motivation</h2>
+<ul>
+<li><b>Disease and pest losses.</b> Leaf curl virus, bacterial blight, the wilts and grey mildew reduce yield, and pink
+bollworm has developed field resistance to Bt cotton in India {cite:naik}, so monitoring remains necessary even in Bt
+fields.</li>
+<li><b>Wrong or illegal sprays.</b> Farmers often buy what a dealer suggests. Some products named in older guidance have
+since been banned, pyrethroids applied against sucking pests worsen whitefly outbreaks, and herbicide-tolerant (HTBt) seed
+is sold illegally. Neutral, source-cited advice is scarce.</li>
+<li><b>Unsafe and wasteful spraying.</b> Spraying in high wind, in heat or before rain wastes chemicals and increases the
+risk to the person spraying; an hour-by-hour view of suitable conditions is rarely available.</li>
+<li><b>Selling below the best available price.</b> Without the day's MSP and nearby mandi prices, and without knowing what
+storage really costs, a farmer can accept a price below what is available.</li>
+<li><b>Literacy and language.</b> Many cotton farmers read little English; voice in Marathi or Hindi is the natural
+interface {cite:medhi,avaaj}.</li>
+<li><b>Over-stated AI.</b> Benchmark accuracy is measured on photographs from the training source. A project that gives
+AI advice to farmers has a responsibility to measure what that number means and to build safeguards around it.</li>
+</ul>
+
+<h2 id="s-problem">Problem Statement</h2>
+<div class="box"><p>To design, build and evaluate a voice-first application that supports an Indian cotton farmer through the
+whole season in English, Marathi and Hindi, in which every AI output is explainable and cannot reach the farmer as a
+treatment unless it has been independently confirmed; and, as its perception component, to develop and audit a compact
+cotton-leaf disease classifier under a leakage-free protocol that can run without a GPU.</p></div>
+
+<h2 id="s-objectives">Objectives</h2>
+<ol>
+<li>Create a farm profile (location, area, variety, sowing date) and unlock features by state, offering disease and pest
+features in Maharashtra, where the thresholds and guidance used are intended to be validated.</li>
+<li>Design and train <b>CottonNet</b> from scratch, evaluate it without leakage, audit it for shortcuts and
+out-of-source generalisation, and deploy it on a CPU with a reject option that asks for a retake instead of guessing.</li>
+<li>Build a <b>symptom check</b> that turns the farmer's spoken description into symptoms and asks a few adaptive
+questions grounded in the Government of India IPM package.</li>
+<li>Fuse the photo and the description into a transparent <b>second opinion</b>, and route every unconfirmed case to a
+<b>KVK expert</b> whose answers become labelled field data.</li>
+<li>Offer <b>cure advice</b> only from official sources (IPM practices; CIB&amp;RC-registered products, cross-checked with
+the banned list), with the chemical part gated behind confirmation.</li>
+<li>Build <b>Kapas Sahayak</b>, a tool-using assistant that answers in the farmer's language from official passages and the
+farmer's own field data, with citations and without naming pesticides.</li>
+<li>Provide the season services: growth stage and tasks, hourly spray windows, pest risk against economic thresholds,
+mandi prices with MSP, selling help, yield estimate, diary and profit, calendar, schemes, claims, complaints and a
+moderated community.</li>
+<li>Reach the farmer proactively and safely: notifications, a weekly voice bulletin, a district pest-outbreak map, a
+pesticide and seed label check, and sign-in sessions that protect each farmer's data.</li>
+<li>Verify the system with automated tests and quantitative evaluations of every AI component.</li>
+</ol>
+
+<h2 id="s-pillars">The Four Design Pillars</h2>
+<p>The title names four properties. Each is a design commitment that the rest of this report makes concrete
+([[t-pillars]]).</p>
+<table id="t-pillars" data-cap="What the four pillars mean in CottonKavach">
+<thead><tr><th style="width:17%">Pillar</th><th style="width:43%">Meaning in this project</th><th>Where it is realised</th></tr></thead>
+<tbody>
+<tr><td><b>Agentic</b></td><td>Components that plan and act toward a goal: the assistant decides which tools to call and in
+what order; the symptom check chooses its next question; the system decides whether to unlock, withhold or escalate.</td>
+<td>Kapas Sahayak tool loop ([[s-sahayak]]); adaptive questioning ([[s-symptom]]); cure gate ([[s-cures]])</td></tr>
+<tr><td><b>Explainable</b></td><td>Every output carries its reasons and sources: matched symptoms with IPM page numbers,
+the verdict between photo and description, calibrated confidence, cited passages, reason codes for pest and price
+signals.</td><td>Second opinion ([[s-fusion]]); Grad-CAM audit ([[s-gradcam]]); citations in every answer</td></tr>
+<tr><td><b>Voice-first</b></td><td>Speaking and listening are primary, not add-ons: dictation in Marathi, Hindi and English,
+voice navigation, described symptoms, read-aloud answers and a weekly spoken bulletin.</td><td>Voice layer ([[s-voice]]);
+bulletin ([[s-bulletin]])</td></tr>
+<tr><td><b>Edge AI</b></td><td>The perception model is small enough to run without a GPU near the farmer: 7.92 M parameters,
+33 MB, 0.43 s per checked photo on a budget laptop CPU; the decision rules need no model at all.</td><td>CottonNet
+efficiency ([[s-efficiency]]); deployment ([[s-deploy]])</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-scope">Scope</h2>
+<p>[[t-scope]] separates what is delivered from what remains future work. Future work is never presented as a result.</p>
+<table id="t-scope" data-cap="Scope of the project">
+<thead><tr><th>In scope (implemented and tested)</th><th>Out of scope (future work)</th></tr></thead>
+<tbody>
+<tr><td>Mobile-first PWA in English, Marathi, Hindi with voice input, voice commands and read-aloud</td><td>Native Android app; WhatsApp bot; Varhadi dialect speech models</td></tr>
+<tr><td>CottonNet five-class model in the app, with quality gate, calibrated reject option and top-3</td><td>On-phone (offline) inference; classes for powdery mildew and “not a cotton leaf”</td></tr>
+<tr><td>Symptom check (27 symptoms, 11 conditions) and photo + description second opinion</td><td>Field-validated accuracy of the second opinion (needs expert-labelled cases)</td></tr>
+<tr><td>Gated cure advice from NIPHM IPM package and CIB&amp;RC registrations</td><td>Doses tailored to a farm; purchase or sale of inputs</td></tr>
+<tr><td>Kapas Sahayak: Gemini tool calling over BM25 search and seven farm tools, with citations</td><td>Full answer-quality evaluation by agronomists (framework ready)</td></tr>
+<tr><td>Season services, notifications, voice bulletin, outbreak map, label check, community moderation, sessions</td><td>SMS / push delivery outside the app; statistical pest forecasting</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-contrib">Contributions</h2>
+<ol>
+<li><b>An end-to-end, voice-first cotton advisory system</b> with 90 REST operations, 24 tables and 35 screens in three
+languages, covering the season from sowing to selling ([[ch-design]], [[ch-impl]]).</li>
+<li><b>CottonNet</b>, a 7.92 M-parameter residual–SE network trained from scratch, with a leakage-free evaluation, a
+four-part shortcut audit, leaf-aware augmentation and a calibrated reject option, deployed on CPU ([[ch-data]], [[ch-cottonnet]], [[ch-results]]).</li>
+<li><b>A photo + spoken-description second opinion</b> with six explicit verdicts and an expert loop, shown on a benchmark
+to keep every wrong photo answer from reaching the farmer ([[ch-decision]], [[ch-results]]).</li>
+<li><b>Safety-gated cure advice</b> built only from official Government of India sources and checked automatically against
+the registration and banned lists ([[ch-decision]]).</li>
+<li><b>Kapas Sahayak</b>, an agentic assistant that grounds answers in cited official passages and live farm data
+([[ch-decision]], [[ch-results]]).</li>
+<li><b>Verification</b>: 94 automated tests plus quantitative evaluations of every AI component ([[ch-results]], [[ch-testing]]).</li>
+</ol>
+
+<h2 id="s-method-overview">Methodology Overview</h2>
+<p>The work proceeded on two tracks that were joined by evidence ([[f-method]]). Track A built the application from
+requirements, published thresholds and a multilingual voice interface. Track B studied the disease model: five
+transfer-learning experiments whose best multi-class score turned out to rest on leaked data ([[ch-previous]]), then a
+dataset audit, CottonNet, leakage-free training and a shortcut audit. The audit showed that the photo model alone must not be
+trusted on field photographs, which led to the decision layer that now joins the tracks: the spoken-description second
+opinion, the cure gate, the assistant and the expert loop.</p>
+<figure id="f-method">{{svg:methodology}}<figcaption>Project methodology: two tracks joined by the evidence from the
+CottonNet audit</figcaption></figure>
+
+<h2 id="s-outcomes">Summary of Outcomes</h2>
+<div class="kpis">
+<div><b>95.0 %</b>CottonNet test accuracy (CI 92.0–97.8)</div>
+<div><b>0 / 115</b>wrong answers reaching the farmer without an expert</div>
+<div><b>0.43 s</b>per checked photo on a laptop CPU</div>
+<div><b>94</b>automated tests, all passing</div>
+</div>
+<ul>
+<li>A working application with 35 screens in three languages, 90 REST operations and 24 database tables.</li>
+<li>CottonNet: 95.0 % accuracy and macro-F1 0.948 on 220 held-out images; an audit showing 86.4 % from image statistics
+alone, an 11.9-point loss on unseen backgrounds and 47 % (8 of 17) on out-of-source photographs.</li>
+<li>Second opinion: on 23 outside photographs with simulated farmers, all 15 wrong photo answers were caught and all 8
+agreements were correct; with a farmer who answers 20 % of questions wrongly, 40 of 41 agreements were correct and 0 of 115
+wrong answers reached the farmer.</li>
+<li>Kapas Sahayak's retrieval finds the reference passage in the top three for 22 of 30 questions (90 % in Marathi).</li>
+</ul>
+
+<h2 id="s-organisation">Organisation of the Report</h2>
+<p>[[ch-lit]] reviews research and existing services. [[ch-previous]] reports our early transfer-learning experiments and
+why they led to a new model. [[ch-design]] covers the project plan, requirements and system design, and [[ch-data]] the
+dataset and the knowledge bases. [[ch-cottonnet]] explains CottonNet from architecture to deployment, [[ch-decision]] the
+decision layer built around it, and [[ch-services]] the algorithms behind the season and engagement services.
+[[ch-impl]] describes the implementation and the screens. [[ch-results]] reports experiments and results, [[ch-testing]]
+testing, [[ch-conclusion]] the conclusions, limitations and recommendations, and [[ch-future]] the future scope.</p>

@@ -1,0 +1,139 @@
+<h1 class="chapter" id="ch-impl">Implementation</h1>
+
+<h2 id="s-stack">Technology Stack</h2>
+<table id="t-stack" data-cap="Technology stack" class="compact">
+<thead><tr><th style="width:16%">Layer</th><th>Technology</th><th style="width:34%">Role</th></tr></thead>
+<tbody>
+<tr><td>Front end</td><td>React 19 {cite:react_js}, React Router 7, Vite 8, Tailwind CSS 3, Leaflet 1.9</td><td>Single-page PWA, routing, build, styling, outbreak map</td></tr>
+<tr><td>Voice</td><td>Web Speech API {cite:webspeech}: SpeechRecognition and speechSynthesis (en-IN, mr-IN, hi-IN)</td><td>Dictation, voice commands, read-aloud</td></tr>
+<tr><td>Device</td><td>Canvas, Geolocation, Notification and service-worker APIs</td><td>Photo stamping, phone notifications</td></tr>
+<tr><td>Back end</td><td>Python 3.13, FastAPI 0.141 {cite:fastapi}, Uvicorn, Pydantic 2</td><td>REST API, validation, OpenAPI docs</td></tr>
+<tr><td>Persistence</td><td>SQLAlchemy 2 over SQLite (PostgreSQL via DATABASE_URL)</td><td>24 tables; start-up migration adds new columns</td></tr>
+<tr><td>Inference</td><td>PyTorch 2.13 CPU, torchvision 0.28 {cite:pytorch}</td><td>CottonNet with reject option</td></tr>
+<tr><td>Language model</td><td>Google Gemini 2.5 Flash over HTTPS, function calling, no SDK</td><td>Kapas Sahayak; symptom extraction</td></tr>
+<tr><td>Retrieval</td><td>In-memory BM25 over <code>passages.json</code>; pypdf for building it</td><td>Cited guidance search</td></tr>
+<tr><td>External data</td><td>Agmarknet, Open-Meteo, Google News RSS, 2Factor / Twilio</td><td>Prices and MSP, forecasts, news, SMS OTP</td></tr>
+<tr><td>Research</td><td>PyTorch 2.7.1 + CUDA 11.8, OpenCV, scikit-learn, SciPy</td><td>CottonNet training, audit and statistics</td></tr>
+</tbody>
+</table>
+<p>The repository holds about 16,200 lines of JavaScript/JSX in the front end (35 pages, 14 shared components, 25
+translation files) and about 11,100 lines of Python in the back end, including 94 automated tests and two evaluation
+scripts {cite:repo}.</p>
+
+<h2 id="s-repo">Repository Structure</h2>
+<pre>finalyearpproject2026/
+├── backend/
+│   ├── main.py               app, CORS, start-up (tables, migration, CottonNet, market sync thread)
+│   ├── routes/ (20)          auth, farmer, scan, symptoms, cures, expert, sahayak, weather, pests,
+│   │                         harvest, diary, calendar, schemes, claims, complaints, community,
+│   │                         notifications, bulletin, outbreaks, labels
+│   ├── market/               Agmarknet client, sync jobs, prices / alerts / news routes, signal
+│   ├── services/             disease_detection (CottonNet), symptom_check, symptom_extract,
+│   │                         second_opinion, cures, sahayak/ (agent, gemini, knowledge, tools, build),
+│   │                         crop_stage, weather, pest_risk, regions, selling, yield_estimate,
+│   │                         notifications, bulletin, outbreaks, labels, sessions, otp, schemes
+│   ├── knowledge/            symptoms, cures, cure_registrations, pesticides, passages, sources/, eval/
+│   ├── ml/final_cottonnet.pt CottonNet weights + reject parameters (33 MB)
+│   ├── models/ database/     SQLAlchemy models, schemas, engine, migrate.py
+│   ├── tests/ (12 files)     94 unittest cases on a throw-away database
+│   └── scripts/              eval_second_opinion.py, eval_sahayak.py
+├── frontend/src/
+│   ├── pages/ (35)           Landing, Dashboard, Scan, Result, SymptomCheck, Sahayak, Weather, Pests,
+│   │                         Market, Sell, Yield, Bulletin, Notifications, Outbreaks, LabelCheck, …
+│   ├── components/ (14)      AskExpert, BottomNav, VoiceButton, CropStageCard, PriceTrendChart, …
+│   ├── i18n/ (25)            one file per area, each with en / mr / hi
+│   ├── voice/                VoiceProvider, commands (voice navigation), speech (read-aloud)
+│   ├── notifications/        NotificationWatcher, phone notifications
+│   └── services/             api.js (REST client with token), session.js
+├── docs/                     plan, EDA, review, this report's sources (docs/blackbook)
+└── screenshots/              30 phone screenshots (raw and framed)</pre>
+<p>The research code (training notebook, data module, result files and the 22 external photographs) lives on the
+<code>new-dataset</code> branch.</p>
+
+<h2 id="s-backend">Back-End Implementation</h2>
+<p>At start-up <code>main.py</code> creates any missing tables, adds new columns, loads CottonNet once (or reports why it
+could not) and, unless disabled, starts a daemon thread that back-fills 90 days of mandi prices for each target state and
+re-fetches the last three days every six hours. [[t-api]] groups the 90 operations.</p>
+<table id="t-api" data-cap="REST API by area (full interactive reference at /docs)" class="compact">
+<thead><tr><th style="width:17%">Area</th><th class="n" style="width:6%">Ops</th><th>Main operations</th></tr></thead>
+<tbody>
+<tr><td>Auth</td><td class="n">9</td><td>config; PIN status, register, login, reset; send / verify OTP; demo login; logout</td></tr>
+<tr><td>Farmer + diary</td><td class="n">8</td><td>profile; crop status; scan history; activities; finance</td></tr>
+<tr><td>Disease</td><td class="n">4</td><td>POST /api/predict; POST /api/symptoms/{id}/check; GET /api/symptoms/groups; GET /api/cures/{id}/{condition}</td></tr>
+<tr><td>Expert</td><td class="n">6</td><td>farmer queries; review queue, image, answer; export.csv</td></tr>
+<tr><td>Kapas Sahayak</td><td class="n">4</td><td>status; ask; messages; clear</td></tr>
+<tr><td>Weather / pests</td><td class="n">3</td><td>weather and spray windows; pest risk; observations</td></tr>
+<tr><td>Market + alerts</td><td class="n">9</td><td>current, history, signal, MSP, states, news; price alerts</td></tr>
+<tr><td>Harvest</td><td class="n">5</td><td>yield estimates; selling help; storage check</td></tr>
+<tr><td>Calendar / schemes</td><td class="n">6</td><td>tasks with repeats; upcoming; schemes for the farmer</td></tr>
+<tr><td>Claims / complaints</td><td class="n">15</td><td>create, update, photos with GPS and time; evidence pack</td></tr>
+<tr><td>Community</td><td class="n">13</td><td>posts, replies, likes, reports, new-count; moderation queue and actions</td></tr>
+<tr><td>Engagement</td><td class="n">6</td><td>notifications, seen; bulletin; outbreaks; pesticide and seed label check</td></tr>
+<tr><td>Health</td><td class="n">2</td><td>GET /, GET /health</td></tr>
+</tbody>
+</table>
+<p>Routers are thin: they validate input with Pydantic, check ownership with <code>require_owner</code> and the regional
+rule where it applies, call a service, and store the result. Services are plain Python modules without web dependencies,
+which is what makes them directly testable and callable as Kapas Sahayak's tools. Configuration is through
+<code>backend/.env</code> (Appendix B); secrets are never committed.</p>
+
+<h2 id="s-frontend">Front-End Implementation</h2>
+<ul>
+<li><b>Routing and loading:</b> public pages load immediately; signed-in pages load on demand with <code>React.lazy</code>.</li>
+<li><b>Sessions:</b> the token from sign-in is kept on the device and attached to every request by the REST client; an
+expired session returns the farmer to sign-in.</li>
+<li><b>Internationalisation:</b> an <code>I18nProvider</code> exposes <code>t(key)</code>; text lives in 25 per-area files,
+each with <code>en</code>, <code>mr</code> and <code>hi</code>, falling back to English for a missing key.</li>
+<li><b>Photo stamping:</b> claim and complaint photos are drawn on a canvas with latitude, longitude, accuracy, date-time and
+the CottonKavach mark before upload.</li>
+<li><b>Notifications:</b> a watcher polls the notifications endpoint and, with permission, shows each new key once as a phone
+notification through the service worker.</li>
+<li><b>PWA:</b> a manifest with 192/512 px and maskable icons and a minimal service worker make the app installable.</li>
+</ul>
+
+<h2 id="s-voice">The Voice-First Layer</h2>
+<p>Voice is a primary channel throughout, following evidence that text-free and voice interfaces serve low-literacy users
+best {cite:medhi,avaaj}:</p>
+<ul>
+<li><b>Speak to navigate:</b> a central microphone button in the bottom bar; <code>commands.js</code> maps phrases such as
+“open market”, <span class="mr">“बाजार उघडा”</span> or <span class="mr">“मंडी खोलो”</span> to pages in all three languages.</li>
+<li><b>Speak to fill:</b> diary entries, complaints, community posts, assistant questions and symptom descriptions are
+dictated in the selected language (en-IN, mr-IN, hi-IN).</li>
+<li><b>Listen:</b> <code>speech.js</code> reads answers, results and the bulletin aloud one sentence at a time (Chrome stops
+long utterances after about 15 s); phones without a Marathi voice fall back to a Hindi voice, which reads Devanagari
+intelligibly.</li>
+<li><b>Speak symptoms:</b> the symptom check accepts free speech, which the extractor maps to symptoms, and then asks
+yes/no questions that can be answered with a single tap.</li>
+</ul>
+
+<h2 id="s-running">Running and Deployment</h2>
+<p>Development uses <code>uvicorn main:app --reload --port 8000</code> for the API (interactive documentation at
+<code>/docs</code>) and <code>npm run dev</code> for the front end (port 5173). For phone testing the front end is served on
+the LAN and its origin added to <code>ALLOWED_ORIGINS</code>; voice and GPS need HTTPS outside localhost, so a production
+deployment sits behind TLS ([[f-deploy]]). The same code runs on a laptop CPU: the screenshots and the latency measurements in
+this report were taken on an Intel Core i3-1305U with 8 GB RAM and no GPU.</p>
+
+<h2 id="s-screens">User-Interface Screens</h2>
+<p>Figures [[f-ui1]]–[[f-ui5]] show the implemented screens, captured on a 390 × 844 viewport. Values visible in them, such
+as prices, weather and profit, come from the demonstration farmer's data and the live services at capture time; they are
+illustrations, not experimental results.</p>
+<figure id="f-ui1"><div class="shots">
+<div>{{img:ss_01.jpg}}(a) Landing</div><div>{{img:ss_02.jpg}}(b) Sign-in</div><div>{{img:ss_03.jpg}}(c) Dashboard</div>
+<div>{{img:ss_18.jpg}}(d) New features on the dashboard</div><div>{{img:ss_16.jpg}}(e) Dashboard in Marathi</div><div>{{img:ss_17.jpg}}(f) Dashboard in Hindi</div>
+</div><figcaption>Entry screens and the dashboard in three languages</figcaption></figure>
+<figure id="f-ui2"><div class="shots">
+<div>{{img:ss_04.jpg}}(a) Scan with photo tips</div><div>{{img:ss_27.jpg}}(b) CottonNet result</div><div>{{img:ss_28.jpg}}(c) Symptom question</div>
+<div>{{img:ss_29.jpg}}(d) Second opinion</div><div>{{img:ss_30.jpg}}(e) Cure advice</div><div>{{img:ss_05.jpg}}(f) Scan history</div>
+</div><figcaption>The decision layer: photo, symptom check, second opinion and gated cure advice</figcaption></figure>
+<figure id="f-ui3"><div class="shots">
+<div>{{img:ss_20.jpg}}(a) Kapas Sahayak</div><div>{{img:ss_19.jpg}}(b) Assistant and bulletin cards</div><div>{{img:ss_24.jpg}}(c) Weekly voice bulletin</div>
+<div>{{img:ss_23.jpg}}(d) Notifications</div><div>{{img:ss_25.jpg}}(e) Pest outbreak map</div><div>{{img:ss_26.jpg}}(f) Label check</div>
+</div><figcaption>Assistant, bulletin, notifications, outbreak map and label check</figcaption></figure>
+<figure id="f-ui4"><div class="shots">
+<div>{{img:ss_06.jpg}}(a) Weather and spray advice</div><div>{{img:ss_07.jpg}}(b) Pest watch</div><div>{{img:ss_08.jpg}}(c) Mandi prices vs MSP</div>
+<div>{{img:ss_22.jpg}}(d) Selling help</div><div>{{img:ss_21.jpg}}(e) Yield estimate</div><div>{{img:ss_09.jpg}}(f) Farm diary and profit</div>
+</div><figcaption>Season services: weather, pests, market, selling, yield and diary</figcaption></figure>
+<figure id="f-ui5"><div class="shots">
+<div>{{img:ss_10.jpg}}(a) Farm calendar</div><div>{{img:ss_11.jpg}}(b) Community</div><div>{{img:ss_12.jpg}}(c) Schemes</div>
+<div>{{img:ss_13.jpg}}(d) Crop-damage claim</div><div>{{img:ss_14.jpg}}(e) Help and complaints</div><div>{{img:ss_15.jpg}}(f) More menu</div>
+</div><figcaption>Calendar, community, schemes, claims, help and the menu</figcaption></figure>

@@ -1,0 +1,81 @@
+<h1 class="chapter" id="ch-conclusion">Conclusion and Recommendations</h1>
+<h2 id="s-conclusion">Conclusion</h2>
+<p>CottonKavach set out to support an Indian cotton farmer through the whole season in their own language, and to be
+honest about what its AI can do. The application now brings sixteen season modules, an assistant, notifications, a weekly
+spoken bulletin, an outbreak map and a label check into one voice-first progressive web app in English, Marathi and Hindi,
+backed by 90 REST operations over 24 tables and verified by 94 automated tests.</p>
+<p>The model work began with transfer learning. Binary screens reached 95–99 %, and a four-class InceptionV3 reached
+95.71 %, until we found that augmented copies of the same leaves sat in its training and test sets; without them the
+score fell to 66.67 % ([[ch-previous]]). That lesson produced CottonNet, a 7.92 M-parameter residual network with
+squeeze-and-excitation attention trained from scratch on a de-duplicated, group-split dataset. It reaches 95.0 % accuracy
+and macro-F1 0.948 on a test set used once, and runs in under half a second per photo on a laptop CPU. Its audit shows
+why that figure is not field accuracy: image statistics alone give 86.4 %, unseen backgrounds cost 11.9 points, and only 8
+of 17 outside photographs are right.</p>
+<p>The system is therefore designed so that the photo model never acts alone. The farmer's spoken description is turned into
+symptoms and refined by a few questions; the two opinions are combined into an explicit verdict; chemical options from the
+official registration list are shown only when the problem is confirmed; and every other case goes to a KVK expert whose
+answer becomes labelled field data. On 23 outside photographs, the photo alone was right 35 % of the time, yet no wrong
+answer reached the farmer without an expert, also when the simulated farmer answered a fifth of the questions wrongly.
+Building the application around the model's uncertainty, rather than around its best number, is the main result of this
+project.</p>
+
+<h2 id="s-meaning">What the 95 % Means</h2>
+<p>CottonNet's 95.0 % is legitimate in the narrow sense: the split is leakage-controlled, the test set was used once and the
+interval accounts for grouped images. But much of it is available without symptoms, and on photographs from other sources
+accuracy falls to 47 %, with every error collapsing into curl virus. The remedy is more diverse field data, not another
+threshold {cite:barbedo,plantdoc}. We recommend that cotton-leaf studies report a statistics-only baseline, a held-out
+background test and an out-of-source evaluation next to accuracy.</p>
+
+<h2 id="s-limits">Limitations</h2>
+<ul>
+<li><b>Data:</b> one image source; wilts photographed on white paper; no healthy field photographs; no powdery-mildew or
+“not cotton” class; a small external set labelled from file names; a single training run.</li>
+<li><b>Second opinion:</b> evaluated on a semi-synthetic benchmark whose descriptions are near-ideal; real descriptions and
+the resulting expert load must be measured in the field.</li>
+<li><b>Assistant:</b> only retrieval has been scored automatically; answer quality still needs agronomist scoring.</li>
+<li><b>Content:</b> symptom weights, cure lists, thresholds and Marathi and Hindi terms need review by a KVK and native
+speakers before release, and pesticide registrations change and must be re-checked.</li>
+<li><b>Edge:</b> the model runs on a CPU server, not yet on the phone, and the app needs a network connection.</li>
+</ul>
+
+<h2 id="s-recommend">Recommendations</h2>
+<ol>
+<li>Treat the expert queue as the data engine: collect field photographs from Maharashtra through it and use them as the
+primary test set for any future model.</li>
+<li>Keep the cure gate on in any deployment; the <code>always</code> mode exists only for demonstrations.</li>
+<li>Have the symptom table, the cure list and all agronomic text reviewed by a KVK or an agricultural university each
+season, and re-check every product against the latest CIB&amp;RC lists.</li>
+<li>Pilot with a single KVK and 10–20 farmers before a wider release, measuring how often an expert is needed.</li>
+<li>Deploy behind HTTPS with a privacy notice and a data-retention policy, since profiles, photos and locations are
+personal data.</li>
+</ol>
+
+<h2 id="s-ethics">Practical, Legal and Ethical Considerations</h2>
+<ul>
+<li><b>Advice, not prescription:</b> chemical options appear only after confirmation, only from the official registration
+list, and always with the label and the KVK as the final authority.</li>
+<li><b>Neutrality:</b> the app sells nothing and recommends no brand.</li>
+<li><b>Privacy:</b> tokens and PINs are stored only as hashes; the outbreak map shows district totals; the community shows
+only district and village.</li>
+<li><b>Data sources:</b> Agmarknet's API is undocumented and may change, and Google News RSS permits non-commercial use
+only, which suits a research prototype but not a commercial launch.</li>
+</ul>
+
+<h1 class="chapter" id="ch-future">Future Scope</h1>
+<p>The prototype is complete, but several directions would turn it into a dependable field service.</p>
+<ol>
+<li><b>Field data and a better model.</b> Retrain CottonNet on expert-labelled Maharashtra field photographs, add healthy
+field, grey-mildew and “not a cotton leaf” classes, and report grouped five-fold cross-validation with several seeds.</li>
+<li><b>True edge inference.</b> Quantise CottonNet or move to a mobile backbone so that the check runs on the phone itself,
+offline, with the quality gate and threshold unchanged.</li>
+<li><b>Learning the fusion.</b> Once enough expert-labelled cases exist, learn the weights of the second opinion from data
+instead of fixed rules, while keeping the verdicts explainable.</li>
+<li><b>Assistant quality.</b> Score Kapas Sahayak against the rag and plain modes with agronomists, and add more official
+sources such as PDKV Akola and VNMKV Parbhani advisories.</li>
+<li><b>Reaching farmers without the app open.</b> Deliver alerts and the weekly bulletin by SMS or WhatsApp voice notes,
+and forecast pest pressure from the counts farmers record.</li>
+<li><b>Field study.</b> A season-long study with farmers in Vidarbha on usefulness, trust and ease of voice use.</li>
+</ol>
+
+<h1 class="backmatter" id="references">References</h1>
+<!--REFERENCES-->
