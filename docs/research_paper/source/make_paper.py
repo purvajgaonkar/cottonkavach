@@ -1,10 +1,11 @@
-"""Build the IEEE technical paper from the college template (Technical_Paper_Format.docx).
+"""Build the CottonKavach technical paper from the college template (Technical_Paper_Format.docx).
 
-    cd docs/paper
-    python make_paper.py      # -> ../../CottonKavach_IEEE_Paper.docx and .pdf
+    cd docs/research_paper/source
+    python make_paper.py      # -> ../CottonKavach_Technical_Paper.docx and .pdf
 
 The template is in Word's Strict format; Word first re-saves it as template_transitional.docx.
 Its styles carry the IEEE numbering (I., A., Fig. n., TABLE I, [n]), so text is written without numbers.
+Needs python-docx, matplotlib and Microsoft Word (for the equations and the PDF).
 """
 import copy
 import re
@@ -25,16 +26,14 @@ from docx.shared import Inches, Pt
 from lxml import etree
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-BB = HERE.parent / "blackbook"
-sys.path.insert(0, str(BB))
+sys.path.insert(0, str(HERE))
 from refs import REFS  # noqa: E402
 
-IMG = BB / "build" / "img"
-PIMG = HERE / "build"
+IMG = HERE / "img"
+PIMG = HERE / "charts"
 TEMPLATE = HERE / "template_transitional.docx"
-OUT_DOCX = ROOT / "CottonKavach_IEEE_Paper.docx"
-OUT_PDF = ROOT / "CottonKavach_IEEE_Paper.pdf"
+OUT_DOCX = HERE.parent / "CottonKavach_Technical_Paper.docx"
+OUT_PDF = HERE.parent / "CottonKavach_Technical_Paper.pdf"
 MML2OMML = Path(r"C:\Program Files\Microsoft Office\root\Office16\MML2OMML.XSL")
 COL_W = 3.35
 FULL_W = 7.0
@@ -415,6 +414,18 @@ def write(pp):
     pp.full_width(lambda: (pp.figure(IMG / "diag_decision_layer.png", 4.0, "Decision layer: the photo opinion (CottonNet) "
                   "and the spoken-description opinion are fused into a verdict that gates treatment advice; the assistant "
                   "and a KVK expert support every step.")))
+    H2("Implementation and Deployment")
+    B("The client is a React 19 single-page application with 35 lazy-loaded pages, built with Vite and installable as a "
+      "progressive web application, so it opens full screen from the phone's home screen and keeps working on weak "
+      "connections through a service worker. The server is FastAPI with SQLAlchemy over SQLite (PostgreSQL in "
+      "production); CottonNet runs in PyTorch on the CPU of the same server. Live data come from Agmarknet (prices), "
+      "Open-Meteo (forecasts) and Google News (market headlines); SMS one-time passwords use 2Factor or Twilio.")
+    B("Farmers sign in with a mobile number and a PIN stored as PBKDF2-SHA256; each sign-in issues a random session token "
+      "whose SHA-256 hash is stored, and every farmer route checks that the token belongs to the farmer whose data it "
+      "touches. Uploaded photos are stamped with GPS position and time on the phone, which makes them usable as evidence "
+      "for crop-insurance claims and complaints. The service needs HTTPS because browsers allow the microphone and "
+      "location only in a secure context; it is served behind a TLS reverse proxy, and the planned Play Store release "
+      "wraps the same application as a Trusted Web Activity. The back end has 94 automated tests.")
 
     H1("CottonNet")
     H2("Data and Protocol")
@@ -485,7 +496,7 @@ def write(pp):
     H1("Experiments and Results")
     H2("Internal Test Set")
     B("On the 220 test images CottonNet reaches 95.0 % accuracy (group-bootstrap CI 92.0–97.8 %), macro-F1 0.948 and MCC "
-      "0.937 (Table III). The 11 errors are mostly healthy leaves called curl virus (Fig. 4); all have confidence below 85 %.")
+      "0.937 (Table III). The 11 errors are mostly healthy leaves called curl virus (Fig. 5); all have confidence below 85 %.")
     pp.table("CottonNet Test Results (n = 220)",
              ["Metric", "Value", "95 % CI"],
              [["Accuracy", "0.950", "0.920–0.978"], ["Balanced accuracy", "0.944", "0.912–0.976"], ["Macro-F1", "0.948", "0.918–0.977"],
@@ -493,8 +504,8 @@ def write(pp):
              [1.3, 0.8, 1.2])
     pp.figure(PIMG / "p_confusion.png", 2.9, "Test confusion matrix of CottonNet (shade: share of the true class).")
     H2("Shortcut Audit")
-    B("A random forest on 13 global statistics with no image content reaches 86.4 % (Fig. 5). Replacing the background of "
-      "the same test leaves with held-out patterns lowers accuracy from 93.3 % to 81.4 %, grayscale costs 23 points and "
+    B("A random forest on 13 global statistics with no image content reaches 86.4 % (Fig. 6). Replacing the background of "
+      "the same test leaves with held-out patterns (Fig. 7) lowers accuracy from 93.3 % to 81.4 %, grayscale costs 23 points and "
       "masking the border 31 points. The Grad-CAM {gradcam} peak falls inside annotated lesions far above chance for "
       "Fusarium wilt (0.85) but never for bacterial blight. On 17 outside photographs of modelled classes, only 8 are correct "
       "(47 %, Wilson CI 26–69 %) {wilson}, and all five grey-mildew photographs are called curl virus with confidence near 1.")
@@ -510,7 +521,7 @@ def write(pp):
       "with the true problem who describes it and answers the questions; a second run repeats this five times with 20 % of "
       "answers wrong. The description side is near-ideal by construction, so the benchmark measures how the combination "
       "handles photo errors. All 15 wrong photo answers were sent to the expert and all 8 agreements were correct; with "
-      "noisy answers, 40 of 41 agreements were correct and no wrong answer reached the farmer (Fig. 6). The cost is expert "
+      "noisy answers, 40 of 41 agreements were correct and no wrong answer reached the farmer (Fig. 8). The cost is expert "
       "load: at least 64 % of noisy cases needed an expert, and each such case becomes labelled field data.")
     pp.figure(PIMG / "p_second.png", COL_W, "Safety of the second opinion on the benchmark and with a noisy farmer.")
     H2("Assistant Retrieval")

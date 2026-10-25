@@ -1,0 +1,294 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1em\lower.7ex\hbox{E}\kern-.125em X}}
+
+\begin{document}
+
+\title{CottonNet: A Compact Residual--SE Network Trained from Scratch for Cotton Leaf Disease Classification, with a Leak-Free Evaluation and a Background-Reliance Audit}
+
+\author{\IEEEauthorblockN{Srishti Yadav}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ [email]}
+\and
+\IEEEauthorblockN{Prashi Rawal}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ [email]}
+\and
+\IEEEauthorblockN{Tanisha Sharma}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ tanutanisha121@gmail.com}
+\and
+\IEEEauthorblockN{Purvaj Gaonkar}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ purvajgaonkarforedu@gmail.com}
+\and
+\IEEEauthorblockN{Dr. Kavita Shirsat}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ [email]}}
+
+\maketitle
+
+\begin{abstract}
+Image classifiers for plant disease often report very high accuracy on random splits, yet fail on new photographs because they exploit photo style rather than symptoms. We study this problem on a five-class cotton-leaf dataset (bacterial blight, curl virus, Fusarium wilt, Verticillium wilt, healthy; 1{,}470 images) using CottonNet, a 7.92\,M-parameter residual network with squeeze-and-excitation blocks trained from scratch. We build group-aware, duplicate-free train/validation/test splits, select the model on validation macro-F1 only, and evaluate the test set once. CottonNet reaches 95.0\% test accuracy (95\% CI 92.0--97.8\%), macro-F1 0.948 and MCC 0.937. A statistics-only random forest that sees no image content already reaches 86.4\%, which shows that photo style carries much of the class signal. To reduce this shortcut we introduce leaf-aware augmentation (GrabCut leaf masks, random background replacement, leaf-centred crops). On the same test leaves placed on background families never used in training, accuracy falls from 93.3\% to 81.4\% (95\% CI 75.6--86.1\%), so background reliance is reduced but not removed. A reject option based on a quality gate and a calibrated confidence threshold refuses 8 of 10 synthetic non-leaf inputs, but it refuses none of the 220 test photos. On 22 photographs taken outside the dataset, healthy, wilt and whole-plant images are mostly read as curl virus (8 of 17 labelled photos correct, 95\% CI 26--69\%). We therefore present the results as a within-dataset benchmark and document the domain gap as the main limitation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+cotton leaf disease, convolutional neural network, shortcut learning, background augmentation, selective classification, Grad-CAM
+\end{IEEEkeywords}
+
+\section{Introduction}
+Cotton is exposed to several foliar and vascular diseases, and early recognition from a leaf photograph could support timely treatment. Deep networks are the standard tool for this task, and benchmark accuracies above 95\% are common \cite{mohanty2016plantvillage}. Such figures need careful reading. Barbedo \cite{barbedo2016review,barbedo2018impact} showed that plant-disease models degrade when image conditions differ from those of the training set, and shortcut learning in general is well documented \cite{geirhos2020shortcut,xiao2021noise}. When each class is photographed in a different setting, a network can predict the class from the setting alone.
+
+This work has three goals. First, to design and train a compact network from scratch, without ImageNet pre-training, so that every component can be explained and ablated. Second, to evaluate it without leakage and to measure explicitly how much of its accuracy depends on the background. Third, to report honestly what happens when the model meets photographs from outside the dataset.
+
+Our contributions are as follows.
+\begin{itemize}
+\item CottonNet, a residual network with squeeze-and-excitation (SE) and stochastic depth (7.92\,M parameters), trained from scratch on 1{,}028 images.
+\item An evaluation protocol with grouped splits, a duplicate check, a statistics-only baseline, robustness probes, a Grad-CAM pointing game, and a \emph{held-out} background-swap test.
+\item Leaf-aware augmentation and an analysis of how far it reduces background reliance.
+\item A reject option (``give a disease, or ask for a new photo''), tested on the internal test set, on synthetic non-leaf inputs and on external photographs.
+\end{itemize}
+
+\section{Related Work}
+\textbf{Plant-disease recognition.} Large public leaf collections made deep learning practical for plant pathology \cite{mohanty2016plantvillage}. Reviews note that laboratory-style images give optimistic estimates and that variety in backgrounds, illumination and symptoms is needed for field use \cite{barbedo2016review,barbedo2018impact}.
+
+\textbf{Shortcut learning and backgrounds.} Geirhos \emph{et al.} describe how networks adopt decision rules that work on the benchmark but not beyond it \cite{geirhos2020shortcut}. Xiao \emph{et al.} show that models can classify objects from background pixels alone and that background changes reduce accuracy \cite{xiao2021noise}. We apply the same idea to leaves: we replace the background of the same test leaf and measure the change.
+
+\textbf{Architectures and training.} CottonNet combines residual learning \cite{he2016resnet}, SE channel attention \cite{hu2018se}, stochastic depth \cite{huang2016stochastic} and the downsampling shortcut of ResNet-D \cite{he2019bag}. EfficientNet-B0 \cite{tan2019efficientnet} serves as a pre-trained reference. Training uses AdamW \cite{loshchilov2019adamw}, a one-cycle schedule \cite{smith2019onecycle}, label smoothing \cite{szegedy2016rethinking}, and MixUp/CutMix \cite{zhang2018mixup,yun2019cutmix}.
+
+\textbf{Calibration and rejection.} Modern networks are often miscalibrated \cite{guo2017calibration}. Thresholding the maximum softmax probability is a simple baseline for detecting errors and unfamiliar inputs \cite{hendrycks2017baseline}, and selective classification studies the trade-off between coverage and risk \cite{geifman2017selective}.
+
+\section{Dataset and Evaluation Protocol}
+\subsection{Data}
+The dataset has five classes: bacterial blight, curl virus, Fusarium wilt, Verticillium wilt and healthy leaf, with 1{,}470 images in total (Table~\ref{tab:data}). They come from a single annotated source collection whose six-class version (2{,}204 images) we audited first: near-duplicates were removed with SIFT matching, perceptual hashing and embedding similarity, and powdery mildew, which came from another source with unverified labels, was dropped. All remaining images are square (700 or 800\,px side). The largest class is 1.68$\times$ the smallest. A SHA-256 check found no duplicate files, and no file is missing.
+
+\begin{table}[t]
+\caption{Images per class and split.}
+\label{tab:data}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Class & Train & Val & Test & Total\\
+\midrule
+Bacterial blight & 171 & 37 & 37 & 245\\
+Curl virus & 284 & 61 & 61 & 406\\
+Fusarium wilt & 214 & 46 & 46 & 306\\
+Healthy leaf & 169 & 37 & 36 & 242\\
+Verticillium wilt & 190 & 41 & 40 & 271\\
+\midrule
+Total & 1028 & 222 & 220 & 1470\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Leak-free splits and selection}
+Images that belong to the same group (same photo or near-duplicate crops of it, identified by a \texttt{split\_group} key) are always placed in the same split; no group spans more than one split. The test set is used once. Checkpoint selection, early stopping and the reject threshold use validation data only.
+
+\subsection{Metrics}
+We report accuracy, balanced accuracy, macro and weighted precision/recall/F1, specificity, NPV, Cohen's $\kappa$, Matthews correlation coefficient (MCC) \cite{matthews1975}, top-2 accuracy, one-vs-rest ROC-AUC, mean average precision, log-loss, Brier score and expected calibration error (ECE, 15 bins) \cite{guo2017calibration}. Confidence intervals come from a grouped bootstrap (1{,}000 resamples); proportions on small external sets use Wilson intervals \cite{wilson1927}. Paired comparisons use the exact McNemar test \cite{mcnemar1947}.
+
+\section{Method}
+\subsection{CottonNet}
+Fig.~\ref{fig:arch} shows the architecture. The stem has two $3{\times}3$ convolutions (32 and 48 channels, the first with stride 2). Four stages follow, with widths 48/96/192/384 and depths 2/3/4/2. The first block of each stage uses stride 2, so a $320{\times}320$ input reaches a $10{\times}10$ map before global average pooling, dropout (0.3) and a linear classifier.
+
+Each block applies two $3{\times}3$ convolutions with batch normalisation and SiLU \cite{elfwing2018silu}, then an SE module (reduction 8) and a residual addition. The last batch-norm scale in every block is initialised to zero, so each block starts as an identity. When the shape changes, the shortcut is an average pool followed by a $1{\times}1$ convolution \cite{he2019bag}. Stochastic depth \cite{huang2016stochastic} increases linearly from 0 to 0.15 over the blocks. The model has 7.92\,M parameters and needs 3.13\,GMACs at $320\times320$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/cottonnet_architecture.pdf}
+\caption{CottonNet architecture. Top: overall network with tensor shapes for a $320{\times}320$ input. Middle: the residual block used in every stage ($s$ is 2 in the first block of a stage and 1 otherwise). Bottom: the squeeze-and-excitation module.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Training recipe}
+AdamW (learning rate $2\times10^{-3}$, weight decay 0.05), one-cycle schedule (15\% warm-up), bf16 mixed precision, gradient clipping at 2.0, weight EMA (0.995), label smoothing 0.1, MixUp/CutMix applied with probability 0.25, a class-balanced sampler, batch size 32, input size 320, seed 42, at most 150 epochs with patience 40. Inference averages four flip views. Standard augmentation includes random resized crops, flips, rotation, colour jitter, random grayscale, random erasing, and random down-scaling plus JPEG re-compression. Training used one RTX 4090 (PyTorch 2.7.1).
+
+\subsection{Leaf-aware augmentation}
+White-paper backgrounds co-occur with Fusarium and Verticillium wilt in the data, while field backgrounds co-occur with other classes. To break this link we segment each leaf with GrabCut \cite{rother2004grabcut}; a mask is accepted when the leaf covers 12--92\% of the frame. Accepted masks cover 78--100\% of the images per class (Fusarium and Verticillium: 100\%; bacterial blight: 78--84\%), so the augmentation is not applied equally to every image, which is a limitation. During training, with probability 0.6 the background is replaced by a blurred natural crop (taken from training images), paper, a solid colour, a gradient or smooth noise, and with probability 0.5 the image is cropped around the leaf. Both operations are applied to all classes (Fig.~\ref{fig:masks}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/leaf_masks_check.png}
+\caption{Leaf masks from GrabCut on dataset photos (quality check).}
+\label{fig:masks}
+\end{figure}
+
+\subsection{Reject option}
+A photo is answered only if it passes two checks fitted without test data. (i) A rule-based quality gate rejects images that are too dark or too bright, flat, noise-like or lack leaf-coloured pixels. (ii) A temperature-scaled maximum probability must exceed a threshold chosen on validation data to give 95\% accuracy on answered photos ($T=0.375$, threshold 43.4\%). An optional Mahalanobis feature-distance check exists but is switched off, because on real photographs it rejected good close-ups and accepted whole-plant shots.
+
+\section{Results}
+\subsection{Ablation and reference model}
+Table~\ref{tab:abl} lists the development steps. Training longer with weaker mixing raised test accuracy from 86.8\% to 95.5\% in a first ablation. Leaf-aware augmentation was added next; the same recipe then gave 97.7\% in one run and 95.0\% in the final retraining, with all settings fixed. This 2.7-point gap between two runs of one recipe shows that differences of a few points between single runs are not reliable, and that a single test accuracy should be read with its interval (Table~\ref{tab:main}). A pre-trained EfficientNet-B0 (4.01\,M parameters, 0.78\,GMACs) reached 99.1\% internal accuracy; the difference to CottonNet was not significant (McNemar $p=0.25$).
+
+\begin{table}[t]
+\caption{Development steps (test accuracy). Rows 1--3 are from the earlier ablation notebook; the last row is the final run reported below.}
+\label{tab:abl}
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+Configuration & Test acc. (\%)\\
+\midrule
+50 epochs, MixUp/CutMix 0.5 & 86.8\\
+150 epochs, MixUp/CutMix 0.25 & 95.5\\
++ leaf-aware augmentation (run 1) & 97.7\\
++ leaf-aware augmentation (final run) & 95.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Test performance}
+Table~\ref{tab:main} gives the final test metrics (116 epochs run; best validation macro-F1 0.974). Of 220 test images, 11 are misclassified (Fig.~\ref{fig:cm}). Fusarium and Verticillium wilt are perfect, which is expected to be partly a photo-style effect (Section~\ref{sec:shortcut}). The dominant error is healthy leaf predicted as curl virus (7 of 36 healthy images), and healthy has the lowest recall (0.806, Table~\ref{tab:cls}). All 11 errors have confidence below 85\%.
+
+\begin{table}[t]
+\caption{Test metrics of CottonNet ($n=220$). CI: grouped bootstrap, 95\%.}
+\label{tab:main}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Metric & Value & 95\% CI\\
+\midrule
+Accuracy & 0.950 & [0.920, 0.978]\\
+Balanced accuracy & 0.944 & [0.912, 0.976]\\
+Macro-F1 & 0.948 & [0.918, 0.977]\\
+MCC & 0.937 & [0.899, 0.973]\\
+Cohen's $\kappa$ & 0.937 & [0.898, 0.972]\\
+Top-2 accuracy & 0.995 & --\\
+ROC-AUC (macro, OvR) & 0.995 & --\\
+mAP (macro) & 0.980 & --\\
+Log-loss & 0.229 & --\\
+Brier score & 0.091 & --\\
+ECE (15 bins) & 0.113 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Per-class test results.}
+\label{tab:cls}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Class & Prec. & Recall & F1 & Spec.\\
+\midrule
+Bacterial blight & 1.000 & 0.946 & 0.972 & 1.000\\
+Curl virus & 0.894 & 0.967 & 0.929 & 0.956\\
+Fusarium wilt & 1.000 & 1.000 & 1.000 & 1.000\\
+Healthy leaf & 0.879 & 0.806 & 0.841 & 0.978\\
+Verticillium wilt & 1.000 & 1.000 & 1.000 & 1.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figs/test_confusion_matrix.png}
+\caption{Test confusion matrix: counts (left) and row-normalised (right).}
+\label{fig:cm}
+\end{figure*}
+
+Validation accuracy was 96.4\% (macro-F1 0.965), close to the test value; training curves are smooth (Fig.~\ref{fig:curves}). The ECE of 0.113 with a fitted temperature below one ($T=0.375$) indicates \emph{under}-confidence, which is plausible given label smoothing and mixed batches.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/training_curves.png}
+\caption{Validation macro-F1, validation NLL and training loss (the loss stays high by design because of mixed batches).}
+\label{fig:curves}
+\end{figure*}
+
+\subsection{Is the model using shortcuts?}\label{sec:shortcut}
+\textbf{Statistics-only baseline.} A random forest on 13 global image statistics (colour spread, file size, image size and similar; no image content) reaches 86.4\% accuracy (macro-F1 0.847). Its recall is 1.00 on Fusarium and Verticillium wilt and 0.44 on healthy leaves. The most used feature is file size. Part of the accuracy on the wilt classes can therefore come from photo style, and the 95.0\% of CottonNet should not be read as pure symptom recognition.
+
+\textbf{Robustness probes.} Table~\ref{tab:probe} gives test accuracy when a single property of the input is destroyed (single pass, no flip averaging, hence 93.6\% for the unmodified input). Accuracy falls by 23 points without colour and by 31 points when the central part is hidden by a border mask, so the model uses colour and the whole frame. Down-scaling, JPEG compression and a 50\% centre zoom change little.
+
+\begin{table}[t]
+\caption{Test accuracy under input probes.}
+\label{tab:probe}
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+Probe & Acc.\\
+\midrule
+Original & 0.936\\
+Grayscale & 0.709\\
+Blur ($\sigma{=}3$) & 0.864\\
+Low-res ($\times0.25$) & 0.905\\
+JPEG $q{=}15$ & 0.905\\
+Centre zoom 50\% & 0.950\\
+Darker ($\times0.6$) & 0.918\\
+Border masked & 0.623\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Background-swap test.} For the 210 test images with an accepted leaf mask, we kept the leaf and replaced the background (Fig.~\ref{fig:swap}). Two swaps were used: \emph{in-family}, which uses the families seen in training augmentation and therefore favours our method by construction, and \emph{held-out}, which uses stripes, colour mosaics and sharp zoomed photo textures that never occur in training. Accuracy on the unmodified subset is 93.3\%, 88.6\% with in-family backgrounds and 81.4\% (CI 75.6--86.1\%) with held-out backgrounds. Recall under held-out backgrounds is 0.677 (blight), 0.845 (curl), 0.891 (Fusarium), 0.686 (healthy) and 0.900 (Verticillium). Wilt classes that sit on white paper in the data thus keep most of their accuracy, but a drop of 11.9 points remains, so the model still depends on context to a measurable degree. We use only the held-out number as evidence of robustness. Without leaf-aware augmentation, accuracy on in-family swapped backgrounds was 55\% against 88\% with it, as logged in the development notebook; this comparison favours augmentation by design and we do not claim more from it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/bg_swap_examples.png}
+\caption{Same test leaves with original (top), in-family (middle) and held-out (bottom) backgrounds.}
+\label{fig:swap}
+\end{figure}
+
+\textbf{Grad-CAM pointing game.} We checked whether the strongest Grad-CAM \cite{selvaraju2017gradcam} pixel falls inside the annotated lesion mask (Table~\ref{tab:cam}). The lift over chance is above one for curl virus (2.9), Fusarium (5.3) and Verticillium (4.3), but the absolute hit rate is high only for Fusarium (0.85); for bacterial blight it is zero, which is consistent with very small lesions. Grad-CAM evidence is therefore mixed.
+
+\begin{table}[t]
+\caption{Grad-CAM pointing game on test images.}
+\label{tab:cam}
+\centering
+\small
+\begin{tabular}{lrccc}
+\toprule
+Class & $n$ & Hit rate & Chance & Lift\\
+\midrule
+Bacterial blight & 37 & 0.000 & 0.006 & 0.0\\
+Curl virus & 60 & 0.433 & 0.152 & 2.9\\
+Fusarium wilt & 46 & 0.848 & 0.161 & 5.3\\
+Verticillium wilt & 40 & 0.125 & 0.029 & 4.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Efficiency}
+CottonNet has 7.92\,M parameters and 3.13\,GMACs at $320^2$. On the RTX 4090 it needs 7.3\,ms per image at batch size 1 and runs at about 3{,}880 images/s at batch size 32. It is larger than EfficientNet-B0 in parameters (4.01\,M) and cost (0.78\,GMACs), so we claim no efficiency advantage. On an Intel Core i3-1305U laptop without a GPU, one forward pass takes 82.5\,ms (median of 30) and a full service call with decoding, quality gate, four flip views and calibration takes 425\,ms (median of 19 photos), so a district server can run the model without an accelerator.
+
+\subsection{Reject option}
+On the internal test set the reject option answered all 220 photos and refused none (quality-gate false-reject rate 0\% on train, validation and test). It therefore did not change internal accuracy. Selective prediction by confidence alone does help in principle (Fig.~\ref{fig:rc}: accuracy rises from 95\% at full coverage to 99\% at about 85\% coverage), but the deployed threshold (43.4\%) is too low to act on in-distribution photos.
+
+For ten synthetic non-leaf inputs, the system refused eight (black, white, solid green, solid grey, grey noise, colour noise, blobs, checkerboard) and answered two (a colour gradient and random colour blocks). Without the option, the network labelled these inputs with up to 100\% confidence, for example ``Healthy leaf 100\%'' for a white frame. The gate cannot recognise leaves of other crops or non-cotton photos with natural texture.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figs/risk_coverage.png}
+\caption{Risk--coverage curve on the test set using calibrated confidence.}
+\label{fig:rc}
+\end{figure}
+
+\subsection{Photographs from outside the dataset}
+We tried 22 photographs collected by the authors, named by intended class: 6 blight, 4 curl, 3 Fusarium, 3 healthy, 1 Verticillium and 5 powdery mildew. Powdery mildew is not a class of the model, and the labels were assigned by the authors from the file names, not verified by a plant pathologist; some images show whole plants. All 22 passed the gate and the confidence check. Of the 17 photos of modelled classes, 8 were correct (47\%; Wilson 95\% CI 26--69\%): 4 of 6 blight and 4 of 4 curl, but none of the 3 Fusarium, 3 healthy or 1 Verticillium photos. Every wrong prediction was ``curl virus'', often with high confidence, and all 5 powdery-mildew photos were also labelled curl virus. Switching on the optional feature-distance check refused 11 of the 22 photos but, as noted, was not reliable on real images. This set is small and unvalidated and must be read as an indication of failure, not as an accuracy estimate.
+
+\section{Discussion and Limitations}
+\textbf{Within-dataset performance.} The internal result is solid under the stated protocol: grouped splits, no duplicates, single test evaluation. Yet it comes from one source collection, and the statistics-only baseline (86.4\%) shows that the task is easy for a large share of images.
+
+\textbf{Domain gap.} The training set has no healthy field photographs and no wilt photographs taken in the field. The model therefore learned ``field-like background $\Rightarrow$ curl virus or healthy'' and ``paper background $\Rightarrow$ wilt''. Leaf-aware augmentation reduces this dependence but leaves an 11.9-point loss under held-out backgrounds and does not repair the external photos. Closing the gap needs field data for every class, not further augmentation.
+
+\textbf{Further limitations.} (i) One training run; the same recipe gave 95.0\% and 97.7\% in two runs, so seeds or cross-validation with mean $\pm$ std are needed for firm claims (a grouped five-fold option is provided in the notebook but was not run). (ii) GrabCut masks are approximate and missing for part of the blight images. (iii) There is no class for other diseases such as powdery mildew or for other crops. (iv) The test set has 220 images; the interval of $\pm$2.9 points around 95.0\% is wide compared with the differences between recipes. (v) The pointing game is mixed. (vi) The reject option did not fire on real photos from the dataset and does not detect non-cotton natural images.
+
+\section{Conclusion}
+CottonNet, a compact residual--SE network trained from scratch, classifies five cotton-leaf conditions with 95.0\% test accuracy (macro-F1 0.948) on a leak-free split. Diagnostics show that part of this accuracy relies on photo style: a statistics-only model reaches 86.4\%, and replacing the background of test leaves with unseen patterns lowers accuracy to 81.4\%. Leaf-aware augmentation and a reject option make the model more robust to synthetic backgrounds and non-leaf inputs, but they do not solve generalisation to photographs from outside the dataset, where most healthy, wilt and whole-plant images are read as curl virus. Future work should add field photographs of every class, several seeds or cross-validation, and a class for out-of-scope inputs.
+
+\section*{Acknowledgment}
+The authors thank the Department of Computer Engineering, Vidyalankar Institute of Technology, for facilities and GPU access, and the creators of the annotated cotton-leaf dataset used in this work.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

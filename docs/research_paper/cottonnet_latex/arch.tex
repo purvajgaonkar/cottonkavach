@@ -1,0 +1,66 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,
+  >={Latex[length=2.2mm]},
+  op/.style={draw,rounded corners=2pt,minimum height=8mm,align=center,inner sep=3pt,fill=white},
+  stage/.style={draw,rounded corners=2pt,minimum width=21mm,align=center,inner sep=3pt,fill=blue!10},
+  shape/.style={font=\sffamily\scriptsize\itshape,text=black!65,align=center},
+  flow/.style={->,thick}]
+
+% ---------- top: overall network ----------
+\node[op,fill=gray!15] (in) {Input\\RGB};
+\node[op,right=9mm of in,fill=green!10] (stem) {Stem\\conv3$\times$3, 32, /2\\conv3$\times$3, 48};
+\node[stage,right=9mm of stem,minimum height=15mm] (s1) {\textbf{Stage 1}\\2 blocks\\48 ch, first /2};
+\node[stage,right=9mm of s1,minimum height=15mm] (s2) {\textbf{Stage 2}\\3 blocks\\96 ch, first /2};
+\node[stage,right=9mm of s2,minimum height=15mm] (s3) {\textbf{Stage 3}\\4 blocks\\192 ch, first /2};
+\node[stage,right=9mm of s3,minimum height=15mm] (s4) {\textbf{Stage 4}\\2 blocks\\384 ch, first /2};
+\node[op,right=9mm of s4,fill=orange!12] (head) {Global\\avg pool\\Dropout 0.3\\Linear};
+\node[op,right=9mm of head,fill=gray!15] (out) {5 class\\logits};
+\foreach \a/\b in {in/stem,stem/s1,s1/s2,s2/s3,s3/s4,s4/head,head/out} \draw[flow] (\a)--(\b);
+
+\node[shape,below=2mm of in] {$320{\times}320{\times}3$};
+\node[shape,below=2mm of stem] {$160{\times}160{\times}48$};
+\node[shape,below=2mm of s1] {$80{\times}80{\times}48$};
+\node[shape,below=2mm of s2] {$40{\times}40{\times}96$};
+\node[shape,below=2mm of s3] {$20{\times}20{\times}192$};
+\node[shape,below=2mm of s4] {$10{\times}10{\times}384$};
+\node[shape,below=2mm of head] {$384\to5$};
+
+% ---------- bottom: one residual block ----------
+\node[op] (c1) at (2.0,-4.6) {conv3$\times$3\\stride $s$};
+\node[op,right=6mm of c1,minimum width=9mm] (b1) {BN};
+\node[op,right=5mm of b1,minimum width=9mm,fill=yellow!20] (a1) {SiLU};
+\node[op,right=6mm of a1] (c2) {conv3$\times$3\\stride 1};
+\node[op,right=6mm of c2,minimum width=9mm,fill=red!10] (b2) {BN\\{\scriptsize $\gamma{=}0$}};
+\node[op,right=6mm of b2,fill=orange!25] (se) {SE module};
+\node[op,right=6mm of se,fill=violet!12] (dp) {Stochastic\\depth $p_l$};
+\node[draw,circle,right=7mm of dp,inner sep=1.5pt,thick] (add) {$+$};
+\node[op,right=6mm of add,minimum width=9mm,fill=yellow!20] (a2) {SiLU};
+\draw[flow] (c1)--(b1); \draw[flow] (b1)--(a1); \draw[flow] (a1)--(c2); \draw[flow] (c2)--(b2);
+\draw[flow] (b2)--(se); \draw[flow] (se)--(dp); \draw[flow] (dp)--(add); \draw[flow] (add)--(a2);
+\coordinate (bin) at ($(c1.west)+(-6mm,0)$);
+\draw[flow] (bin)--(c1);
+\node[shape,left=0mm of bin,anchor=east] {$x$};
+\node[shape,right=2mm of a2] {$y$};
+% shortcut
+\node[op,fill=gray!10,anchor=west] (sk) at (1.6,-6.3) {shortcut: identity if shape unchanged; otherwise AvgPool($s$) $\rightarrow$ conv1$\times$1 $\rightarrow$ BN};
+\draw[flow] (bin) |- (sk.west);
+\draw[flow] (sk.east) -| (add);
+
+% SE detail
+\node[op,fill=orange!10,anchor=west] (g) at (1.6,-8.9) {GAP};
+\node[op,fill=orange!10,right=5mm of g] (f1) {conv1$\times$1\\$C\to C/8$};
+\node[op,fill=yellow!20,right=5mm of f1,minimum width=9mm] (a3) {SiLU};
+\node[op,fill=orange!10,right=5mm of a3] (f2) {conv1$\times$1\\$C/8\to C$};
+\node[op,fill=orange!10,right=5mm of f2,minimum width=9mm] (sg) {$\sigma$};
+\node[op,fill=orange!10,right=5mm of sg] (mul) {$\times$ input\\(per channel)};
+\draw[flow] (g)--(f1); \draw[flow] (f1)--(a3); \draw[flow] (a3)--(f2); \draw[flow] (f2)--(sg); \draw[flow] (sg)--(mul);
+\node[font=\sffamily\bfseries\small,anchor=west] at (-1.2,-7.7) {SE module (channel re-weighting, reduction 8)};
+
+% titles
+\node[font=\sffamily\bfseries,anchor=west] at (-1.2,1.6) {CottonNet: 7.92 M parameters, 3.13 GMACs at $320{\times}320$};
+\node[font=\sffamily\bfseries\small,anchor=west] at (-1.2,-3.0) {Residual block (used in every stage; $p_l$ grows linearly from 0 to 0.15)};
+\end{tikzpicture}
+\end{document}
