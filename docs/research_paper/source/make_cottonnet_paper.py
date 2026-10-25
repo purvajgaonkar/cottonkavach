@@ -84,8 +84,9 @@ def write(pp):
     H1("Dataset and Evaluation Protocol")
     H2("Data")
     B("The dataset has five classes, bacterial blight, curl virus, Fusarium wilt, Verticillium wilt and healthy leaf, "
-      "with 1,470 images in total (Table I). They come from a single annotated source collection whose six-class version "
-      "(2,204 images) we audited first: near-duplicates were removed with SIFT matching, perceptual hashing and embedding "
+      "with 1,470 images in total (Table I). They come from a six-class collection of 2,204 images "
+      "taken from Mendeley Data, whose lesions we annotated manually with polygons and binary masks. We audited it "
+      "first: near-duplicates were removed with SIFT matching, perceptual hashing and embedding "
       "similarity, and powdery mildew, which came from another source with unverified labels, was dropped. All remaining "
       "images are square (700 or 800 px side); the largest class is 1.68 times the smallest, and a SHA-256 check found "
       "no duplicate files.")
@@ -219,8 +220,8 @@ def write(pp):
       "comparison favours augmentation by design and we do not claim more from it.")
     pp.figure(IMG / "bg_swap_examples.jpg", COL_W, "The same test leaves with original (top), in-family (middle) and "
                                                    "held-out (bottom) backgrounds.")
-    B("**Grad-CAM pointing game.** We checked whether the strongest Grad-CAM {gradcam} pixel falls inside the annotated "
-      "lesion mask (Table VI). The lift over chance is above one for curl virus (2.9), Fusarium (5.3) and Verticillium "
+    B("**Grad-CAM pointing game.** We checked whether the strongest Grad-CAM {gradcam} pixel falls inside our manually "
+      "annotated lesion mask (Table VI). The lift over chance is above one for curl virus (2.9), Fusarium (5.3) and Verticillium "
       "(4.3), but the absolute hit rate is high only for Fusarium (0.85); for bacterial blight it is zero, which is "
       "consistent with very small lesions. The Grad-CAM evidence is therefore mixed.")
     pp.table("Grad-CAM Pointing Game on Test Images",
@@ -284,7 +285,7 @@ def write(pp):
 
     P("Heading 5", "Acknowledgment")
     B("The authors thank the Department of Computer Engineering, Vidyalankar Institute of Technology, for facilities and "
-      "GPU access, and the creators of the annotated cotton-leaf dataset used in this work.")
+      "GPU access, and the contributors of the cotton-leaf images published on Mendeley Data.")
     P("Heading 5", "References")
     pp.references()
 

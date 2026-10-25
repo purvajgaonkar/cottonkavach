@@ -15,20 +15,20 @@
 
 \title{CottonNet: A Compact Residual--SE Network Trained from Scratch for Cotton Leaf Disease Classification, with a Leak-Free Evaluation and a Background-Reliance Audit}
 
-\author{\IEEEauthorblockN{Srishti Yadav}
-\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ [email]}
+\author{\IEEEauthorblockN{Tanisha Sharma}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ tanisha.sharma@vit.edu.in}
+\and
+\IEEEauthorblockN{Srishti Yadav}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ srishti.yadav@vit.edu.in}
 \and
 \IEEEauthorblockN{Prashi Rawal}
-\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ [email]}
-\and
-\IEEEauthorblockN{Tanisha Sharma}
-\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ tanutanisha121@gmail.com}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ prashi.rawal@vit.edu.in}
 \and
 \IEEEauthorblockN{Purvaj Gaonkar}
-\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ purvajgaonkarforedu@gmail.com}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ purvaj.gaonkar@vit.edu.in}
 \and
 \IEEEauthorblockN{Dr. Kavita Shirsat}
-\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ [email]}}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Vidyalankar Institute of Technology} \\ Mumbai, India \\ kavita.shirsat@vit.edu.in}}
 
 \maketitle
 
@@ -64,7 +64,7 @@ Our contributions are as follows.
 
 \section{Dataset and Evaluation Protocol}
 \subsection{Data}
-The dataset has five classes: bacterial blight, curl virus, Fusarium wilt, Verticillium wilt and healthy leaf, with 1{,}470 images in total (Table~\ref{tab:data}). They come from a single annotated source collection whose six-class version (2{,}204 images) we audited first: near-duplicates were removed with SIFT matching, perceptual hashing and embedding similarity, and powdery mildew, which came from another source with unverified labels, was dropped. All remaining images are square (700 or 800\,px side). The largest class is 1.68$\times$ the smallest. A SHA-256 check found no duplicate files, and no file is missing.
+The dataset has five classes: bacterial blight, curl virus, Fusarium wilt, Verticillium wilt and healthy leaf, with 1{,}470 images in total (Table~\ref{tab:data}). They come from a six-class collection of 2{,}204 images taken from Mendeley Data, whose lesions we annotated manually with polygons and binary masks. We audited it first: near-duplicates were removed with SIFT matching, perceptual hashing and embedding similarity, and powdery mildew, which came from another source with unverified labels, was dropped. All remaining images are square (700 or 800\,px side). The largest class is 1.68$\times$ the smallest. A SHA-256 check found no duplicate files, and no file is missing.
 
 \begin{table}[t]
 \caption{Images per class and split.}
@@ -238,7 +238,7 @@ Border masked & 0.623\\
 \label{fig:swap}
 \end{figure}
 
-\textbf{Grad-CAM pointing game.} We checked whether the strongest Grad-CAM \cite{selvaraju2017gradcam} pixel falls inside the annotated lesion mask (Table~\ref{tab:cam}). The lift over chance is above one for curl virus (2.9), Fusarium (5.3) and Verticillium (4.3), but the absolute hit rate is high only for Fusarium (0.85); for bacterial blight it is zero, which is consistent with very small lesions. Grad-CAM evidence is therefore mixed.
+\textbf{Grad-CAM pointing game.} We checked whether the strongest Grad-CAM \cite{selvaraju2017gradcam} pixel falls inside our manually annotated lesion mask (Table~\ref{tab:cam}). The lift over chance is above one for curl virus (2.9), Fusarium (5.3) and Verticillium (4.3), but the absolute hit rate is high only for Fusarium (0.85); for bacterial blight it is zero, which is consistent with very small lesions. Grad-CAM evidence is therefore mixed.
 
 \begin{table}[t]
 \caption{Grad-CAM pointing game on test images.}
@@ -286,7 +286,7 @@ We tried 22 photographs collected by the authors, named by intended class: 6 bli
 CottonNet, a compact residual--SE network trained from scratch, classifies five cotton-leaf conditions with 95.0\% test accuracy (macro-F1 0.948) on a leak-free split. Diagnostics show that part of this accuracy relies on photo style: a statistics-only model reaches 86.4\%, and replacing the background of test leaves with unseen patterns lowers accuracy to 81.4\%. Leaf-aware augmentation and a reject option make the model more robust to synthetic backgrounds and non-leaf inputs, but they do not solve generalisation to photographs from outside the dataset, where most healthy, wilt and whole-plant images are read as curl virus. Future work should add field photographs of every class, several seeds or cross-validation, and a class for out-of-scope inputs.
 
 \section*{Acknowledgment}
-The authors thank the Department of Computer Engineering, Vidyalankar Institute of Technology, for facilities and GPU access, and the creators of the annotated cotton-leaf dataset used in this work.
+The authors thank the Department of Computer Engineering, Vidyalankar Institute of Technology, for facilities and GPU access, and the contributors of the cotton-leaf images published on Mendeley Data.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

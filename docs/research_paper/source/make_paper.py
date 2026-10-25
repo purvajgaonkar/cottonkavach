@@ -40,9 +40,11 @@ FULL_W = 7.0
 
 TITLE = "CottonKavach: Agentic, Explainable and Voice-First Edge AI for Indian Cotton Farmers"
 AUTHORS = [
-    ("Srishti Yadav", "[email]"), ("Prashi Rawal", "[email]"),
-    ("Tanisha Sharma", "tanutanisha121@gmail.com"), ("Purvaj Gaonkar", "purvajgaonkarforedu@gmail.com"),
-    ("Dr. Kavita Shirsat", "[email]"),
+    ("Tanisha Sharma", "tanisha.sharma@vit.edu.in"),
+    ("Srishti Yadav", "srishti.yadav@vit.edu.in"),
+    ("Prashi Rawal", "prashi.rawal@vit.edu.in"),
+    ("Purvaj Gaonkar", "purvaj.gaonkar@vit.edu.in"),
+    ("Dr. Kavita Shirsat", "kavita.shirsat@vit.edu.in"),
 ]
 AFFIL = "Department of Computer Engineering\nVidyalankar Institute of Technology\nMumbai, India"
 
@@ -429,7 +431,8 @@ def write(pp):
 
     H1("CottonNet")
     H2("Data and Protocol")
-    B("We audited a six-class cotton-leaf collection of 2,204 images. Near-duplicates were removed with SIFT matching, "
+    B("We collected 2,204 cotton-leaf images in six classes from Mendeley Data and annotated the lesions manually with "
+      "polygons and binary masks. Near-duplicates were removed with SIFT matching, "
       "perceptual hashing and embedding similarity (940 images), and copies of one leaf share a split group, so no group "
       "spans two splits. Powdery mildew came from another source with unverified labels and was dropped, leaving 1,470 "
       "images in five classes split 1,028/222/220. Model selection used validation macro-F1 only, and the test set was "
@@ -506,7 +509,7 @@ def write(pp):
     H2("Shortcut Audit")
     B("A random forest on 13 global statistics with no image content reaches 86.4 % (Fig. 6). Replacing the background of "
       "the same test leaves with held-out patterns (Fig. 7) lowers accuracy from 93.3 % to 81.4 %, grayscale costs 23 points and "
-      "masking the border 31 points. The Grad-CAM {gradcam} peak falls inside annotated lesions far above chance for "
+      "masking the border 31 points. The Grad-CAM {gradcam} peak falls inside our annotated lesions far above chance for "
       "Fusarium wilt (0.85) but never for bacterial blight. On 17 outside photographs of modelled classes, only 8 are correct "
       "(47 %, Wilson CI 26–69 %) {wilson}, and all five grey-mildew photographs are called curl virus with confidence near 1.")
     pp.figure(PIMG / "p_audit.png", COL_W, "Accuracy across the audit.")
@@ -546,7 +549,7 @@ def write(pp):
 
     P("Heading 5", "Acknowledgment")
     B("The authors thank the Department of Computer Engineering, Vidyalankar Institute of Technology, for facilities and GPU "
-      "access, and the creators of the cotton-leaf datasets used in this work.")
+      "access, and the contributors of the cotton-leaf images published on Mendeley Data.")
     P("Heading 5", "References")
     pp.references()
 
