@@ -24,8 +24,16 @@ export default function VoiceButton({ onText, large = false }) {
     recognition.lang = LANGUAGES.find((l) => l.code === lang).locale;
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
-    recognition.onresult = (event) => onText(event.results[0][0].transcript);
-    recognition.onend = () => setListening(false);
+    // Chrome on Android fires onresult again as the sentence grows ("I want",
+    // "I want to know", ...), so keep the latest text and hand it over once.
+    let heard = "";
+    recognition.onresult = (event) => {
+      heard = event.results[event.results.length - 1][0].transcript;
+    };
+    recognition.onend = () => {
+      setListening(false);
+      if (heard.trim()) onText(heard.trim());
+    };
     recognition.onerror = () => setListening(false);
     recognitionRef.current = recognition;
     setListening(true);

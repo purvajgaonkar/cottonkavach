@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/shield.svg" />
     <!-- Home-screen install (Android "Install app", iPhone "Add to Home Screen") -->
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- use-credentials: send cookies with the manifest request, so a tunnel's
+         "visit site" warning (ngrok free) doesn't replace it with an HTML page -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta name="theme-color" content="#153A2B" />
     <meta name="apple-mobile-web-app-capable" content="yes" />

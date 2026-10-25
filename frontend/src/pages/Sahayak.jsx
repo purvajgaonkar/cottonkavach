@@ -137,6 +137,9 @@ export default function Sahayak() {
   const stopRef = useRef(() => {});
   const endRef = useRef(null);
   const askedFromVoice = useRef(false);
+  // `busy` in a closure can be stale (the voice button keeps the ask it was
+  // started with), so the one-question-at-a-time check uses a ref.
+  const busyRef = useRef(false);
 
   useEffect(() => {
     api.sahayakMessages(userId).then(setMessages).catch(() => {});
@@ -165,7 +168,8 @@ export default function Sahayak() {
   const ask = useCallback(
     async (question) => {
       const text = question.trim();
-      if (text.length < 2 || busy) return;
+      if (text.length < 2 || busyRef.current) return;
+      busyRef.current = true;
       stopRef.current();
       setError("");
       setDraft("");
@@ -181,10 +185,11 @@ export default function Sahayak() {
       } catch {
         setError(t("sahayak.error"));
       } finally {
+        busyRef.current = false;
         setBusy(false);
       }
     },
-    [autoRead, busy, lang, locale, t, userId]
+    [autoRead, lang, locale, t, userId]
   );
 
   // A question spoken to the voice button that wasn't a page name lands here.
