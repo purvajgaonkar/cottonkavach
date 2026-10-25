@@ -85,7 +85,7 @@ def write(pp):
     H2("Data")
     B("The dataset has five classes, bacterial blight, curl virus, Fusarium wilt, Verticillium wilt and healthy leaf, "
       "with 1,470 images in total (Table I). They come from a six-class collection of 2,204 images "
-      "taken from Mendeley Data, whose lesions we annotated manually with polygons and binary masks. We audited it "
+      "taken from Mendeley Data {mendeley}, whose lesions we annotated manually with polygons and binary masks. We audited it "
       "first: near-duplicates were removed with SIFT matching, perceptual hashing and embedding "
       "similarity, and powdery mildew, which came from another source with unverified labels, was dropped. All remaining "
       "images are square (700 or 800 px side); the largest class is 1.68 times the smallest, and a SHA-256 check found "

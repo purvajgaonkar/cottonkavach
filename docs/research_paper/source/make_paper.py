@@ -203,6 +203,12 @@ class Paper:
         body.append(new_final)
         self.body = body
         self.anchor = new_final
+        # the template's first-page footer holds the IEEE copyright placeholder (XXX-X-XXXX... ©20XX IEEE)
+        for s in self.doc.sections:
+            for footer in (s.footer, s.first_page_footer, s.even_page_footer):
+                for p in footer.paragraphs:
+                    for r in p.runs:
+                        r.text = ""
 
     def _insert(self, el):
         self.anchor.addprevious(el)
@@ -431,7 +437,7 @@ def write(pp):
 
     H1("CottonNet")
     H2("Data and Protocol")
-    B("We collected 2,204 cotton-leaf images in six classes from Mendeley Data and annotated the lesions manually with "
+    B("We collected 2,204 cotton-leaf images in six classes from Mendeley Data {mendeley} and annotated the lesions manually with "
       "polygons and binary masks. Near-duplicates were removed with SIFT matching, "
       "perceptual hashing and embedding similarity (940 images), and copies of one leaf share a split group, so no group "
       "spans two splits. Powdery mildew came from another source with unverified labels and was dropped, leaving 1,470 "

@@ -16,9 +16,3 @@ cd docs/research_paper/source
 python make_paper.py             # CottonKavach_Technical_Paper.docx + .pdf
 python make_cottonnet_paper.py   # CottonNet_IEEE_Paper.docx + .pdf
 ```
-
-## Before submission
-
-- Add a reference (Mendeley Data link and licence) for the cotton-leaf images CottonNet was trained on; the text
-  already says they come from Mendeley Data and that the lesions were annotated manually.
-- Replace the template's copyright line (`XXX-X-XXXX-XXXX-X/XX/$XX.00 ©20XX IEEE`) with the one the conference gives you.
