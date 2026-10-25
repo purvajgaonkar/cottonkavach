@@ -38,7 +38,8 @@ MML2OMML = Path(r"C:\Program Files\Microsoft Office\root\Office16\MML2OMML.XSL")
 COL_W = 3.35
 FULL_W = 7.0
 
-TITLE = "CottonKavach: Agentic, Explainable and Voice-First Edge AI for Indian Cotton Farmers"
+TITLE = ("CottonKavach: Uncertainty-Aware Agentic AI with Neuro-Symbolic Multimodal Fusion and "
+         "Human‑in‑the‑Loop Safety for Voice-First Cotton Advisory")
 AUTHORS = [
     ("Tanisha Sharma", "tanisha.sharma@vit.edu.in"),
     ("Srishti Yadav", "srishti.yadav@vit.edu.in"),
@@ -344,7 +345,7 @@ def write(pp):
     r = a.add_run("Abstract—"); r.bold = True; r.italic = True
     runs(a, cite(
         "Photo-based cotton disease classifiers routinely report more than 95 % accuracy, yet they can fail silently on "
-        "farmers' own photographs. We present CottonKavach, a voice-first advisory system for Indian cotton farmers in "
+        "farmers' own photographs. We present CottonKavach, an uncertainty-aware, safety-gated agentic advisory system for Indian cotton farmers in "
         "English, Marathi and Hindi, built so that its vision model never acts alone. Our transfer-learning baselines reached "
         "95.71 % on four classes until augmented duplicates were removed from the test split, after which accuracy fell to "
         "66.67 %. We therefore designed CottonNet, a 7.92 M-parameter residual network with squeeze-and-excitation attention "
@@ -358,8 +359,8 @@ def write(pp):
         "answers with citations from official guidance and live farm data."))
     k = pp.par("Keywords")
     r = k.add_run("Keywords—"); r.bold = True; r.italic = True
-    runs(k, "cotton leaf disease, shortcut learning, selective prediction, multimodal second opinion, retrieval-augmented "
-            "generation, voice interface, edge inference")
+    runs(k, "agentic AI, cotton leaf disease, neuro-symbolic fusion, multimodal second opinion, selective prediction, "
+            "shortcut learning, retrieval-augmented generation, human-in-the-loop, voice interface")
 
     H1 = lambda t: P("Heading 1", t)
     H2 = lambda t: P("Heading 2", t)
@@ -483,7 +484,7 @@ def write(pp):
       "symptoms and page references, never an invented probability.")
     H2("Second Opinion and Gated Advice")
     B("The photo result and the leading symptom condition are combined by explicit rules into one of six verdicts "
-      "(Table II), a late fusion {multimodal} in which neither opinion silently overrides the other. Only an agreement with "
+      "(Table II), a neuro-symbolic late fusion {multimodal} of the neural photo opinion and the rule-based symptom opinion, in which neither silently overrides the other. Only an agreement with "
       "a photo confidence of at least 0.7 skips the expert. Treatment advice always shows IPM practices; products registered "
       "for the problem on cotton in the CIB&RC list {mup}, cross-checked against the banned list {banned}, are shown only "
       "when photo and description agree, an expert confirms, or a strong match identifies a pest the camera cannot see.")
